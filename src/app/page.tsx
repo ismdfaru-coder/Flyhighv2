@@ -4,20 +4,20 @@ import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const suggestedPrompts = [
-    "Plan a 5-day trip to Bali for a couple on a budget",
-    "Show me a 3-day itinerary for a solo traveler in Tokyo",
-    "I want to go on a 2-week road trip in California",
-    "Find a family-friendly resort in Cancun for a week",
+    "Flights to Paris for a week in July",
+    "Find hotels in New York City for New Year's Eve",
+    "Weekend trip to London from Dublin",
+    "Things to do in Rome for 3 days",
   ];
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen text-center px-4 pt-20">
       <div className="max-w-4xl w-full">
-        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl" style={{ fontFamily: "'Pacifico', cursive" }}>
-          Your Personal AI Travel Agent
+        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+          Meet your AI-powered Travel Guide
         </h1>
         <p className="mt-6 text-lg leading-8 text-neutral-300 max-w-2xl mx-auto">
-          Just tell me what you're looking for and I'll create a personalized trip itinerary for you. I can also help you find the best flights and hotels.
+          One place to search and book flights at the best prices.
         </p>
         <div className="mt-10 max-w-xl mx-auto">
           <FlightSearchForm />

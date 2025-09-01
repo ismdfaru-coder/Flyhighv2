@@ -26,7 +26,7 @@ export function Header() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="hidden md:flex items-center gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
@@ -40,7 +40,8 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
           <Button>Login</Button>
-          <div className="md:hidden">
+        </div>
+        <div className="md:hidden">
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="outline" size="icon" className="bg-transparent text-white border-white/50 hover:bg-white/10">
@@ -49,13 +50,23 @@ export function Header() {
               </SheetTrigger>
               <SheetContent>
                 <div className="mt-8 flex flex-col gap-4">
-                    <Button variant="ghost">USD</Button>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" className="w-full justify-start">
+                            USD <ChevronDown className="ml-auto h-4 w-4" />
+                        </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent className="w-56">
+                        <DropdownMenuItem>USD</DropdownMenuItem>
+                        <DropdownMenuItem>EUR</DropdownMenuItem>
+                        <DropdownMenuItem>GBP</DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                     <Button>Login</Button>
                 </div>
               </SheetContent>
             </Sheet>
           </div>
-        </div>
       </div>
     </header>
   );

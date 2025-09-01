@@ -46,9 +46,9 @@ export function FlightSearchForm({ defaultQuery = "", asButton = false }: Flight
           placeholder="Type your needs"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="pl-12 pr-12 h-14 text-md bg-white/90 text-black placeholder:text-neutral-500"
+          className="pl-12 pr-12 h-14 text-md bg-white text-black placeholder:text-neutral-500 rounded-full"
         />
-        <Button type="submit" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-transparent hover:bg-neutral-200">
+        <Button type="submit" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-neutral-200 hover:bg-neutral-300">
             <Send className="h-5 w-5 text-neutral-600" />
         </Button>
       </div>
