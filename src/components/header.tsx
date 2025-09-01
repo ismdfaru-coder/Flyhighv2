@@ -30,7 +30,7 @@ export function Header() {
           </Link>
           <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} passHref>
+              <Link key={link.href} href={link.href}>
                 <Button asChild variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
                   <span>
                     {link.icon}
@@ -77,7 +77,7 @@ export function Header() {
                 <div className="mt-8 flex flex-col gap-4">
                   <nav className="flex flex-col gap-2">
                     {navLinks.map((link) => (
-                       <Link key={link.href} href={link.href} passHref>
+                       <Link key={link.href} href={link.href}>
                          <Button asChild variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
                           <span>
                             {link.icon}
