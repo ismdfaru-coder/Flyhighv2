@@ -23,13 +23,14 @@ export function AIChat() {
 
     const userMessage: Message = { role: 'user', content: input };
     setMessages((prev) => [...prev, userMessage]);
+    const currentInput = input;
     setInput('');
     setLoading(true);
 
     try {
-      const conversationHistory = messages.map(msg => `${msg.role}: ${msg.content}`).join('\n');
+      const conversationHistory = [...messages, userMessage].map(msg => `${msg.role}: ${msg.content}`).join('\n');
       const request: FlightBookingInput = {
-        conversationHistory: conversationHistory + `\nuser: ${userMessage.content}`,
+        conversationHistory: conversationHistory,
       };
       
       const response = await flightBookingAssistant(request);
