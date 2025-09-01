@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Building, Car, Sparkles, BadgePercent, Search, Ticket } from "lucide-react";
+import { Menu, Wand2, Building, Car, Sparkles, BadgePercent, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
