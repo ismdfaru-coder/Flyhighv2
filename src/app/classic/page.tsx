@@ -9,15 +9,15 @@ import { Search } from "lucide-react";
 
 export default function ClassicPage() {
   const [searchQuery, setSearchQuery] = useState<string | null>(null);
-  const [showResults, setShowResults] = useState(false);
+  const [isSearchActive, setIsSearchActive] = useState(false);
 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
-    setShowResults(true);
+    setIsSearchActive(true);
   };
   
   const handleEditSearch = () => {
-    setShowResults(false);
+    setIsSearchActive(false);
   }
 
   return (
@@ -33,11 +33,11 @@ export default function ClassicPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ClassicSearchForm onSearch={handleSearch} isSearchActive={showResults} onEdit={handleEditSearch}/>
+          <ClassicSearchForm onSearch={handleSearch} isSearchActive={isSearchActive} onEdit={handleEditSearch}/>
         </CardContent>
       </Card>
 
-      {showResults && searchQuery && (
+      {searchQuery && (
         <FlightResultsView query={searchQuery} />
       )}
     </div>
