@@ -106,8 +106,8 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
                   <AvatarFallback><Bot size={20} /></AvatarFallback>
                 </Avatar>
               )}
-              <div className={`p-3 rounded-lg max-w-[75%] ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                <div className="prose prose-sm prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: message.content.replace(/\n/g, '<br />') }} />
+              <div className={`p-3 rounded-lg max-w-[75%] whitespace-pre-wrap ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                {message.content}
               </div>
                {message.role === 'user' && (
                 <Avatar className="h-8 w-8">
@@ -131,7 +131,9 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
       
       {flightQuery && (
           <div className="mb-4 text-center">
-              <Button onClick={() => setShowFlightResults(true)}>View All Flights</Button>
+              <Button onClick={() => setShowFlightResults(!showFlightResults)}>
+                {showFlightResults ? 'Hide Results' : 'View All Flights'}
+              </Button>
           </div>
       )}
 
