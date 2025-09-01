@@ -52,7 +52,7 @@ export function Header() {
             <Link href="/classic">
                 <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
                     <Search className="h-4 w-4" />
-                    Classic Mode
+                    Classic Search
                 </Button>
             </Link>
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
@@ -96,7 +96,7 @@ export function Header() {
                    <Link href="/classic">
                       <Button variant="ghost" className="w-full justify-start">
                         <Search className="h-4 w-4" />
-                        Classic Mode
+                        Classic Search
                       </Button>
                    </Link>
                   <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray_700/50 relative">
