@@ -268,13 +268,13 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="lg:col-span-2 relative bg-white rounded-md flex items-center h-14">
+            <div className="lg:col-span-3 relative bg-white rounded-md flex items-center h-14">
                 <div className="flex-1 px-3">
                     <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
                     <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0 w-full" />
                 </div>
                 <div className="h-full w-px bg-border"></div>
-                <div className="flex-1 pl-3 pr-6">
+                <div className="flex-1 pl-8 pr-6">
                     <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
                     <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full" />
                 </div>
@@ -325,4 +325,5 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
   );
 
     
+
 
