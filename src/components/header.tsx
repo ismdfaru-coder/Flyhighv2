@@ -3,7 +3,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Building, Car, Sparkles, Search, Globe, User } from "lucide-react";
+import { Menu, Wand2, Building, Car, Sparkles, Search, Globe, User, Languages, Coins } from "lucide-react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -12,9 +13,13 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback } from "./ui/avatar";
+import { RegionalSettingsDialog } from "./regional-settings-dialog";
 
 export function Header() {
   const pathname = usePathname();
+  const [language, setLanguage] = useState("English (UK)");
+  const [currency, setCurrency] = useState("GBP");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const navLinks = [
     { href: "/hotels", label: "Hotels", icon: <Building className="h-4 w-4" /> },
@@ -31,6 +36,12 @@ export function Header() {
   const allNavLinks = pathname.startsWith('/classic')
     ? [dynamicNavLink, ...navLinks]
     : [flightsLink, ...navLinks, dynamicNavLink];
+    
+  const handleSettingsSave = (settings: { language: string; country: string; currency: string }) => {
+    setLanguage(settings.language);
+    setCurrency(settings.currency);
+    setIsDialogOpen(false);
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
@@ -55,8 +66,19 @@ export function Header() {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white">
-                <Globe className="h-5 w-5" />
+            <RegionalSettingsDialog
+              open={isDialogOpen}
+              onOpenChange={setIsDialogOpen}
+              onSave={handleSettingsSave}
+            >
+              <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+                  <Languages className="h-5 w-5 mr-2" />
+                  {language}
+              </Button>
+            </RegionalSettingsDialog>
+            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+                <Coins className="h-5 w-5 mr-2" />
+                {currency}
             </Button>
             <Avatar>
                 <AvatarFallback className="bg-pink-600 text-white">
@@ -85,10 +107,16 @@ export function Header() {
                   </nav>
                   
                   <div className="border-t border-border pt-4 flex flex-col gap-2">
-                    <Button variant="ghost" className="w-full justify-start">
-                        <Globe className="h-5 w-5 mr-2" />
-                        Language & Currency
-                    </Button>
+                    <RegionalSettingsDialog
+                        open={isDialogOpen}
+                        onOpenChange={setIsDialogOpen}
+                        onSave={handleSettingsSave}
+                    >
+                      <Button variant="ghost" className="w-full justify-start">
+                          <Globe className="h-5 w-5 mr-2" />
+                          Language & Currency
+                      </Button>
+                    </RegionalSettingsDialog>
                     <Button variant="ghost" className="w-full justify-start">
                         <Avatar className="h-6 w-6 mr-2">
                             <AvatarFallback className="bg-pink-600 text-white text-xs">
