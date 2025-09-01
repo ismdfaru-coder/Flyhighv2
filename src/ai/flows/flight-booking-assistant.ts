@@ -36,7 +36,10 @@ export async function flightBookingAssistant(input: FlightBookingInput): Promise
 
 const prompt = ai.definePrompt({
   name: 'flightBookingAssistantPrompt',
-  input: {schema: FlightBookingInputSchema},
+  input: {schema: z.object({
+    conversationHistory: z.string(),
+    availableFlights: z.string().optional(),
+  })},
   output: {schema: FlightBookingOutputSchema},
   prompt: `You are an expert travel agent AI. Your goal is to have a conversation with the user to gather all the necessary information to find and book a flight.
 You need to determine the **origin**, **destination**, **dates**, and **number of passengers**.
@@ -70,7 +73,7 @@ Example analysis format:
 You can click the button below to see all the flight options and apply filters."
 
 Analyze this data:
-{{{JSON.stringify availableFlights}}}
+{{{availableFlights}}}
 
 {{else}}
 When the user provides a query, analyze it and provide a summary of your findings. Include the following information in your response:
@@ -99,8 +102,13 @@ const flightBookingAssistantFlow = ai.defineFlow(
     inputSchema: FlightBookingInputSchema,
     outputSchema: FlightBookingOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
+  async (input) => {
+    const { output } = await prompt({
+      conversationHistory: input.conversationHistory,
+      availableFlights: input.availableFlights
+        ? JSON.stringify(input.availableFlights)
+        : undefined,
+    });
     return output!;
   }
 );
