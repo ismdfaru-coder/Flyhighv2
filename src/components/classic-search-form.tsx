@@ -270,15 +270,17 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white rounded-md h-20 items-center text-black shadow-lg">
             {/* From/To Section */}
             <div className="lg:col-span-2 h-full relative">
-                <div className="grid grid-cols-2 h-full items-center">
+                <div className="grid grid-cols-[1fr_auto_1fr] h-full items-center">
                     <div className="h-full flex flex-col justify-center px-6">
                         <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
-                        <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0 w-full text-base" />
+                        <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0 w-full text-base bg-transparent focus-visible:ring-0" />
                     </div>
+                    
                     <Separator orientation="vertical" className="h-10 my-auto" />
+                    
                     <div className="h-full flex flex-col justify-center px-6">
                          <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
-                        <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full text-base" />
+                        <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full text-base bg-transparent focus-visible:ring-0" />
                     </div>
                 </div>
                 <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-background hover:bg-accent rounded-full h-8 w-8 border">
@@ -289,8 +291,8 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
             <Separator orientation="vertical" className="h-10 my-auto hidden lg:block" />
 
             {/* Date Section */}
-            <div className="lg:col-span-2 h-full">
-                <Popover>
+            <div className="lg:col-span-3 h-full">
+                 <Popover>
                     <PopoverTrigger asChild>
                         <div className="grid grid-cols-2 items-center h-full text-black">
                             <div className="cursor-pointer h-full flex flex-col justify-center px-6">
@@ -298,7 +300,7 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
                                 <p className="font-semibold text-base">{date?.from ? format(date.from, 'dd/MM/yyyy') : 'Select date'}</p>
                             </div>
                             <Separator orientation="vertical" className="h-10 my-auto" />
-                            <div className={cn("cursor-pointer h-full flex flex-col justify-center px-6", tripType === 'one-way' && 'text-muted-foreground')}>
+                            <div className={cn("cursor-pointer h-full flex flex-col justify-center px-6", tripType === 'one-way' && 'text-muted-foreground/50')}>
                                 <Label className="text-xs text-muted-foreground font-normal">Return</Label>
                                 <p className="font-semibold text-base">{tripType === 'round-trip' && date?.to ? format(date.to, 'dd/MM/yyyy') : (tripType === 'one-way' ? '-' : 'Select date')}</p>
                             </div>
