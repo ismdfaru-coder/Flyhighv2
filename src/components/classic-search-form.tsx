@@ -278,7 +278,7 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
                     <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
                     <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full" />
                 </div>
-                <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-white hover:bg-gray-100 rounded-full h-8 w-8 border">
+                <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-background hover:bg-accent rounded-full h-8 w-8 border">
                     <ArrowLeftRight className="h-4 w-4" />
                 </Button>
             </div>
