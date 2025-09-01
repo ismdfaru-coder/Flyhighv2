@@ -23,11 +23,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 
 interface ClassicSearchFormProps {
   onSearch: (query: string) => void;
-  isSearchActive: boolean;
-  onEdit: () => void;
 }
 
-export function ClassicSearchForm({ onSearch, isSearchActive, onEdit }: ClassicSearchFormProps) {
+export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
   const [tripType, setTripType] = useState("round-trip");
   const [from, setFrom] = useState('Glasgow, United Kingdom');
   const [to, setTo] = useState('Chennai, India');
@@ -68,28 +66,6 @@ export function ClassicSearchForm({ onSearch, isSearchActive, onEdit }: ClassicS
       setDate(selectedDate);
     }
   };
-
-  if (isSearchActive) {
-    return (
-        <div className="flex items-center justify-between p-4 bg-muted rounded-lg">
-            <div>
-                <p className="font-semibold text-lg">{from} to {to}</p>
-                <p className="text-sm text-muted-foreground">
-                    {date?.from ? format(date.from, 'MMM d') : ''}
-                    {tripType === 'round-trip' && date?.to ? ` - ${format(date.to, 'MMM d')}` : ''}
-                    {' · '}
-                    {passengers} Adult{passengers > 1 ? 's' : ''}
-                    {' · '}
-                    <span className="capitalize">{flightClass}</span>
-                </p>
-            </div>
-            <Button onClick={onEdit} variant="outline">
-                <Edit className="mr-2 h-4 w-4" />
-                Edit Search
-            </Button>
-        </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSearch} className="space-y-6">
