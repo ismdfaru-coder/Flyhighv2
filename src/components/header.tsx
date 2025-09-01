@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Search, Bot } from "lucide-react";
+import { Menu, Wand2, Search, Bot, Building, Car } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -14,16 +14,12 @@ import {
 
 export function Header() {
   const pathname = usePathname();
-  const isClassicMode = pathname === "/classic";
 
-  const ModeToggle = () => (
-    <Link href={isClassicMode ? "/" : "/classic"}>
-       <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
-        {isClassicMode ? <Wand2 /> : <Search />}
-        <span className="ml-2">{isClassicMode ? "AI Mode" : "Classic Mode"}</span>
-      </Button>
-    </Link>
-  );
+  const navLinks = [
+    { href: "/", label: "Flights", icon: <Wand2 /> },
+    { href: "/hotels", label: "Hotels", icon: <Building /> },
+    { href: "/car-hire", label: "Car hire", icon: <Car /> },
+  ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
@@ -32,6 +28,16 @@ export function Header() {
           <Link href="/" className="flex items-center gap-2">
             <span className="text-2xl font-bold text-white" style={{ fontFamily: "'Pacifico', serif" }}>FlyHigh</span>
           </Link>
+          <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
+            {navLinks.map((link) => (
+              <Link key={link.href} href={link.href}>
+                <Button variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
+                  {link.icon}
+                  {link.label}
+                </Button>
+              </Link>
+            ))}
+          </nav>
         </div>
 
         <div className="hidden md:flex items-center gap-2">
@@ -41,6 +47,12 @@ export function Header() {
               Itinerary Planner
             </Button>
           </Link>
+           <Link href="/classic">
+            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+              <Search />
+              Classic Search
+            </Button>
+          </Link>
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
             <div className="w-5 h-3 flex items-center justify-center">
               <i className="ri-flag-fill text-blue-400"></i>
@@ -48,7 +60,6 @@ export function Header() {
             <span className="text-sm font-medium text-white">USD</span>
             <i className="ri-arrow-down-s-line text-gray-300"></i>
           </div>
-          <ModeToggle />
           <button className="font-semibold rounded-md flex items-center justify-center cursor-pointer transition-all duration-300 whitespace-nowrap text-white bg-gradient-to-r from-[#FF6B35] to-[#FF8800] hover:shadow-lg before:content-[''] before:absolute before:inset-0 before:bg-transparent before:transition-all before:hover:bg-white/20 relative px-3 py-1.5 text-sm w-20 h-9">
             Login
           </button>
@@ -62,16 +73,26 @@ export function Header() {
               </SheetTrigger>
               <SheetContent>
                 <div className="mt-8 flex flex-col gap-4">
+                  <nav className="flex flex-col gap-2">
+                    {navLinks.map((link) => (
+                       <Link key={link.href} href={link.href}>
+                        <Button variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
+                          {link.icon}
+                          {link.label}
+                        </Button>
+                      </Link>
+                    ))}
+                  </nav>
                   <Link href="/itinerary-planner">
                      <Button variant="ghost" className="w-full justify-start">
                       <Bot />
                       Itinerary Planner
                      </Button>
                   </Link>
-                  <Link href={isClassicMode ? "/" : "/classic"}>
+                  <Link href="/classic">
                      <Button variant="ghost" className="w-full justify-start">
-                      {isClassicMode ? <Wand2 /> : <Search />}
-                      {isClassicMode ? "AI Mode" : "Classic Mode"}
+                      <Search />
+                      Classic Search
                      </Button>
                   </Link>
                   <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray_700/50 relative">

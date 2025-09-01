@@ -3,8 +3,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 export default function ClassicPage() {
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center p-4">
-      <Card className="w-full max-w-2xl">
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center p-4 pt-24">
+      <Card className="w-full max-w-2xl bg-card/80 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-2xl">Classic Flight Search</CardTitle>
           <CardDescription>
