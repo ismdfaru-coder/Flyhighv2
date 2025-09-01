@@ -18,7 +18,7 @@ const mockFlights: Flight[] = [
     { id: '5', airline: 'AeroFly', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', from: { code: 'SFO', airport: 'San Francisco', time: '22:00' }, to: { code: 'JFK', airport: 'New York JFK', time: '06:30' }, duration: '5h 30m', price: 410, stops: 0 },
 ];
 
-export default function FlightResultsView({ query }: { query: string }) {
+export default function FlightResultsView({ query, isPopup = false }: { query: string, isPopup?: boolean }) {
     const [parsedQuery, setParsedQuery] = useState<ParseFlightQueryOutput | null>(null);
     const [flights, setFlights] = useState<Flight[]>([]);
     const [loading, setLoading] = useState(true);
@@ -76,10 +76,11 @@ export default function FlightResultsView({ query }: { query: string }) {
         });
     }, [flights, sort]);
 
+    const containerClasses = isPopup ? "" : "container mx-auto max-w-4xl px-4 py-8";
 
     if (loading) {
         return (
-             <div className="container mx-auto max-w-4xl px-4 py-8">
+             <div className={containerClasses}>
                 <Skeleton className="h-8 w-3/4 mb-4" />
                 <Skeleton className="h-4 w-1/2 mb-8" />
                 <Skeleton className="h-28 w-full rounded-lg mb-8" />
@@ -100,20 +101,22 @@ export default function FlightResultsView({ query }: { query: string }) {
         return <Alert variant="destructive" className="m-8 max-w-2xl mx-auto"><Terminal className="h-4 w-4" /><AlertTitle>Error</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
     }
 
-    if (!query) {
+    if (!query && !isPopup) {
          return <div className="text-center py-20">Please go back and enter a search query.</div>
     }
 
     return (
-        <div className="container mx-auto max-w-4xl px-4 py-8">
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold tracking-tight">Your Request: "{query}"</h1>
-                 {parsedQuery && (
-                    <p className="text-muted-foreground mt-2">
-                        Flights to {parsedQuery.destination} {parsedQuery.dates ? `on ${parsedQuery.dates}`: ''}
-                    </p>
-                )}
-            </div>
+        <div className={containerClasses}>
+            {!isPopup && (
+                <div className="mb-8">
+                    <h1 className="text-3xl font-bold tracking-tight">Your Request: "{query}"</h1>
+                    {parsedQuery && (
+                        <p className="text-muted-foreground mt-2">
+                            Flights to {parsedQuery.destination} {parsedQuery.dates ? `on ${parsedQuery.dates}`: ''}
+                        </p>
+                    )}
+                </div>
+            )}
             
             {(isFetchingFlights) && (
                 <div className="space-y-4">
@@ -128,8 +131,8 @@ export default function FlightResultsView({ query }: { query: string }) {
             )}
 
             {!isFetchingFlights && (
-                <>
-                    <div className="flex justify-between items-center mb-4">
+                <div className="h-full flex flex-col">
+                    <div className="flex justify-between items-center mb-4 shrink-0">
                         <div className="text-sm text-muted-foreground">
                             {sortedFlights.length} results found.
                         </div>
@@ -147,14 +150,14 @@ export default function FlightResultsView({ query }: { query: string }) {
                         </DropdownMenu>
                     </div>
 
-                    <div className="space-y-4">
+                    <div className="space-y-4 overflow-y-auto">
                         {sortedFlights.length > 0 ? (
                             sortedFlights.map(flight => <FlightCard key={flight.id} flight={flight} />)
                         ) : (
                             <p>No flights found for your query.</p>
                         )}
                     </div>
-                </>
+                </div>
             )}
         </div>
     );

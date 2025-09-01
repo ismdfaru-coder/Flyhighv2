@@ -5,7 +5,6 @@ import { FlightSearchForm } from "@/components/flight-search-form";
 import { AIChat } from "@/components/ai-chat";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Bot } from "lucide-react";
-import { CSSTransition, SwitchTransition } from "react-transition-group";
 
 export default function Home() {
   const [initialQuery, setInitialQuery] = useState<string>("");

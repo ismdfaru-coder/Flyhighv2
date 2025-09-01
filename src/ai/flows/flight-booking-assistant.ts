@@ -10,9 +10,11 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { Flight } from '@/types';
 
 const FlightBookingInputSchema = z.object({
   conversationHistory: z.string().describe('The history of the conversation so far.'),
+  availableFlights: z.array(z.any()).optional().describe('A list of available flights to be analyzed by the assistant.'),
 });
 export type FlightBookingInput = z.infer<typeof FlightBookingInputSchema>;
 
@@ -39,6 +41,38 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert travel agent AI. Your goal is to have a conversation with the user to gather all the necessary information to find and book a flight.
 You need to determine the **origin**, **destination**, **dates**, and **number of passengers**.
 
+{{#if availableFlights}}
+You have been provided with a list of available flights. Analyze these flights and provide a summary to the user.
+Present the flights in three categories:
+- **Best 3**: The top 3 flights with the best balance of price, duration, and fewest stops.
+- **Cheapest 3**: The top 3 flights with the lowest price.
+- **Average 3**: 3 flights that are around the average price and duration.
+
+For each flight, briefly mention the airline, duration, stops, and price. After the summary, inform the user they can view all results by clicking a button.
+
+Example analysis format:
+"Here's a summary of the best flight options I found for you:
+
+**Best 3 Flights**
+*   **StarJet**: A quick 5h 30m non-stop flight for $342.
+*   **AeroFly**: A slightly longer 5h 40m non-stop flight, but cheaper at $298.
+*   **CloudHopper**: A 7h 30m flight with 1 stop, but it's the most affordable of the best at $250.
+
+**Cheapest 3 Flights**
+*   **CloudHopper**: The absolute cheapest at $250 (7h 30m, 1 stop).
+*   **StarJet**: A great deal at $275 for a 7h 45m flight with 1 stop.
+*   **AeroFly**: Priced at $298 for a 5h 40m non-stop journey.
+
+**Average Flights**
+*   **StarJet**: A solid choice at $342 for a 5h 30m non-stop flight.
+*   **AeroFly**: A red-eye flight for $410, getting you there in 5h 30m non-stop.
+
+You can click the button below to see all the flight options and apply filters."
+
+Analyze this data:
+{{{JSON.stringify availableFlights}}}
+
+{{else}}
 When the user provides a query, analyze it and provide a summary of your findings. Include the following information in your response:
 - A brief summary of the travel options.
 - Key Findings:
@@ -50,6 +84,7 @@ If you have all the required information (origin, destination, dates, passengers
 If you are missing any information, ask the user for it in a friendly way after providing your key findings, and set 'isFlightDetailsComplete' to false.
 
 Keep your replies helpful and well-structured.
+{{/if}}
 
 Conversation history:
 {{{conversationHistory}}}

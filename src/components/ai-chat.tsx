@@ -9,11 +9,21 @@ import { ScrollArea } from "./ui/scroll-area";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { Bot, Loader2, User } from "lucide-react";
 import FlightResultsView from "./flight-results-view";
+import { type Flight } from "@/types";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
 
 interface Message {
   role: 'user' | 'assistant';
   content: string;
 }
+
+const mockFlights: Flight[] = [
+    { id: '1', airline: 'StarJet', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', from: { code: 'SFO', airport: 'San Francisco', time: '08:00' }, to: { code: 'JFK', airport: 'New York JFK', time: '16:30' }, duration: '5h 30m', price: 342, stops: 0 },
+    { id: '2', airline: 'AeroFly', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', from: { code: 'SFO', airport: 'San Francisco', time: '10:15' }, to: { code: 'JFK', airport: 'New York JFK', time: '18:55' }, duration: '5h 40m', price: 298, stops: 0 },
+    { id: '3', airline: 'CloudHopper', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', from: { code: 'SFO', airport: 'San Francisco', time: '12:00' }, to: { code: 'JFK', airport: 'New York JFK', time: '22:30' }, duration: '7h 30m', price: 250, stops: 1 },
+    { id: '4', airline: 'StarJet', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', from: { code: 'SFO', airport: 'San Francisco', time: '14:30' }, to: { code: 'JFK', airport: 'New York JFK', time: '01:15', }, duration: '7h 45m', price: 275, stops: 1 },
+    { id: '5', airline: 'AeroFly', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', from: { code: 'SFO', airport: 'San Francisco', time: '22:00' }, to: { code: 'JFK', airport: 'New York JFK', time: '06:30' }, duration: '5h 30m', price: 410, stops: 0 },
+];
 
 export function AIChat({ initialQuery }: { initialQuery?: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -21,6 +31,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
   const [loading, setLoading] = useState(false);
   const [flightQuery, setFlightQuery] = useState<string | null>(null);
   const processedInitialQuery = useRef(false);
+  const [showResultsPopup, setShowResultsPopup] = useState(false);
 
   useEffect(() => {
     if (initialQuery && !processedInitialQuery.current) {
@@ -33,25 +44,27 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
     const content = messageContent || input;
     if (!content.trim()) return;
 
-    const userMessage: Message = { role: 'user', content };
-    setMessages((prev) => [...prev, userMessage]);
+    let currentMessages = messages;
+    if (messageContent !== initialQuery || !processedInitialQuery.current) {
+      const userMessage: Message = { role: 'user', content };
+      setMessages((prev) => [...prev, userMessage]);
+      currentMessages = [...messages, userMessage];
+    }
+    
     if (!messageContent) {
       setInput('');
     }
     setLoading(true);
-    setFlightQuery(null);
 
     try {
-      const conversationHistory = [...messages, userMessage].map(msg => `${msg.role}: ${msg.content}`).join('\n');
-      const request: FlightBookingInput = {
+      const conversationHistory = currentMessages.map(msg => `${msg.role}: ${msg.content}`).join('\n');
+      
+      let request: FlightBookingInput = {
         conversationHistory: conversationHistory,
       };
       
-      const response = await flightBookingAssistant(request);
+      let response = await flightBookingAssistant(request);
       
-      const assistantMessage: Message = { role: 'assistant', content: response.reply };
-      setMessages((prev) => [...prev, assistantMessage]);
-
       if (response.isFlightDetailsComplete && response.flightDetails) {
         const { destination, origin, dates, passengers } = response.flightDetails;
         const queryParts = [];
@@ -60,8 +73,19 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
         if (dates) queryParts.push(`on ${dates}`);
         if (passengers) queryParts.push(`for ${passengers} people`);
         
-        setFlightQuery(`Flights ${queryParts.join(' ')}`);
+        const newFlightQuery = `Flights ${queryParts.join(' ')}`;
+        setFlightQuery(newFlightQuery);
+
+        // Second call to AI with flight data for analysis
+        const analysisRequest: FlightBookingInput = {
+            conversationHistory: `${conversationHistory}\nassistant: ${response.reply}`,
+            availableFlights: mockFlights,
+        };
+        response = await flightBookingAssistant(analysisRequest);
       }
+
+      const assistantMessage: Message = { role: 'assistant', content: response.reply };
+      setMessages((prev) => [...prev, assistantMessage]);
 
     } catch (error) {
       const errorMessage: Message = { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' };
@@ -107,8 +131,18 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
       </ScrollArea>
       
       {flightQuery && (
-          <div className="mb-4">
-              <FlightResultsView query={flightQuery} />
+          <div className="mb-4 text-center">
+              <Dialog open={showResultsPopup} onOpenChange={setShowResultsPopup}>
+                <DialogTrigger asChild>
+                    <Button>View All Flights</Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-7xl h-[90vh]">
+                    <DialogHeader>
+                        <DialogTitle>Available Flights</DialogTitle>
+                    </DialogHeader>
+                    <FlightResultsView query={flightQuery} isPopup={true} />
+                </DialogContent>
+              </Dialog>
           </div>
       )}
 
