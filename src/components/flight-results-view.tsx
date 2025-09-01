@@ -24,45 +24,41 @@ export default function FlightResultsView({ query }: { query: string }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [sort, setSort] = useState('price_asc');
-    const [isConfirmed, setIsConfirmed] = useState(false);
-    const [isFetchingFlights, setIsFetchingFlights] = useState(false);
+    const [isFetchingFlights, setIsFetchingFlights] = useState(true);
 
     useEffect(() => {
         if (!query) {
             setLoading(false);
+            setIsFetchingFlights(false);
             return;
         }
 
-        const fetchQuery = async () => {
+        const fetchQueryAndFlights = async () => {
             setLoading(true);
+            setIsFetchingFlights(true);
             setError(null);
             setParsedQuery(null);
             setFlights([]);
-            setIsConfirmed(false);
             try {
                 const parsed = await parseFlightQuery({ query });
                 setParsedQuery(parsed);
+                // Simulate API call for flights
+                setTimeout(() => {
+                    setFlights(mockFlights);
+                    setIsFetchingFlights(false);
+                }, 1000);
             } catch (err) {
                 setError('Failed to parse query. Please try again.');
                 console.error(err);
+                setIsFetchingFlights(false);
             } finally {
                 setLoading(false);
             }
         };
 
-        fetchQuery();
+        fetchQueryAndFlights();
     }, [query]);
     
-    const handleConfirm = () => {
-        setIsConfirmed(true);
-        setIsFetchingFlights(true);
-        // Simulate API call for flights
-        setTimeout(() => {
-            setFlights(mockFlights);
-            setIsFetchingFlights(false);
-        }, 1000);
-    }
-
     const sortedFlights = useMemo(() => {
         return [...flights].sort((a, b) => {
             switch (sort) {
@@ -87,6 +83,15 @@ export default function FlightResultsView({ query }: { query: string }) {
                 <Skeleton className="h-8 w-3/4 mb-4" />
                 <Skeleton className="h-4 w-1/2 mb-8" />
                 <Skeleton className="h-28 w-full rounded-lg mb-8" />
+                 <div className="space-y-4 mt-8">
+                     <div className="flex justify-between items-center mb-4">
+                        <Skeleton className="h-5 w-24" />
+                        <Skeleton className="h-9 w-32" />
+                    </div>
+                    {[...Array(3)].map((_, i) => (
+                        <Skeleton key={i} className="h-40 w-full rounded-lg" />
+                    ))}
+                </div>
             </div>
         );
     }
@@ -103,28 +108,12 @@ export default function FlightResultsView({ query }: { query: string }) {
         <div className="container mx-auto max-w-4xl px-4 py-8">
             <div className="mb-8">
                 <h1 className="text-3xl font-bold tracking-tight">Your Request: "{query}"</h1>
+                 {parsedQuery && (
+                    <p className="text-muted-foreground mt-2">
+                        Flights to {parsedQuery.destination} {parsedQuery.dates ? `on ${parsedQuery.dates}`: ''}
+                    </p>
+                )}
             </div>
-
-            {parsedQuery && (
-                <Alert className="mb-8 bg-card/50 backdrop-blur-sm">
-                    <Terminal className="h-4 w-4" />
-                    <AlertTitle>AI Analysis</AlertTitle>
-                    <AlertDescription>
-                        <p>Here's what I understood from your request:</p>
-                        <ul className="list-disc pl-5 mt-2">
-                            <li><strong>Destination:</strong> {parsedQuery.destination || 'Not specified'}</li>
-                            <li><strong>Dates:</strong> {parsedQuery.dates || 'Not specified'}</li>
-                            <li><strong>Other Details:</strong> {parsedQuery.otherDetails || 'None'}</li>
-                        </ul>
-                    </AlertDescription>
-                    {!isConfirmed && (
-                         <div className="mt-4 flex gap-4">
-                            <Button onClick={handleConfirm}>Yes, find flights</Button>
-                            <Button variant="ghost">Edit details</Button>
-                        </div>
-                    )}
-                </Alert>
-            )}
             
             {(isFetchingFlights) && (
                 <div className="space-y-4">
@@ -138,7 +127,7 @@ export default function FlightResultsView({ query }: { query: string }) {
                 </div>
             )}
 
-            {isConfirmed && !isFetchingFlights && (
+            {!isFetchingFlights && (
                 <>
                     <div className="flex justify-between items-center mb-4">
                         <div className="text-sm text-muted-foreground">
