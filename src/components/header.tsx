@@ -32,10 +32,10 @@ export function Header() {
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} passHref>
                 <Button asChild variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
-                  <a>
+                  <span>
                     {link.icon}
                     {link.label}
-                  </a>
+                  </span>
                 </Button>
               </Link>
             ))}
@@ -79,10 +79,10 @@ export function Header() {
                     {navLinks.map((link) => (
                        <Link key={link.href} href={link.href} passHref>
                          <Button asChild variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
-                          <a>
+                          <span>
                             {link.icon}
                             {link.label}
-                          </a>
+                          </span>
                          </Button>
                        </Link>
                     ))}
