@@ -63,11 +63,11 @@ If you have all the required information (origin, destination, dates, passengers
 If you are still missing information after the initial query, continue asking the user for it in a friendly way.
 
 Once all details are gathered and if a list of available flights is provided, analyze them and provide a summary. Your summary should have three sections:
-1.  **The Best 3 Flights**: Select the top 3 flights based on a balance of price, duration, and stops.
+1.  **Best Flights**: Select the best flights based on a balance of price, duration, and stops. You should highlight at least 3, but can include more if they represent good value.
 2.  **The Cheapest Flight**: Identify the flight with the lowest price.
 3.  **The Fastest Flight**: Identify the flight with the shortest duration.
 
-Present the flight details clearly for each category.
+Present the flight details clearly for each category, using the provided flight data as the source.
 
 Keep your replies helpful and to the point.
 
