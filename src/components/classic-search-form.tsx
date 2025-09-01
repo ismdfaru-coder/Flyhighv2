@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -268,7 +267,7 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
             </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white rounded-md h-16 items-center text-black shadow-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white rounded-md h-20 items-center text-black shadow-lg">
             {/* From/To Section */}
             <div className="lg:col-span-2 h-full relative">
                 <div className="grid grid-cols-2 h-full items-center">
@@ -294,12 +293,12 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
                 <Popover>
                     <PopoverTrigger asChild>
                         <div className="grid grid-cols-2 items-center h-full text-black">
-                            <div className="text-center cursor-pointer h-full flex flex-col justify-center">
+                            <div className="cursor-pointer h-full flex flex-col justify-center px-6">
                                 <Label className="text-xs text-muted-foreground font-normal">Depart</Label>
                                 <p className="font-semibold text-base">{date?.from ? format(date.from, 'dd/MM/yyyy') : 'Select date'}</p>
                             </div>
                             <Separator orientation="vertical" className="h-10 my-auto" />
-                            <div className={cn("text-center cursor-pointer h-full flex flex-col justify-center", tripType === 'one-way' && 'text-muted-foreground')}>
+                            <div className={cn("cursor-pointer h-full flex flex-col justify-center px-6", tripType === 'one-way' && 'text-muted-foreground')}>
                                 <Label className="text-xs text-muted-foreground font-normal">Return</Label>
                                 <p className="font-semibold text-base">{tripType === 'round-trip' && date?.to ? format(date.to, 'dd/MM/yyyy') : (tripType === 'one-way' ? '-' : 'Select date')}</p>
                             </div>
@@ -333,5 +332,3 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
     </form>
   );
 }
-
-    
