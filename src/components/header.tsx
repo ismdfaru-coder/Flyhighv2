@@ -49,10 +49,6 @@ export function Header() {
                     Itinerary Planner
                 </Button>
             </Link>
-            <Link href="/classic" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 text-white hover:bg-white/10">
-                <Search className="h-4 w-4" />
-                Classic Search
-            </Link>
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
             <div className="w-5 h-3 flex items-center justify-center">
               <i className="ri-flag-fill text-blue-400"></i>
@@ -90,10 +86,6 @@ export function Header() {
                         <Bot className="h-4 w-4" />
                         Itinerary Planner
                      </Button>
-                   </Link>
-                   <Link href="/classic" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 w-full justify-start">
-                      <Search className="h-4 w-4" />
-                      Classic Search
                    </Link>
                   <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray_700/50 relative">
                     <div className="w-5 h-3 flex items-center justify-center">
