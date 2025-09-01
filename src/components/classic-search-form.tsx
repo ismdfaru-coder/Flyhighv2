@@ -35,7 +35,9 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
   const [tripType, setTripType] = useState("round-trip");
   const [from, setFrom] = useState('Glasgow, United Kingdom');
   const [to, setTo] = useState('Chennai, India');
-  const [passengers, setPassengers] = useState(1);
+  const [adults, setAdults] = useState(1);
+  const [children, setChildren] = useState(0);
+  const [childAges, setChildAges] = useState<number[]>([]);
   const [flightClass, setFlightClass] = useState("economy");
   const [directOnly, setDirectOnly] = useState(false);
 
@@ -85,8 +87,9 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
         query += queryParts.join(' ');
     }
 
+    const passengerCount = adults + children;
     const otherParts = [];
-    if (passengers > 0) otherParts.push(`for ${passengers} people`);
+    if (passengerCount > 0) otherParts.push(`for ${passengerCount} people`);
     if (directOnly) otherParts.push('direct');
     
     onSearch(`${query} ${otherParts.join(' ')}`);
@@ -107,6 +110,25 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
     }
   }
 
+  const handleChildrenChange = (newCount: number) => {
+    const count = Math.max(0, newCount);
+    setChildren(count);
+    setChildAges(prevAges => {
+        const newAges = [...prevAges];
+        newAges.length = count;
+        return newAges.fill(0, prevAges.length);
+    });
+  }
+
+  const handleChildAgeChange = (index: number, age: string) => {
+    const newAges = [...childAges];
+    newAges[index] = parseInt(age, 10);
+    setChildAges(newAges);
+  }
+
+  const totalPassengers = adults + children;
+
+
   return (
     <form onSubmit={handleSearch} className="space-y-6">
       <div className="flex items-center justify-between">
@@ -123,20 +145,53 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
             <Popover>
                 <PopoverTrigger asChild>
                     <Button variant="ghost" className="text-muted-foreground">
-                        {passengers} Adult{passengers > 1 ? 's' : ''}
+                        {totalPassengers} passenger{totalPassengers > 1 ? 's' : ''}
                         <ChevronDown className="ml-2 h-4 w-4" />
                     </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-56">
-                    <div className="space-y-4">
+                <PopoverContent className="w-80">
+                    <div className="space-y-4 p-4">
                         <div className="flex items-center justify-between">
-                            <Label>Adults</Label>
+                            <div>
+                                <Label className="font-semibold">Adults</Label>
+                                <p className="text-xs text-muted-foreground">Aged 18+</p>
+                            </div>
                             <div className="flex items-center gap-2">
-                                <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => setPassengers(p => Math.max(1, p - 1))} type="button"><Minus className="h-4 w-4" /></Button>
-                                <span>{passengers}</span>
-                                <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => setPassengers(p => p + 1)} type="button"><Plus className="h-4 w-4" /></Button>
+                                <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => setAdults(p => Math.max(1, p - 1))} type="button"><Minus className="h-4 w-4" /></Button>
+                                <span className="w-4 text-center">{adults}</span>
+                                <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => setAdults(p => p + 1)} type="button"><Plus className="h-4 w-4" /></Button>
                             </div>
                         </div>
+                        <div className="flex items-center justify-between">
+                             <div>
+                                <Label className="font-semibold">Children</Label>
+                                <p className="text-xs text-muted-foreground">Aged 0 to 17</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleChildrenChange(children - 1)} type="button"><Minus className="h-4 w-4" /></Button>
+                                <span className="w-4 text-center">{children}</span>
+                                <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleChildrenChange(children + 1)} type="button"><Plus className="h-4 w-4" /></Button>
+                            </div>
+                        </div>
+                         {children > 0 && (
+                            <div className="space-y-4 pt-4 border-t">
+                                {Array.from({ length: children }).map((_, index) => (
+                                    <div key={index} className="grid grid-cols-2 items-center gap-4">
+                                        <Label htmlFor={`child-age-${index}`} className="text-sm">Age of child {index + 1}</Label>
+                                         <Select onValueChange={(value) => handleChildAgeChange(index, value)}>
+                                            <SelectTrigger id={`child-age-${index}`}>
+                                                <SelectValue placeholder="Select age" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {Array.from({ length: 18 }).map((_, age) => (
+                                                    <SelectItem key={age} value={age.toString()}>{age}</SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                     </div>
                 </PopoverContent>
             </Popover>
@@ -214,7 +269,7 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 p-1 rounded-md">
-                <div className="flex items-center border border-input rounded-md px-3 h-14 bg-white">
+                <div className="flex items-center rounded-md px-3 h-14 bg-white">
                     <div className="flex flex-col">
                         <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
                         <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0" />
@@ -223,7 +278,7 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
                 <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="mx-auto">
                     <ArrowLeftRight className="h-4 w-4" />
                 </Button>
-                <div className="flex items-center border border-input rounded-md px-3 h-14 bg-white">
+                <div className="flex items-center rounded-md px-3 h-14 bg-white">
                     <div className="flex flex-col">
                         <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
                         <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0" />
@@ -233,7 +288,7 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
             <div className="lg:col-span-2">
                 <Popover>
                     <PopoverTrigger asChild>
-                        <div className="grid grid-cols-2 items-center bg-white border border-input rounded-md h-14 text-black">
+                        <div className="grid grid-cols-2 items-center bg-white rounded-md h-14 text-black">
                             <div className="text-center cursor-pointer p-2 h-full flex flex-col justify-center">
                                 <Label className="text-xs text-muted-foreground font-normal">Depart</Label>
                                 <p className="font-semibold">{date?.from ? format(date.from, 'E, dd MMM') : 'Select date'}</p>
@@ -257,8 +312,8 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
                 </Popover>
             </div>
             <div className="flex items-center space-x-2">
-                <Checkbox id="direct-flights" checked={directOnly} onCheckedChange={(checked) => setDirectOnly(Boolean(checked))} />
-                <Label htmlFor="direct-flights">Direct flights only</Label>
+                <Checkbox id="direct-flights-main" checked={directOnly} onCheckedChange={(checked) => setDirectOnly(Boolean(checked))} />
+                <Label htmlFor="direct-flights-main">Direct flights only</Label>
             </div>
         </div>
       )}
@@ -271,7 +326,6 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
 
     </form>
   );
-
-    
+}
 
     
