@@ -19,11 +19,10 @@ export default function ClassicPage() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Search className="h-6 w-6 text-primary" />
-            <CardTitle className="text-2xl">Classic Flight Search</CardTitle>
+            <CardTitle className="text-2xl">
+                Find your perfect flight with our traditional search.
+            </CardTitle>
           </div>
-          <CardDescription>
-            Find your perfect flight with our traditional search.
-          </CardDescription>
         </CardHeader>
         <CardContent>
           <ClassicSearchForm onSearch={handleSearch} />
