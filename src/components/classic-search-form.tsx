@@ -87,7 +87,7 @@ export function ClassicSearchForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <Label htmlFor="dates">Dates</Label>
+          <Label>Dates</Label>
           <Popover>
             <PopoverTrigger asChild>
               <Button
@@ -119,7 +119,7 @@ export function ClassicSearchForm() {
                 mode={tripType === 'round-trip' ? 'range' : 'single'}
                 defaultMonth={date?.from}
                 selected={date}
-                onSelect={setDate}
+                onSelect={(d) => setDate(d as DateRange | undefined)}
                 numberOfMonths={2}
               />
             </PopoverContent>
@@ -171,7 +171,7 @@ export function ClassicSearchForm() {
             <Checkbox id="direct-flights" />
             <Label htmlFor="direct-flights">Direct flights only</Label>
         </div>
-        <Button type="submit" className="bg-green-600 hover:bg-green-700 text-white" size="lg">
+        <Button type="submit" size="lg">
             Search Flights
             <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
