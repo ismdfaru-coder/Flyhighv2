@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { Separator } from "./ui/separator";
 
 interface ClassicSearchFormProps {
   onSearch: (query: string) => void;
@@ -267,14 +268,16 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
             </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-0 bg-white rounded-md h-20 items-center text-black shadow-lg">
-            <div className="lg:col-span-3 h-full relative">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white rounded-md h-16 items-center text-black shadow-lg">
+            {/* From/To Section */}
+            <div className="lg:col-span-2 h-full relative">
                 <div className="grid grid-cols-2 h-full items-center">
                     <div className="h-full flex flex-col justify-center px-6">
                         <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
                         <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0 w-full text-base" />
                     </div>
-                    <div className="h-full flex flex-col justify-center px-6 border-l">
+                    <Separator orientation="vertical" className="h-10 my-auto" />
+                    <div className="h-full flex flex-col justify-center px-6">
                          <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
                         <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full text-base" />
                     </div>
@@ -283,15 +286,20 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
                     <ArrowLeftRight className="h-4 w-4 text-white" />
                 </Button>
             </div>
+            
+            <Separator orientation="vertical" className="h-10 my-auto hidden lg:block" />
+
+            {/* Date Section */}
             <div className="lg:col-span-2 h-full">
                 <Popover>
                     <PopoverTrigger asChild>
                         <div className="grid grid-cols-2 items-center h-full text-black">
-                            <div className="text-center cursor-pointer p-2 h-full flex flex-col justify-center border-l">
+                            <div className="text-center cursor-pointer h-full flex flex-col justify-center">
                                 <Label className="text-xs text-muted-foreground font-normal">Depart</Label>
                                 <p className="font-semibold text-base">{date?.from ? format(date.from, 'dd/MM/yyyy') : 'Select date'}</p>
                             </div>
-                            <div className={cn("text-center cursor-pointer p-2 h-full flex flex-col justify-center border-l", tripType === 'one-way' && 'text-muted-foreground')}>
+                            <Separator orientation="vertical" className="h-10 my-auto" />
+                            <div className={cn("text-center cursor-pointer h-full flex flex-col justify-center", tripType === 'one-way' && 'text-muted-foreground')}>
                                 <Label className="text-xs text-muted-foreground font-normal">Return</Label>
                                 <p className="font-semibold text-base">{tripType === 'round-trip' && date?.to ? format(date.to, 'dd/MM/yyyy') : (tripType === 'one-way' ? '-' : 'Select date')}</p>
                             </div>
@@ -325,3 +333,5 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
     </form>
   );
 }
+
+    
