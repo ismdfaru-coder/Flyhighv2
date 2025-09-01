@@ -268,24 +268,19 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="lg:col-span-2 grid grid-cols-[1fr_min-content_1fr] items-center p-0 rounded-md bg-white text-black h-14">
-                <div className="flex items-center rounded-l-md px-3 h-full">
-                    <div className="flex flex-col w-full">
-                        <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
-                        <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0 w-full" />
-                    </div>
+            <div className="lg:col-span-2 relative bg-white rounded-md flex items-center h-14">
+                <div className="flex-1 px-3">
+                    <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
+                    <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0 w-full" />
                 </div>
-                <div className="h-full flex items-center">
-                    <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="z-10 bg-white hover:bg-gray-100 rounded-full h-8 w-8 border">
-                        <ArrowLeftRight className="h-4 w-4" />
-                    </Button>
+                <div className="h-full w-px bg-border"></div>
+                <div className="flex-1 px-3">
+                    <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
+                    <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full" />
                 </div>
-                <div className="flex items-center rounded-r-md px-3 h-full border-l">
-                    <div className="flex flex-col w-full">
-                        <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
-                        <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full" />
-                    </div>
-                </div>
+                <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-white hover:bg-gray-100 rounded-full h-8 w-8 border">
+                    <ArrowLeftRight className="h-4 w-4" />
+                </Button>
             </div>
             <div className="lg:col-span-2">
                 <Popover>
@@ -328,6 +323,5 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
 
     </form>
   );
-}
 
     
