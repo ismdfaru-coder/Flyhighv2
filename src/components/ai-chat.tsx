@@ -108,7 +108,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
                 </Avatar>
               )}
               <div className={`p-3 rounded-lg max-w-[75%] ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                <p className="text-sm">{message.content}</p>
               </div>
                {message.role === 'user' && (
                 <Avatar className="h-8 w-8">
