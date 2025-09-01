@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 export default function ClassicPage() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
-      <Card className="w-full bg-card/80 backdrop-blur-sm">
+      <Card className="w-full">
         <CardHeader>
           <div className="flex items-center gap-2">
             <Search className="h-6 w-6 text-primary" />

@@ -63,10 +63,10 @@ export function ClassicSearchForm() {
   return (
     <form onSubmit={handleSearch} className="space-y-6">
       <RadioGroup value={tripType} onValueChange={setTripType} className="flex items-center space-x-2">
-        <RadioGroupItem value="one-way" id="one-way" className="sr-only" />
-        <Label htmlFor="one-way" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'one-way' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>One-way</Label>
         <RadioGroupItem value="round-trip" id="round-trip" className="sr-only" />
         <Label htmlFor="round-trip" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'round-trip' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>Round-trip</Label>
+        <RadioGroupItem value="one-way" id="one-way" className="sr-only" />
+        <Label htmlFor="one-way" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'one-way' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>One-way</Label>
         <RadioGroupItem value="multi-city" id="multi-city" className="sr-only" />
         <Label htmlFor="multi-city" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'multi-city' ? 'bg-muted text-muted-foreground' : 'bg-muted')}>Multi-city</Label>
       </RadioGroup>
