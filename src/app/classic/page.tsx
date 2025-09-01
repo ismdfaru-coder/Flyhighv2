@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState }ain;
+import { useState } from "react";
 import { ClassicSearchForm } from "@/components/classic-search-form";
 import FlightResultsView from "@/components/flight-results-view";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
