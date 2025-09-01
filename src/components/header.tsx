@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, ChevronDown } from "lucide-react";
+import { Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -9,37 +9,28 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 export function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
-      <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
+      <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2">
-            <span className="text-3xl font-bold text-white" style={{ fontFamily: "'Playwrite BE VLG', cursive" }}>FlyHigh</span>
+            <span className="text-2xl font-bold text-white" style={{ fontFamily: "'Pacifico', serif" }}>FlyHigh</span>
           </Link>
         </div>
 
-        <div className="hidden md:flex items-center gap-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
-                USD <ChevronDown className="ml-1 h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem>USD</DropdownMenuItem>
-              <DropdownMenuItem>EUR</DropdownMenuItem>
-              <DropdownMenuItem>GBP</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <Button>Login</Button>
+        <div className="hidden md:flex items-center gap-4">
+          <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
+            <div className="w-5 h-3 flex items-center justify-center">
+              <i className="ri-flag-fill text-blue-400"></i>
+            </div>
+            <span className="text-sm font-medium text-white">USD</span>
+            <i className="ri-arrow-down-s-line text-gray-300"></i>
+          </div>
+          <button className="font-semibold rounded-md flex items-center justify-center cursor-pointer transition-all duration-300 whitespace-nowrap text-white bg-gradient-to-r from-[#FF6B35] to-[#FF8800] hover:shadow-lg before:content-[''] before:absolute before:inset-0 before:bg-transparent before:transition-all before:hover:bg-white/20 relative px-3 py-1.5 text-sm w-20 h-9">
+            Login
+          </button>
         </div>
         <div className="md:hidden">
             <Sheet>
@@ -50,19 +41,16 @@ export function Header() {
               </SheetTrigger>
               <SheetContent>
                 <div className="mt-8 flex flex-col gap-4">
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="w-full justify-start">
-                            USD <ChevronDown className="ml-auto h-4 w-4" />
-                        </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent className="w-56">
-                        <DropdownMenuItem>USD</DropdownMenuItem>
-                        <DropdownMenuItem>EUR</DropdownMenuItem>
-                        <DropdownMenuItem>GBP</DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                    <Button>Login</Button>
+                  <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray-700/50 relative">
+                    <div className="w-5 h-3 flex items-center justify-center">
+                      <i className="ri-flag-fill text-blue-400"></i>
+                    </div>
+                    <span className="text-sm font-medium">USD</span>
+                    <i className="ri-arrow-down-s-line text-gray-300 ml-auto"></i>
+                  </div>
+                  <button className="font-semibold rounded-md flex items-center justify-center cursor-pointer transition-all duration-300 whitespace-nowrap text-white bg-gradient-to-r from-[#FF6B35] to-[#FF8800] hover:shadow-lg relative px-3 py-1.5 text-sm h-9 w-full">
+                    Login
+                  </button>
                 </div>
               </SheetContent>
             </Sheet>

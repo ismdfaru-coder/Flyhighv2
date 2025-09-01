@@ -2,10 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Mic, Send } from "lucide-react";
-
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 
 interface FlightSearchFormProps {
   defaultQuery?: string;
@@ -31,26 +27,46 @@ export function FlightSearchForm({ defaultQuery = "", asButton = false }: Flight
 
   if (asButton) {
     return (
-      <Button variant="outline" size="sm" onClick={handleButtonClick} className="bg-white/10 text-white border-white/20 hover:bg-white/20">
+      <button onClick={handleButtonClick} className="px-6 py-3 bg-white/20 backdrop-blur-sm text-white rounded-full hover:bg-white/30 transition-all duration-300 whitespace-nowrap cursor-pointer">
         {query}
-      </Button>
+      </button>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full items-center">
-      <div className="relative flex-grow">
-        <Mic className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-        <Input
-          type="text"
-          placeholder="Type your needs"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          className="pl-12 pr-12 h-14 text-md bg-white text-black placeholder:text-neutral-500 rounded-full"
-        />
-        <Button type="submit" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-neutral-200 hover:bg-neutral-300">
-            <Send className="h-5 w-5 text-neutral-600" />
-        </Button>
+    <form onSubmit={handleSubmit} className="flex items-center justify-center flex-shrink-0">
+      <div className="max-w-[804px] w-full rounded-[17px] mb-6 overflow-hidden p-0.5 shadow-lg bg-gradient-to-r from-gray-100 to-gray-200">
+        <div className="w-full bg-white rounded-2xl">
+          <div className="px-4 pt-3.5 pb-1.5">
+            <textarea
+              name="input-bar"
+              placeholder="Type your needs"
+              className="w-full p-0 min-h-[24px] rounded-none placeholder:text-gray-400 placeholder:text-sm text-sm resize-none border-none outline-none bg-transparent text-black"
+              rows={1}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  handleSubmit(e);
+                }
+              }}
+            ></textarea>
+          </div>
+          <div className="flex items-center justify-between h-11 pl-2 pr-1.5">
+            <div className="flex items-center gap-2">
+              <div className="p-1.5 rounded-full bg-[#FF6B35]/10 cursor-pointer transition hover:bg-[#FF6B35]/20">
+                <div className="w-4 h-4 flex items-center justify-center">
+                  <i className="ri-mic-line text-[#FF6B35]"></i>
+                </div>
+              </div>
+            </div>
+            <button type="submit" disabled={!query.trim()} className="p-1.5 rounded-full transition-all cursor-pointer bg-gray-300 disabled:cursor-not-allowed enabled:bg-primary">
+              <div className="w-4 h-4 flex items-center justify-center">
+                <i className="ri-send-plane-line text-white"></i>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
     </form>
   );
