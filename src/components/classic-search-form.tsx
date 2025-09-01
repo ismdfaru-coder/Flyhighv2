@@ -268,7 +268,7 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="lg:col-span-2 grid grid-cols-[1fr_auto_1fr] items-center p-0 rounded-md bg-white text-black h-14">
+            <div className="lg:col-span-2 grid grid-cols-[1fr_min-content_1fr] items-center p-0 rounded-md bg-white text-black h-14">
                 <div className="flex items-center rounded-l-md px-3 h-full">
                     <div className="flex flex-col w-full">
                         <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
@@ -276,7 +276,7 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
                     </div>
                 </div>
                 <div className="h-full flex items-center">
-                    <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="mx-auto z-10 bg-white hover:bg-gray-100 rounded-full h-8 w-8 border">
+                    <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="z-10 bg-white hover:bg-gray-100 rounded-full h-8 w-8 border">
                         <ArrowLeftRight className="h-4 w-4" />
                     </Button>
                 </div>
