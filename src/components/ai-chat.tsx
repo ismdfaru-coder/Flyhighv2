@@ -31,6 +31,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
   const [flightQuery, setFlightQuery] = useState<string | null>(null);
   const processedInitialQuery = useRef(false);
   const [showFlightResults, setShowFlightResults] = useState(false);
+  const [showViewFlightsButton, setShowViewFlightsButton] = useState(false);
 
   useEffect(() => {
     if (initialQuery && !processedInitialQuery.current) {
@@ -43,6 +44,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
     const content = messageContent || input;
     if (!content.trim()) return;
 
+    setShowViewFlightsButton(false);
     let currentMessages = messages;
     if (!messageContent || !processedInitialQuery.current) {
       const userMessage: Message = { role: 'user', content };
@@ -81,6 +83,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
             availableFlights: mockFlights,
         };
         response = await flightBookingAssistant(analysisRequest);
+        setShowViewFlightsButton(true);
       }
 
       const assistantMessage: Message = { role: 'assistant', content: response.reply };
@@ -129,7 +132,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
         </div>
       </ScrollArea>
       
-      {flightQuery && (
+      {showViewFlightsButton && (
           <div className="mb-4 text-center">
               <Button onClick={() => setShowFlightResults(!showFlightResults)}>
                 {showFlightResults ? 'Hide Results' : 'View All Flights'}

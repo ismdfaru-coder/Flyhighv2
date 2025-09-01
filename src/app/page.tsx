@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -33,21 +34,22 @@ export default function Home() {
         </p>
       </div>
 
-      <div className="mb-8 w-full max-w-4xl">
-        <FlightSearchForm onSearch={handleSearch} />
-      </div>
-
       {!showChat && (
-         <div className="flex flex-wrap justify-center gap-4 max-w-5xl">
-            {suggestedPrompts.map((prompt) => (
-              <FlightSearchForm key={prompt} defaultQuery={prompt} asButton onSearch={handleSearch} />
-            ))}
-        </div>
+        <>
+          <div className="mb-8 w-full max-w-4xl">
+            <FlightSearchForm onSearch={handleSearch} />
+          </div>
+          <div className="flex flex-wrap justify-center gap-4 max-w-5xl">
+              {suggestedPrompts.map((prompt) => (
+                <FlightSearchForm key={prompt} defaultQuery={prompt} asButton onSearch={handleSearch} />
+              ))}
+          </div>
+        </>
       )}
 
       {showChat && (
          <div className="w-full max-w-4xl flex-grow">
-            <Card className="w-full min-h-[60vh] flex flex-col bg-card/80 backdrop-blur-sm">
+            <Card className="w-full min-h-[75vh] flex flex-col bg-card/80 backdrop-blur-sm">
                 <CardHeader>
                     <div className="flex items-center gap-2">
                     <Bot className="h-6 w-6 text-primary" />
