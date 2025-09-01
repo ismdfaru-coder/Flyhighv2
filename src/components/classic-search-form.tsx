@@ -33,8 +33,8 @@ interface FlightLeg {
 
 export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
   const [tripType, setTripType] = useState("round-trip");
-  const [from, setFrom] = useState('Glasgow, United Kingdom');
-  const [to, setTo] = useState('Chennai, India');
+  const [from, setFrom] = useState('Glasgow (Any)');
+  const [to, setTo] = useState('Chennai (MAA)');
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
   const [childAges, setChildAges] = useState<number[]>([]);
@@ -267,32 +267,33 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
             </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="lg:col-span-3 relative bg-white rounded-md flex items-center h-14">
-                <div className="flex-1 px-3">
-                    <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
-                    <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0 w-full" />
-                </div>
-                <div className="h-full w-px bg-border"></div>
-                <div className="flex-1 pl-3 pr-6">
-                    <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
-                    <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-0 bg-white rounded-md h-20 items-center text-black shadow-lg">
+            <div className="lg:col-span-3 h-full relative">
+                <div className="grid grid-cols-2 h-full items-center">
+                    <div className="h-full flex flex-col justify-center px-6">
+                        <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
+                        <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0 w-full text-base" />
+                    </div>
+                    <div className="h-full flex flex-col justify-center px-6 border-l">
+                         <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
+                        <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full text-base" />
+                    </div>
                 </div>
                 <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-background hover:bg-accent rounded-full h-8 w-8 border">
-                    <ArrowLeftRight className="h-4 w-4" />
+                    <ArrowLeftRight className="h-4 w-4 text-white" />
                 </Button>
             </div>
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 h-full">
                 <Popover>
                     <PopoverTrigger asChild>
-                        <div className="grid grid-cols-2 items-center bg-white rounded-md h-14 text-black">
-                            <div className="text-center cursor-pointer p-2 h-full flex flex-col justify-center">
+                        <div className="grid grid-cols-2 items-center h-full text-black">
+                            <div className="text-center cursor-pointer p-2 h-full flex flex-col justify-center border-l">
                                 <Label className="text-xs text-muted-foreground font-normal">Depart</Label>
-                                <p className="font-semibold">{date?.from ? format(date.from, 'E, dd MMM') : 'Select date'}</p>
+                                <p className="font-semibold text-base">{date?.from ? format(date.from, 'dd/MM/yyyy') : 'Select date'}</p>
                             </div>
                             <div className={cn("text-center cursor-pointer p-2 h-full flex flex-col justify-center border-l", tripType === 'one-way' && 'text-muted-foreground')}>
                                 <Label className="text-xs text-muted-foreground font-normal">Return</Label>
-                                <p className="font-semibold">{tripType === 'round-trip' && date?.to ? format(date.to, 'E, dd MMM') : (tripType === 'one-way' ? '-' : 'Select date')}</p>
+                                <p className="font-semibold text-base">{tripType === 'round-trip' && date?.to ? format(date.to, 'dd/MM/yyyy') : (tripType === 'one-way' ? '-' : 'Select date')}</p>
                             </div>
                         </div>
                     </PopoverTrigger>
@@ -308,14 +309,14 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
                     </PopoverContent>
                 </Popover>
             </div>
-            <div className="flex items-center space-x-2">
-                <Checkbox id="direct-flights-main" checked={directOnly} onCheckedChange={(checked) => setDirectOnly(Boolean(checked))} />
-                <Label htmlFor="direct-flights-main">Direct flights only</Label>
-            </div>
         </div>
       )}
-
-      <div className="flex justify-end">
+      
+      <div className="flex justify-between items-center mt-4">
+        <div className="flex items-center space-x-2">
+            <Checkbox id="direct-flights-main" checked={directOnly} onCheckedChange={(checked) => setDirectOnly(Boolean(checked))} />
+            <Label htmlFor="direct-flights-main">Direct flights only</Label>
+        </div>
         <Button type="submit" size="lg" className="text-lg">
             Search Flights
         </Button>
@@ -323,5 +324,4 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
 
     </form>
   );
-
-    
+}
