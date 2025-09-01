@@ -267,7 +267,7 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
             </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white rounded-md h-20 items-center text-black shadow-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 bg-white rounded-md h-20 items-stretch text-black shadow-lg">
             {/* From/To Section */}
             <div className="lg:col-span-2 h-full relative">
                 <div className="grid grid-cols-[1fr_auto_1fr] h-full items-center">
