@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -213,26 +214,26 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
         <div className="space-y-2">
             {multiCityLegs.map((leg, index) => (
                 <div key={leg.id} className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto_auto] lg:grid-cols-7 gap-2">
-                    <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 bg-input p-1 rounded-md">
+                    <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 bg-white text-black p-1 rounded-md">
                         <div className="relative">
-                            <Label htmlFor={`from-${leg.id}`} className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">From</Label>
-                            <Input id={`from-${leg.id}`} placeholder="Departure" className="border-0 bg-transparent text-foreground" value={leg.from} onChange={(e) => handleLegChange(leg.id, 'from', e.target.value)} />
+                            <Label htmlFor={`from-${leg.id}`} className="absolute -top-2 left-2 bg-white px-1 text-xs text-gray-500">From</Label>
+                            <Input id={`from-${leg.id}`} placeholder="Departure" className="border-0 bg-transparent" value={leg.from} onChange={(e) => handleLegChange(leg.id, 'from', e.target.value)} />
                         </div>
                         <Button variant="ghost" size="icon" type="button" onClick={() => handleLegChange(leg.id, 'from', leg.to) && handleLegChange(leg.id, 'to', leg.from)} className="mx-auto">
                            <ArrowLeftRight className="h-4 w-4" />
                         </Button>
                         <div className="relative">
-                            <Label htmlFor={`to-${leg.id}`} className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">To</Label>
-                            <Input id={`to-${leg.id}`} placeholder="Destination" className="border-0 bg-transparent text-foreground" value={leg.to} onChange={(e) => handleLegChange(leg.id, 'to', e.target.value)} />
+                            <Label htmlFor={`to-${leg.id}`} className="absolute -top-2 left-2 bg-white px-1 text-xs text-gray-500">To</Label>
+                            <Input id={`to-${leg.id}`} placeholder="Destination" className="border-0 bg-transparent" value={leg.to} onChange={(e) => handleLegChange(leg.id, 'to', e.target.value)} />
                         </div>
                     </div>
                     <div className="lg:col-span-3">
                         <Popover>
                             <PopoverTrigger asChild>
-                                <div className="grid grid-cols-1 items-center bg-input p-1 rounded-md h-full cursor-pointer">
+                                <div className="grid grid-cols-1 items-center bg-white text-black p-1 rounded-md h-full cursor-pointer">
                                     <div className="relative text-center p-2 rounded-sm">
-                                        <p className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">Depart</p>
-                                        <p className="font-semibold text-foreground">{leg.date ? format(leg.date, 'E, dd MMM yyyy') : 'Select date'}</p>
+                                        <p className="absolute -top-2 left-2 bg-white px-1 text-xs text-gray-500">Depart</p>
+                                        <p className="font-semibold">{leg.date ? format(leg.date, 'E, dd MMM yyyy') : 'Select date'}</p>
                                     </div>
                                 </div>
                             </PopoverTrigger>
@@ -264,46 +265,46 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
             </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-10 gap-2">
-          <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 bg-input p-1 rounded-md">
-            <div className="relative">
-              <Label htmlFor="from-main" className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">From</Label>
-              <Input id="from-main" placeholder="Departure" className="border-0 bg-transparent" value={from} onChange={(e) => setFrom(e.target.value)} />
-            </div>
-            <Button variant="ghost" size="icon" type="button" onClick={() => { const temp = from; setFrom(to); setTo(temp); }} className="mx-auto">
-              <ArrowLeftRight className="h-4 w-4" />
-            </Button>
-            <div className="relative">
-              <Label htmlFor="to-main" className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">To</Label>
-              <Input id="to-main" placeholder="Destination" className="border-0 bg-transparent" value={to} onChange={(e) => setTo(e.target.value)} />
-            </div>
-          </div>
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <Popover>
-              <PopoverTrigger asChild>
-                <div className="grid grid-cols-2 items-center bg-input p-1 rounded-md h-full cursor-pointer">
-                    <div className="relative text-center p-2 rounded-sm border-r border-border">
-                        <p className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">Depart</p>
-                        <p className="font-semibold">{date?.from ? format(date.from, 'E, dd MMM yyyy') : 'Select date'}</p>
-                    </div>
-                    <div className={cn("relative text-center p-2 rounded-sm", tripType === 'one-way' && 'opacity-50')}>
-                        <p className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">Return</p>
-                        <p className="font-semibold">{date?.to ? format(date.to, 'E, dd MMM yyyy') : (tripType === 'one-way' ? '—' : 'Select date')}</p>
-                    </div>
+        <div className="grid grid-cols-1 lg:grid-cols-7 gap-2">
+            <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 bg-white text-black p-1 rounded-md">
+                <div className="relative">
+                    <Label htmlFor="from-main" className="absolute -top-2 left-2 bg-white px-1 text-xs text-gray-500">From</Label>
+                    <Input id="from-main" placeholder="Departure" className="border-0 bg-transparent" value={from} onChange={(e) => setFrom(e.target.value)} />
                 </div>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  initialFocus
-                  mode={tripType === 'round-trip' ? 'range' : 'single'}
-                  defaultMonth={date?.from}
-                  selected={tripType === 'one-way' ? date?.from : date}
-                  onSelect={(day) => handleDateSelect(day as DateRange | undefined)}
-                  numberOfMonths={2}
-                />
-              </PopoverContent>
-            </Popover>
-          </div>
+                <Button variant="ghost" size="icon" type="button" onClick={() => { const temp = from; setFrom(to); setTo(temp); }} className="mx-auto">
+                    <ArrowLeftRight className="h-4 w-4" />
+                </Button>
+                <div className="relative">
+                    <Label htmlFor="to-main" className="absolute -top-2 left-2 bg-white px-1 text-xs text-gray-500">To</Label>
+                    <Input id="to-main" placeholder="Destination" className="border-0 bg-transparent" value={to} onChange={(e) => setTo(e.target.value)} />
+                </div>
+            </div>
+            <div className="lg:col-span-3">
+                <Popover>
+                    <PopoverTrigger asChild>
+                        <div className="grid grid-cols-2 items-center bg-white text-black p-1 rounded-md h-full cursor-pointer">
+                            <div className="relative text-center p-2 rounded-sm">
+                                <p className="absolute -top-2 left-2 bg-white px-1 text-xs text-gray-500">Depart</p>
+                                <p className="font-semibold">{date?.from ? format(date.from, 'E, dd MMM') : 'Select date'}</p>
+                            </div>
+                            <div className={cn("relative text-center p-2 rounded-sm", tripType === 'one-way' && 'opacity-50')}>
+                                <p className="absolute -top-2 left-2 bg-white px-1 text-xs text-gray-500">Return</p>
+                                <p className="font-semibold">{date?.to ? format(date.to, 'E, dd MMM') : (tripType === 'one-way' ? '—' : 'Select date')}</p>
+                            </div>
+                        </div>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                            initialFocus
+                            mode={tripType === 'round-trip' ? 'range' : 'single'}
+                            defaultMonth={date?.from}
+                            selected={tripType === 'one-way' ? date?.from : date}
+                            onSelect={(day) => handleDateSelect(day as DateRange | undefined)}
+                            numberOfMonths={2}
+                        />
+                    </PopoverContent>
+                </Popover>
+            </div>
         </div>
       )}
       
@@ -320,3 +321,5 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
     </form>
   );
 }
+
+    
