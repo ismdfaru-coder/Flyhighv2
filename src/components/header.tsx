@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Building, Car, Sparkles, BadgePercent, Search } from "lucide-react";
+import { Menu, Wand2, Building, Car, Sparkles, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -20,7 +20,7 @@ export function Header() {
     { href: "/hotels", label: "Hotels", icon: <Building className="h-4 w-4" /> },
     { href: "/car-hire", label: "Car hire", icon: <Car className="h-4 w-4" /> },
     { href: "/itinerary-planner", label: "Itinerary Planner", icon: <Sparkles className="h-4 w-4" /> },
-    { href: "/deals", label: "Classic Search", icon: <Search className="h-4 w-4" /> },
+    { href: "/classic", label: "Classic Search", icon: <Search className="h-4 w-4" /> },
   ];
 
   return (

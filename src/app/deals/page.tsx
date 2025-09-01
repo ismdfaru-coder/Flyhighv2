@@ -1,22 +1,22 @@
-import { ItineraryForm } from "@/components/itinerary-form";
+import { ClassicSearchForm } from "@/components/classic-search-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BadgePercent } from "lucide-react";
+import { Search } from "lucide-react";
 
-export default function DealsPage() {
+export default function ClassicPage() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
       <Card className="w-full">
         <CardHeader>
           <div className="flex items-center gap-2">
-            <BadgePercent className="h-6 w-6 text-primary" />
-            <CardTitle>Travel Deals</CardTitle>
+            <Search className="h-6 w-6 text-primary" />
+            <CardTitle className="text-2xl">Classic Flight Search</CardTitle>
           </div>
           <CardDescription>
-            Tell us your travel preferences, and we'll find the best deals for you.
+            Find your perfect flight with our traditional search.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ItineraryForm />
+          <ClassicSearchForm />
         </CardContent>
       </Card>
     </div>

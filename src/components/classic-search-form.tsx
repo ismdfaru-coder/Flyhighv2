@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, MapPin, Users, ArrowRight, ArrowLeftRight, Minus, Plus } from "lucide-react";
+import { Calendar as CalendarIcon, ArrowLeftRight, Users, Minus, Plus, ChevronDown } from "lucide-react";
 import { DateRange } from "react-day-picker";
 import { useRouter } from "next/navigation";
 
@@ -17,19 +17,22 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
-import { Checkbox } from "./ui/checkbox";
+
 
 export function ClassicSearchForm() {
   const router = useRouter();
   const [tripType, setTripType] = useState("round-trip");
-  const [from, setFrom] = useState('');
+  const [from, setFrom] = useState('Glasgow, United Kingdom');
   const [to, setTo] = useState('');
   const [passengers, setPassengers] = useState(1);
   const [flightClass, setFlightClass] = useState("economy");
+  const [directOnly, setDirectOnly] = useState(false);
+
   const [date, setDate] = useState<DateRange | undefined>({
-    from: new Date(),
-    to: new Date(new Date().setDate(new Date().getDate() + 7)),
+    from: new Date(2025, 8, 2),
+    to: undefined,
   });
   
   const handleSearch = (e: React.FormEvent) => {
@@ -47,6 +50,7 @@ export function ClassicSearchForm() {
       }
     }
     if (passengers > 0) queryParts.push(`for ${passengers} people`);
+    if (directOnly) queryParts.push('direct');
     
     const query = `Flights ${queryParts.join(' ')}`;
     router.push(`/flights?q=${encodeURIComponent(query)}`);
@@ -54,7 +58,9 @@ export function ClassicSearchForm() {
 
   const handleDateSelect = (selectedDate: DateRange | Date | undefined) => {
     if (tripType === 'one-way') {
-      setDate({ from: selectedDate as Date, to: undefined });
+        if (selectedDate instanceof Date) {
+            setDate({ from: selectedDate, to: undefined });
+        }
     } else {
       setDate(selectedDate as DateRange | undefined);
     }
@@ -62,127 +68,98 @@ export function ClassicSearchForm() {
 
   return (
     <form onSubmit={handleSearch} className="space-y-6">
-      <RadioGroup value={tripType} onValueChange={setTripType} className="flex items-center space-x-2">
-        <RadioGroupItem value="round-trip" id="round-trip" className="sr-only" />
-        <Label htmlFor="round-trip" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'round-trip' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>Round-trip</Label>
+      <RadioGroup value={tripType} onValueChange={(value) => { setTripType(value); if (value === 'one-way') setDate(d => ({...d, to: undefined})) }} className="flex items-center space-x-2">
         <RadioGroupItem value="one-way" id="one-way" className="sr-only" />
         <Label htmlFor="one-way" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'one-way' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>One-way</Label>
+        <RadioGroupItem value="round-trip" id="round-trip" className="sr-only" />
+        <Label htmlFor="round-trip" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'round-trip' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>Round-trip</Label>
         <RadioGroupItem value="multi-city" id="multi-city" className="sr-only" />
         <Label htmlFor="multi-city" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'multi-city' ? 'bg-muted text-muted-foreground' : 'bg-muted')}>Multi-city</Label>
       </RadioGroup>
 
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-2">
-        <div className="md:col-span-2">
-          <Label htmlFor="from">From</Label>
-          <div className="relative">
-            <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input id="from" placeholder="Departure airport" className="pl-10" value={from} onChange={(e) => setFrom(e.target.value)} />
-          </div>
-        </div>
-        <div className="flex items-end justify-center">
-            <Button variant="outline" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }}>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 bg-muted p-1 rounded-md">
+            <div className="relative">
+                <Label htmlFor="from" className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">From</Label>
+                <Input id="from" placeholder="Departure" className="bg-transparent border-0" value={from} onChange={(e) => setFrom(e.target.value)} />
+            </div>
+             <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="mx-auto">
                 <ArrowLeftRight className="h-4 w-4" />
             </Button>
+            <div className="relative">
+                 <Label htmlFor="to" className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">To</Label>
+                <Input id="to" placeholder="Destination" className="bg-transparent border-0" value={to} onChange={(e) => setTo(e.target.value)} />
+            </div>
         </div>
-        <div className="md:col-span-2">
-          <Label htmlFor="to">To</Label>
-          <div className="relative">
-            <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input id="to" placeholder="Destination airport" className="pl-10" value={to} onChange={(e) => setTo(e.target.value)} />
-          </div>
+        <div className="lg:col-span-2">
+            <Popover>
+                <PopoverTrigger asChild>
+                    <div className="grid grid-cols-2 items-center bg-muted p-1 rounded-md h-full">
+                        <div className="relative text-center cursor-pointer p-2 rounded-sm">
+                            <p className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">Depart</p>
+                            <p className="font-semibold">{date?.from ? format(date.from, 'E, dd MMM yyyy') : 'Select date'}</p>
+                        </div>
+                        <div className={cn("relative text-center cursor-pointer p-2 rounded-sm", tripType === 'one-way' && 'text-muted-foreground')}>
+                            <p className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">Return</p>
+                            <p className="font-semibold">{tripType === 'round-trip' && date?.to ? format(date.to, 'E, dd MMM yyyy') : 'Select date'}</p>
+                        </div>
+                    </div>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                        initialFocus
+                        mode={tripType === 'round-trip' ? 'range' : 'single'}
+                        defaultMonth={date?.from}
+                        selected={tripType === 'one-way' ? date?.from : date}
+                        onSelect={handleDateSelect}
+                        numberOfMonths={2}
+                    />
+                </PopoverContent>
+            </Popover>
         </div>
+        <Button type="submit" size="lg" className="lg:col-span-1 h-full text-lg">
+            Search
+        </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <Label>Dates</Label>
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button
-                id="dates"
-                variant={"outline"}
-                className={cn(
-                  "w-full justify-start text-left font-normal",
-                  !date && "text-muted-foreground"
-                )}
-              >
-                <CalendarIcon className="mr-2 h-4 w-4" />
-                {date?.from ? (
-                  tripType === 'round-trip' && date.to ? (
-                    <>
-                      {format(date.from, "LLL dd, y")} -{" "}
-                      {format(date.to, "LLL dd, y")}
-                    </>
-                  ) : (
-                    format(date.from, "LLL dd, y")
-                  )
-                ) : (
-                  <span>Pick a date</span>
-                )}
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="start">
-              <Calendar
-                initialFocus
-                mode={tripType === 'round-trip' ? 'range' : 'single'}
-                defaultMonth={date?.from}
-                selected={tripType === 'one-way' ? date?.from : date}
-                onSelect={handleDateSelect}
-                numberOfMonths={2}
-              />
-            </PopoverContent>
-          </Popover>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-            <div>
-                <Label>Passengers</Label>
-                 <Popover>
-                    <PopoverTrigger asChild>
-                        <Button variant="outline" className="w-full justify-start font-normal">
-                            <Users className="mr-2 h-4 w-4" />
-                            {passengers} Adult{passengers > 1 ? 's' : ''}
-                        </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-56">
-                        <div className="space-y-4">
-                            <div className="flex items-center justify-between">
-                                <Label>Adults</Label>
-                                <div className="flex items-center gap-2">
-                                    <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => setPassengers(p => Math.max(1, p - 1))} type="button"><Minus className="h-4 w-4" /></Button>
-                                    <span>{passengers}</span>
-                                    <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => setPassengers(p => p + 1)} type="button"><Plus className="h-4 w-4" /></Button>
-                                </div>
-                            </div>
-                        </div>
-                    </PopoverContent>
-                 </Popover>
-            </div>
-            <div>
-                <Label>Class</Label>
-                 <Select value={flightClass} onValueChange={setFlightClass}>
-                    <SelectTrigger>
-                        <SelectValue placeholder="Class" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="economy">Economy</SelectItem>
-                        <SelectItem value="premium-economy">Premium Economy</SelectItem>
-                        <SelectItem value="business">Business</SelectItem>
-                        <SelectItem value="first">First</SelectItem>
-                    </SelectContent>
-                </Select>
-            </div>
-        </div>
-      </div>
-      
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap items-center gap-4">
         <div className="flex items-center space-x-2">
-            <Checkbox id="direct-flights" />
+            <Checkbox id="direct-flights" checked={directOnly} onCheckedChange={(checked) => setDirectOnly(Boolean(checked))} />
             <Label htmlFor="direct-flights">Direct flights only</Label>
         </div>
-        <Button type="submit" size="lg">
-            Search Flights
-            <ArrowRight className="ml-2 h-4 w-4" />
-        </Button>
+
+        <Popover>
+            <PopoverTrigger asChild>
+                <Button variant="ghost" className="text-muted-foreground">
+                    {passengers} Adult{passengers > 1 ? 's' : ''}
+                    <ChevronDown className="ml-2 h-4 w-4" />
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-56">
+                <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                        <Label>Adults</Label>
+                        <div className="flex items-center gap-2">
+                            <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => setPassengers(p => Math.max(1, p - 1))} type="button"><Minus className="h-4 w-4" /></Button>
+                            <span>{passengers}</span>
+                            <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => setPassengers(p => p + 1)} type="button"><Plus className="h-4 w-4" /></Button>
+                        </div>
+                    </div>
+                </div>
+            </PopoverContent>
+        </Popover>
+
+        <Select value={flightClass} onValueChange={setFlightClass}>
+            <SelectTrigger className="w-auto border-0 text-muted-foreground focus:ring-0">
+                <SelectValue placeholder="Class" />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem value="economy">Economy</SelectItem>
+                <SelectItem value="premium-economy">Premium Economy</SelectItem>
+                <SelectItem value="business">Business</SelectItem>
+                <SelectItem value="first">First</SelectItem>
+            </SelectContent>
+        </Select>
       </div>
     </form>
   );
