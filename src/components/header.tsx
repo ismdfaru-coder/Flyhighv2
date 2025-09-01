@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Building, Car, Search, Bot } from "lucide-react";
+import { Menu, Wand2, Building, Car, Search, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +20,7 @@ export function Header() {
     { href: "/classic", label: "Classic", icon: <Search className="h-4 w-4" /> },
     { href: "/hotels", label: "Hotels", icon: <Building className="h-4 w-4" /> },
     { href: "/car-hire", label: "Car hire", icon: <Car className="h-4 w-4" /> },
+    { href: "/itinerary-planner", label: "Itinerary Planner", icon: <Sparkles className="h-4 w-4" /> },
   ];
 
   return (
@@ -42,12 +43,6 @@ export function Header() {
         </div>
 
         <div className="hidden md:flex items-center gap-2">
-            <Link href="/itinerary-planner">
-                <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
-                    <Bot className="h-4 w-4" />
-                    Itinerary Planner
-                </Button>
-            </Link>
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
             <div className="w-5 h-3 flex items-center justify-center">
               <i className="ri-flag-fill text-blue-400"></i>
@@ -78,12 +73,6 @@ export function Header() {
                        </Link>
                     ))}
                   </nav>
-                  <Link href="/itinerary-planner">
-                     <Button variant="ghost" className="w-full justify-start">
-                        <Bot className="h-4 w-4" />
-                        Itinerary Planner
-                     </Button>
-                   </Link>
                   <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray_700/50 relative">
                     <div className="w-5 h-3 flex items-center justify-center">
                       <i className="ri-flag-fill text-blue-400"></i>

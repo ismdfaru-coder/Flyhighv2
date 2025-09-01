@@ -9,7 +9,7 @@ export default function ItineraryPlannerPage() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Sparkles className="h-6 w-6 text-primary" />
-            <CardTitle className="text-2xl">AI Itinerary Planner</CardTitle>
+            <CardTitle>AI Itinerary Planner</CardTitle>
           </div>
           <CardDescription>
             Describe your dream trip, and let our AI craft a personalized itinerary just for you.
