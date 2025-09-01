@@ -31,7 +31,7 @@ export function ClassicSearchForm() {
   const [directOnly, setDirectOnly] = useState(false);
 
   const [date, setDate] = useState<DateRange | undefined>({
-    from: new Date(2025, 8, 2),
+    from: new Date(),
     to: undefined,
   });
   
@@ -56,19 +56,17 @@ export function ClassicSearchForm() {
     router.push(`/flights?q=${encodeURIComponent(query)}`);
   }
 
-  const handleDateSelect = (selectedDate: DateRange | Date | undefined) => {
-    if (tripType === 'one-way') {
-        if (selectedDate instanceof Date) {
-            setDate({ from: selectedDate, to: undefined });
-        }
+  const handleDateSelect = (selectedDate: DateRange | undefined) => {
+    if (tripType === 'one-way' && selectedDate) {
+        setDate({ from: selectedDate.from, to: undefined });
     } else {
-      setDate(selectedDate as DateRange | undefined);
+      setDate(selectedDate);
     }
   };
 
   return (
     <form onSubmit={handleSearch} className="space-y-6">
-      <RadioGroup value={tripType} onValueChange={(value) => { setTripType(value); if (value === 'one-way') setDate(d => ({...d, to: undefined})) }} className="flex items-center space-x-2">
+      <RadioGroup value={tripType} onValueChange={(value) => { setTripType(value); if (value === 'one-way') setDate(d => (d ? {...d, to: undefined} : { from: new Date(), to: undefined })); }} className="flex items-center space-x-2">
         <RadioGroupItem value="one-way" id="one-way" className="sr-only" />
         <Label htmlFor="one-way" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'one-way' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>One-way</Label>
         <RadioGroupItem value="round-trip" id="round-trip" className="sr-only" />
@@ -101,7 +99,7 @@ export function ClassicSearchForm() {
                         </div>
                         <div className={cn("relative text-center cursor-pointer p-2 rounded-sm", tripType === 'one-way' && 'text-muted-foreground')}>
                             <p className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">Return</p>
-                            <p className="font-semibold">{tripType === 'round-trip' && date?.to ? format(date.to, 'E, dd MMM yyyy') : 'Select date'}</p>
+                            <p className="font-semibold">{tripType === 'round-trip' && date?.to ? format(date.to, 'E, dd MMM yyyy') : (tripType === 'one-way' ? '' : 'Select date')}</p>
                         </div>
                     </div>
                 </PopoverTrigger>
@@ -111,7 +109,7 @@ export function ClassicSearchForm() {
                         mode={tripType === 'round-trip' ? 'range' : 'single'}
                         defaultMonth={date?.from}
                         selected={tripType === 'one-way' ? date?.from : date}
-                        onSelect={handleDateSelect}
+                        onSelect={(day) => handleDateSelect(day as DateRange | undefined)}
                         numberOfMonths={2}
                     />
                 </PopoverContent>
