@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -48,9 +49,10 @@ export function SignupForm() {
     setError(null);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
-      if (auth.currentUser) {
-        await updateProfile(auth.currentUser, { displayName: values.name });
-      }
+      // Temporarily removed updateProfile to isolate the issue
+      // if (userCredential.user) {
+      //   await updateProfile(userCredential.user, { displayName: values.name });
+      // }
       router.push("/");
     } catch (e: any) {
       if (e.code === 'auth/email-already-in-use') {
