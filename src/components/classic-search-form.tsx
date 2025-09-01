@@ -1,10 +1,10 @@
+
 "use client";
 
 import { useState } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, ArrowLeftRight, Users, Minus, Plus, ChevronDown } from "lucide-react";
+import { Calendar as CalendarIcon, ArrowLeftRight, Users, Minus, Plus, ChevronDown, Edit } from "lucide-react";
 import { DateRange } from "react-day-picker";
-import { useRouter } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -21,18 +21,23 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 
-export function ClassicSearchForm() {
-  const router = useRouter();
+interface ClassicSearchFormProps {
+  onSearch: (query: string) => void;
+  isSearchActive: boolean;
+  onEdit: () => void;
+}
+
+export function ClassicSearchForm({ onSearch, isSearchActive, onEdit }: ClassicSearchFormProps) {
   const [tripType, setTripType] = useState("round-trip");
   const [from, setFrom] = useState('Glasgow, United Kingdom');
-  const [to, setTo] = useState('');
+  const [to, setTo] = useState('Chennai, India');
   const [passengers, setPassengers] = useState(1);
   const [flightClass, setFlightClass] = useState("economy");
   const [directOnly, setDirectOnly] = useState(false);
 
   const [date, setDate] = useState<DateRange | undefined>({
     from: new Date(),
-    to: undefined,
+    to: new Date(new Date().setDate(new Date().getDate() + 7)),
   });
   
   const handleSearch = (e: React.FormEvent) => {
@@ -53,7 +58,7 @@ export function ClassicSearchForm() {
     if (directOnly) queryParts.push('direct');
     
     const query = `Flights ${queryParts.join(' ')}`;
-    router.push(`/flights?q=${encodeURIComponent(query)}`);
+    onSearch(query);
   }
 
   const handleDateSelect = (selectedDate: DateRange | undefined) => {
@@ -63,6 +68,28 @@ export function ClassicSearchForm() {
       setDate(selectedDate);
     }
   };
+
+  if (isSearchActive) {
+    return (
+        <div className="flex items-center justify-between p-4 bg-muted rounded-lg">
+            <div>
+                <p className="font-semibold text-lg">{from} to {to}</p>
+                <p className="text-sm text-muted-foreground">
+                    {date?.from ? format(date.from, 'MMM d') : ''}
+                    {tripType === 'round-trip' && date?.to ? ` - ${format(date.to, 'MMM d')}` : ''}
+                    {' · '}
+                    {passengers} Adult{passengers > 1 ? 's' : ''}
+                    {' · '}
+                    <span className="capitalize">{flightClass}</span>
+                </p>
+            </div>
+            <Button onClick={onEdit} variant="outline">
+                <Edit className="mr-2 h-4 w-4" />
+                Edit Search
+            </Button>
+        </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSearch} className="space-y-6">

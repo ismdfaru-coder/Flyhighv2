@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from 'react';
@@ -24,33 +25,30 @@ export default function FlightResultsView({ query, isPopup = false }: { query: s
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [sort, setSort] = useState('price_asc');
-    const [isFetchingFlights, setIsFetchingFlights] = useState(true);
 
     useEffect(() => {
         if (!query) {
             setLoading(false);
-            setIsFetchingFlights(false);
             return;
         }
 
         const fetchQueryAndFlights = async () => {
             setLoading(true);
-            setIsFetchingFlights(true);
             setError(null);
             setParsedQuery(null);
             setFlights([]);
             try {
+                // In a real app, you might re-parse or just use the existing details
+                // For this component, we'll re-parse to stay self-contained
                 const parsed = await parseFlightQuery({ query });
                 setParsedQuery(parsed);
                 // Simulate API call for flights
                 setTimeout(() => {
                     setFlights(mockFlights);
-                    setIsFetchingFlights(false);
                 }, 1000);
             } catch (err) {
                 setError('Failed to parse query. Please try again.');
                 console.error(err);
-                setIsFetchingFlights(false);
             } finally {
                 setLoading(false);
             }
@@ -76,23 +74,18 @@ export default function FlightResultsView({ query, isPopup = false }: { query: s
         });
     }, [flights, sort]);
 
-    const containerClasses = isPopup ? "" : "container mx-auto max-w-4xl px-4 py-8";
+    const containerClasses = isPopup ? "" : "container mx-auto max-w-7xl px-4 py-8";
 
     if (loading) {
         return (
-             <div className={containerClasses}>
-                <Skeleton className="h-8 w-3/4 mb-4" />
-                <Skeleton className="h-4 w-1/2 mb-8" />
-                <Skeleton className="h-28 w-full rounded-lg mb-8" />
-                 <div className="space-y-4 mt-8">
-                     <div className="flex justify-between items-center mb-4">
-                        <Skeleton className="h-5 w-24" />
-                        <Skeleton className="h-9 w-32" />
-                    </div>
-                    {[...Array(3)].map((_, i) => (
-                        <Skeleton key={i} className="h-40 w-full rounded-lg" />
-                    ))}
+             <div className="space-y-4 mt-8">
+                 <div className="flex justify-between items-center mb-4">
+                    <Skeleton className="h-5 w-24" />
+                    <Skeleton className="h-9 w-32" />
                 </div>
+                {[...Array(3)].map((_, i) => (
+                    <Skeleton key={i} className="h-40 w-full rounded-lg" />
+                ))}
             </div>
         );
     }
@@ -106,59 +99,34 @@ export default function FlightResultsView({ query, isPopup = false }: { query: s
     }
 
     return (
-        <div className={containerClasses}>
-            {!isPopup && (
-                <div className="mb-8">
-                    <h1 className="text-3xl font-bold tracking-tight">Your Request: "{query}"</h1>
-                    {parsedQuery && (
-                        <p className="text-muted-foreground mt-2">
-                            Flights to {parsedQuery.destination} {parsedQuery.dates ? `on ${parsedQuery.dates}`: ''}
-                        </p>
+        <div className={!isPopup ? containerClasses.replace('max-w-4xl', 'max-w-7xl') : ""}>
+            <div className="h-full flex flex-col">
+                <div className="flex justify-between items-center mb-4 shrink-0">
+                    <div className="text-sm text-muted-foreground">
+                        {sortedFlights.length} results found.
+                    </div>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="outline">Sort by</Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                            <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
+                                <DropdownMenuRadioItem value="price_asc">Price: Low to High</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="price_desc">Price: High to Low</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="duration_asc">Duration: Shortest</DropdownMenuRadioItem>
+                            </DropdownMenuRadioGroup>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
+
+                <div className="space-y-4 overflow-y-auto">
+                    {sortedFlights.length > 0 ? (
+                        sortedFlights.map(flight => <FlightCard key={flight.id} flight={flight} />)
+                    ) : (
+                        <p>No flights found for your query.</p>
                     )}
                 </div>
-            )}
-            
-            {(isFetchingFlights) && (
-                <div className="space-y-4">
-                     <div className="flex justify-between items-center mb-4">
-                        <Skeleton className="h-5 w-24" />
-                        <Skeleton className="h-9 w-32" />
-                    </div>
-                    {[...Array(3)].map((_, i) => (
-                        <Skeleton key={i} className="h-40 w-full rounded-lg" />
-                    ))}
-                </div>
-            )}
-
-            {!isFetchingFlights && (
-                <div className="h-full flex flex-col">
-                    <div className="flex justify-between items-center mb-4 shrink-0">
-                        <div className="text-sm text-muted-foreground">
-                            {sortedFlights.length} results found.
-                        </div>
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="outline">Sort by</Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent>
-                                <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
-                                    <DropdownMenuRadioItem value="price_asc">Price: Low to High</DropdownMenuRadioItem>
-                                    <DropdownMenuRadioItem value="price_desc">Price: High to Low</DropdownMenuRadioItem>
-                                    <DropdownMenuRadioItem value="duration_asc">Duration: Shortest</DropdownMenuRadioItem>
-                                </DropdownMenuRadioGroup>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                    </div>
-
-                    <div className="space-y-4 overflow-y-auto">
-                        {sortedFlights.length > 0 ? (
-                            sortedFlights.map(flight => <FlightCard key={flight.id} flight={flight} />)
-                        ) : (
-                            <p>No flights found for your query.</p>
-                        )}
-                    </div>
-                </div>
-            )}
+            </div>
         </div>
     );
 }
