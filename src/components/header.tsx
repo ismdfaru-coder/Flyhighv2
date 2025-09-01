@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Building, Car, Sparkles, Search } from "lucide-react";
+import { Menu, Wand2, Building, Car, Sparkles, Search, Globe, User, HelpCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +11,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Avatar, AvatarFallback } from "./ui/avatar";
 
 export function Header() {
   const pathname = usePathname();
@@ -42,17 +43,19 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="hidden md:flex items-center gap-2">
-          <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
-            <div className="w-5 h-3 flex items-center justify-center">
-              <i className="ri-flag-fill text-blue-400"></i>
-            </div>
-            <span className="text-sm font-medium text-white">USD</span>
-            <i className="ri-arrow-down-s-line text-gray-300"></i>
-          </div>
-          <button className="font-semibold rounded-md flex items-center justify-center cursor-pointer transition-all duration-300 whitespace-nowrap text-white bg-gradient-to-r from-[#FF6B35] to-[#FF8800] hover:shadow-lg before:content-[''] before:absolute before:inset-0 before:bg-transparent before:transition-all before:hover:bg-white/20 relative px-3 py-1.5 text-sm w-20 h-9">
-            Login
-          </button>
+        <div className="hidden md:flex items-center gap-4">
+            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+                <HelpCircle className="h-5 w-5 mr-2"/>
+                Help
+            </Button>
+            <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white">
+                <Globe className="h-5 w-5" />
+            </Button>
+            <Avatar>
+                <AvatarFallback className="bg-pink-600 text-white">
+                    <User className="h-5 w-5" />
+                </AvatarFallback>
+            </Avatar>
         </div>
         <div className="md:hidden">
             <Sheet>
@@ -73,16 +76,25 @@ export function Header() {
                        </Link>
                     ))}
                   </nav>
-                  <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray_700/50 relative">
-                    <div className="w-5 h-3 flex items-center justify-center">
-                      <i className="ri-flag-fill text-blue-400"></i>
-                    </div>
-                    <span className="text-sm font-medium">USD</span>
-                    <i className="ri-arrow-down-s-line text-gray-300 ml-auto"></i>
+                  
+                  <div className="border-t border-border pt-4 flex flex-col gap-2">
+                     <Button variant="ghost" className="w-full justify-start">
+                        <HelpCircle className="h-5 w-5 mr-2"/>
+                        Help
+                    </Button>
+                    <Button variant="ghost" className="w-full justify-start">
+                        <Globe className="h-5 w-5 mr-2" />
+                        Language & Currency
+                    </Button>
+                    <Button variant="ghost" className="w-full justify-start">
+                        <Avatar className="h-6 w-6 mr-2">
+                            <AvatarFallback className="bg-pink-600 text-white text-xs">
+                                <User className="h-4 w-4" />
+                            </AvatarFallback>
+                        </Avatar>
+                        Login
+                    </Button>
                   </div>
-                  <button className="font-semibold rounded-md flex items-center justify-center cursor-pointer transition-all duration-300 whitespace-nowrap text-white bg-gradient-to-r from-[#FF6B35] to-[#FF8800] hover:shadow-lg relative px-3 py-1.5 text-sm h-9 w-full">
-                    Login
-                  </button>
                 </div>
               </SheetContent>
             </Sheet>
