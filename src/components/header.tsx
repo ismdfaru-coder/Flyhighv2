@@ -30,7 +30,7 @@ export function Header() {
           </Link>
           <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} passHref>
+              <Link key={link.href} href={link.href}>
                 <Button variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
                   {link.icon}
                   {link.label}
@@ -50,7 +50,7 @@ export function Header() {
             <Link href="/classic">
                 <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
                     <Search className="h-4 w-4" />
-                    Classic Search
+                    Classic Mode
                 </Button>
             </Link>
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
@@ -75,7 +75,7 @@ export function Header() {
                 <div className="mt-8 flex flex-col gap-4">
                   <nav className="flex flex-col gap-2">
                     {navLinks.map((link) => (
-                       <Link key={link.href} href={link.href} passHref>
+                       <Link key={link.href} href={link.href}>
                          <Button variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
                           {link.icon}
                           {link.label}
@@ -92,7 +92,7 @@ export function Header() {
                    <Link href="/classic">
                       <Button variant="ghost" className="w-full justify-start">
                         <Search className="h-4 w-4" />
-                        Classic Search
+                        Classic Mode
                       </Button>
                    </Link>
                   <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray_700/50 relative">
