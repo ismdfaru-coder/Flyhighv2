@@ -16,9 +16,9 @@ export function Header() {
   const pathname = usePathname();
 
   const navLinks = [
-    { href: "/", label: "Flights", icon: <Wand2 /> },
-    { href: "/hotels", label: "Hotels", icon: <Building /> },
-    { href: "/car-hire", label: "Car hire", icon: <Car /> },
+    { href: "/", label: "Flights", icon: <Wand2 className="h-4 w-4" /> },
+    { href: "/hotels", label: "Hotels", icon: <Building className="h-4 w-4" /> },
+    { href: "/car-hire", label: "Car hire", icon: <Car className="h-4 w-4" /> },
   ];
 
   return (
@@ -30,29 +30,29 @@ export function Header() {
           </Link>
           <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
             {navLinks.map((link) => (
-              <Button key={link.href} variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full" asChild>
-                <Link href={link.href}>
+              <Link key={link.href} href={link.href} passHref>
+                <Button variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
                   {link.icon}
                   {link.label}
-                </Link>
-              </Button>
+                </Button>
+              </Link>
             ))}
           </nav>
         </div>
 
         <div className="hidden md:flex items-center gap-2">
-          <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white" asChild>
             <Link href="/itinerary-planner">
-              <Bot />
-              Itinerary Planner
+                <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+                    <Bot className="h-4 w-4" />
+                    Itinerary Planner
+                </Button>
             </Link>
-          </Button>
-           <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white" asChild>
-             <Link href="/classic">
-              <Search />
-              Classic Search
+            <Link href="/classic">
+                <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+                    <Search className="h-4 w-4" />
+                    Classic Search
+                </Button>
             </Link>
-          </Button>
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
             <div className="w-5 h-3 flex items-center justify-center">
               <i className="ri-flag-fill text-blue-400"></i>
@@ -75,26 +75,26 @@ export function Header() {
                 <div className="mt-8 flex flex-col gap-4">
                   <nav className="flex flex-col gap-2">
                     {navLinks.map((link) => (
-                       <Button key={link.href} variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start" asChild>
-                         <Link href={link.href}>
+                       <Link key={link.href} href={link.href} passHref>
+                         <Button variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
                           {link.icon}
                           {link.label}
-                         </Link>
-                      </Button>
+                         </Button>
+                       </Link>
                     ))}
                   </nav>
-                   <Button variant="ghost" className="w-full justify-start" asChild>
-                    <Link href="/itinerary-planner">
-                      <Bot />
-                      Itinerary Planner
-                    </Link>
-                  </Button>
-                  <Button variant="ghost" className="w-full justify-start" asChild>
-                    <Link href="/classic">
-                      <Search />
-                      Classic Search
-                    </Link>
-                  </Button>
+                  <Link href="/itinerary-planner">
+                     <Button variant="ghost" className="w-full justify-start">
+                        <Bot className="h-4 w-4" />
+                        Itinerary Planner
+                     </Button>
+                   </Link>
+                   <Link href="/classic">
+                      <Button variant="ghost" className="w-full justify-start">
+                        <Search className="h-4 w-4" />
+                        Classic Search
+                      </Button>
+                   </Link>
                   <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray_700/50 relative">
                     <div className="w-5 h-3 flex items-center justify-center">
                       <i className="ri-flag-fill text-blue-400"></i>
