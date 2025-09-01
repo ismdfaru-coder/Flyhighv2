@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, Wand2, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +12,18 @@ import {
 } from "@/components/ui/sheet";
 
 export function Header() {
+  const pathname = usePathname();
+  const isClassicMode = pathname === "/classic";
+
+  const ModeToggle = () => (
+    <Link href={isClassicMode ? "/" : "/classic"}>
+      <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+        {isClassicMode ? <Wand2 /> : <Search />}
+        {isClassicMode ? "AI Mode" : "Classic Mode"}
+      </Button>
+    </Link>
+  );
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
       <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
@@ -20,7 +33,7 @@ export function Header() {
           </Link>
         </div>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-2">
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
             <div className="w-5 h-3 flex items-center justify-center">
               <i className="ri-flag-fill text-blue-400"></i>
@@ -28,6 +41,7 @@ export function Header() {
             <span className="text-sm font-medium text-white">USD</span>
             <i className="ri-arrow-down-s-line text-gray-300"></i>
           </div>
+          <ModeToggle />
           <button className="font-semibold rounded-md flex items-center justify-center cursor-pointer transition-all duration-300 whitespace-nowrap text-white bg-gradient-to-r from-[#FF6B35] to-[#FF8800] hover:shadow-lg before:content-[''] before:absolute before:inset-0 before:bg-transparent before:transition-all before:hover:bg-white/20 relative px-3 py-1.5 text-sm w-20 h-9">
             Login
           </button>
@@ -41,6 +55,12 @@ export function Header() {
               </SheetTrigger>
               <SheetContent>
                 <div className="mt-8 flex flex-col gap-4">
+                  <Link href={isClassicMode ? "/" : "/classic"} className="text-foreground">
+                     <Button variant="ghost" className="w-full justify-start">
+                      {isClassicMode ? <Wand2 /> : <Search />}
+                      {isClassicMode ? "AI Mode" : "Classic Mode"}
+                     </Button>
+                  </Link>
                   <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray-700/50 relative">
                     <div className="w-5 h-3 flex items-center justify-center">
                       <i className="ri-flag-fill text-blue-400"></i>

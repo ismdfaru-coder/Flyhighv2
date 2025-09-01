@@ -11,7 +11,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen text-center px-6 pt-[15vh]">
+    <div className="flex flex-col items-center justify-center min-h-screen text-center px-6 pt-[35vh]">
       <div className="mb-16">
         <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
           Meet your AI-powered Travel Guide
@@ -27,13 +27,6 @@ export default function Home() {
         {suggestedPrompts.map((prompt) => (
           <FlightSearchForm key={prompt} defaultQuery={prompt} asButton />
         ))}
-      </div>
-      <div className="mt-12">
-          <Link href="/classic">
-              <Button variant="ghost" className="text-white hover:text-white/80">
-                  Or try the classic search
-              </Button>
-          </Link>
       </div>
     </div>
   );
