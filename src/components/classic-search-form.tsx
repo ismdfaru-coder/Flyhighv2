@@ -267,34 +267,37 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
             </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-4 bg-white rounded-md h-14 items-stretch text-black shadow-lg relative">
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_2fr_3fr] bg-white rounded-md h-10 items-stretch text-black shadow-lg relative">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center">
             {/* From */}
-            <div className="flex flex-col justify-center p-3 cursor-pointer">
+            <div className="flex flex-col justify-center p-3 cursor-pointer h-full relative group">
                 <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
                 <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} className="border-0 h-auto p-0 w-full text-base bg-transparent focus-visible:ring-0" />
             </div>
 
-             {/* Swap Button */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center">
-                <Separator orientation="vertical" className="h-10 bg-gray-200" />
-                <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="bg-background hover:bg-accent rounded-full h-8 w-8 border">
-                    <ArrowLeftRight className="h-4 w-4 text-white" />
-                </Button>
+            {/* Swap Button */}
+            <div className="h-full flex items-center">
+                <Separator orientation="vertical" className="h-full bg-gray-200" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+                    <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="bg-background hover:bg-accent rounded-full h-8 w-8 border">
+                        <ArrowLeftRight className="h-4 w-4 text-white" />
+                    </Button>
+                </div>
             </div>
-
+            
             {/* To */}
-            <div className="flex flex-col justify-center p-3 cursor-pointer">
+            <div className="flex flex-col justify-center p-3 cursor-pointer h-full relative group">
                 <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
                 <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} className="border-0 h-auto p-0 w-full text-base bg-transparent focus-visible:ring-0" />
             </div>
-
+        </div>
             
             {/* Date Section */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-1">
                  <Popover>
                     <PopoverTrigger asChild>
                         <div className="grid grid-cols-2 items-center h-full text-black">
-                            <div className="cursor-pointer h-full flex flex-col justify-center p-3 border-l">
+                             <div className="cursor-pointer h-full flex flex-col justify-center p-3 border-l">
                                 <Label className="text-xs text-muted-foreground font-normal">Depart</Label>
                                 <p className="font-semibold text-base">{date?.from ? format(date.from, 'dd/MM/yyyy') : 'Select date'}</p>
                             </div>
