@@ -16,8 +16,7 @@ import { Avatar, AvatarFallback } from "./ui/avatar";
 export function Header() {
   const pathname = usePathname();
 
-  const baseNavLinks = [
-    { href: "/ai-assistant", label: "AI Assistant", icon: <Wand2 className="h-4 w-4" /> },
+  const navLinks = [
     { href: "/hotels", label: "Hotels", icon: <Building className="h-4 w-4" /> },
     { href: "/car-hire", label: "Car hire", icon: <Car className="h-4 w-4" /> },
     { href: "/itinerary-planner", label: "Itinerary Planner", icon: <Sparkles className="h-4 w-4" /> },
@@ -29,13 +28,9 @@ export function Header() {
 
   const flightsLink = { href: "/", label: "Flights", icon: <Wand2 className="h-4 w-4" /> };
   
-  // Determine if the main flight link should be shown
-  const showFlightsLink = pathname !== '/classic' && pathname !== '/ai-assistant';
-
-  const navLinks = showFlightsLink
-  ? [flightsLink, ...baseNavLinks, dynamicNavLink]
-  : [dynamicNavLink, ...baseNavLinks];
-
+  const allNavLinks = pathname.startsWith('/classic')
+    ? [dynamicNavLink, ...navLinks]
+    : [flightsLink, ...navLinks, dynamicNavLink];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
@@ -45,7 +40,7 @@ export function Header() {
             <span className="text-2xl font-bold text-white" style={{ fontFamily: "'Pacifico', serif" }}>FlyHigh</span>
           </Link>
           <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
-            {navLinks.map((link) => (
+            {allNavLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <Button 
                     variant={pathname === link.href ? "secondary" : "ghost"} 
@@ -79,7 +74,7 @@ export function Header() {
               <SheetContent>
                 <div className="mt-8 flex flex-col gap-4">
                   <nav className="flex flex-col gap-2">
-                    {navLinks.map((link) => (
+                    {allNavLinks.map((link) => (
                        <Link key={link.href} href={link.href}>
                          <Button variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
                             {link.icon}

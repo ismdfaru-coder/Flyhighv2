@@ -51,10 +51,22 @@ When the user provides a query, analyze it.
 If you have all the required information (origin, destination, dates, passengers), set 'isFlightDetailsComplete' to true and fill in the 'flightDetails' object.
 If you are missing any information, ask the user for it in a friendly way.
 
+Once all details are gathered and if a list of available flights is provided, analyze them and provide a summary. Your summary should have three sections:
+1.  **The Best 3 Flights**: Select the top 3 flights based on a balance of price, duration, and stops.
+2.  **The Cheapest Flight**: Identify the flight with the lowest price.
+3.  **The Fastest Flight**: Identify the flight with the shortest duration.
+
+Present the flight details clearly for each category.
+
 Keep your replies helpful and to the point.
 
 Conversation history:
 {{{conversationHistory}}}
+
+{{#if availableFlights}}
+Available flights for analysis:
+{{{availableFlights}}}
+{{/if}}
 
 Assistant's next reply:
 `,
