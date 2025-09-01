@@ -24,6 +24,8 @@ export default function FlightResultsView({ query }: { query: string }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [sort, setSort] = useState('price_asc');
+    const [isConfirmed, setIsConfirmed] = useState(false);
+    const [isFetchingFlights, setIsFetchingFlights] = useState(false);
 
     useEffect(() => {
         if (!query) {
@@ -31,29 +33,36 @@ export default function FlightResultsView({ query }: { query: string }) {
             return;
         }
 
-        const fetchResults = async () => {
+        const fetchQuery = async () => {
             setLoading(true);
             setError(null);
             setParsedQuery(null);
             setFlights([]);
+            setIsConfirmed(false);
             try {
                 const parsed = await parseFlightQuery({ query });
                 setParsedQuery(parsed);
-                // Simulate API call for flights based on parsed query
-                setTimeout(() => {
-                    setFlights(mockFlights);
-                    setLoading(false);
-                }, 1000);
             } catch (err) {
-                setError('Failed to parse query or fetch flights. Please try again.');
+                setError('Failed to parse query. Please try again.');
                 console.error(err);
+            } finally {
                 setLoading(false);
             }
         };
 
-        fetchResults();
+        fetchQuery();
     }, [query]);
     
+    const handleConfirm = () => {
+        setIsConfirmed(true);
+        setIsFetchingFlights(true);
+        // Simulate API call for flights
+        setTimeout(() => {
+            setFlights(mockFlights);
+            setIsFetchingFlights(false);
+        }, 1000);
+    }
+
     const sortedFlights = useMemo(() => {
         return [...flights].sort((a, b) => {
             switch (sort) {
@@ -72,17 +81,12 @@ export default function FlightResultsView({ query }: { query: string }) {
     }, [flights, sort]);
 
 
-    if (loading && !parsedQuery) {
+    if (loading) {
         return (
              <div className="container mx-auto max-w-4xl px-4 py-8">
                 <Skeleton className="h-8 w-3/4 mb-4" />
                 <Skeleton className="h-4 w-1/2 mb-8" />
-                <Skeleton className="h-20 w-full rounded-lg mb-8" />
-                <div className="space-y-4">
-                    {[...Array(3)].map((_, i) => (
-                        <Skeleton key={i} className="h-40 w-full rounded-lg" />
-                    ))}
-                </div>
+                <Skeleton className="h-28 w-full rounded-lg mb-8" />
             </div>
         );
     }
@@ -113,10 +117,16 @@ export default function FlightResultsView({ query }: { query: string }) {
                             <li><strong>Other Details:</strong> {parsedQuery.otherDetails || 'None'}</li>
                         </ul>
                     </AlertDescription>
+                    {!isConfirmed && (
+                         <div className="mt-4 flex gap-4">
+                            <Button onClick={handleConfirm}>Yes, find flights</Button>
+                            <Button variant="ghost">Edit details</Button>
+                        </div>
+                    )}
                 </Alert>
             )}
             
-            {loading && parsedQuery && (
+            {(isFetchingFlights) && (
                 <div className="space-y-4">
                      <div className="flex justify-between items-center mb-4">
                         <Skeleton className="h-5 w-24" />
@@ -128,7 +138,7 @@ export default function FlightResultsView({ query }: { query: string }) {
                 </div>
             )}
 
-            {!loading && (
+            {isConfirmed && !isFetchingFlights && (
                 <>
                     <div className="flex justify-between items-center mb-4">
                         <div className="text-sm text-muted-foreground">
