@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Search } from "lucide-react";
+import { Menu, Wand2, Search, Bot } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -34,6 +34,12 @@ export function Header() {
         </div>
 
         <div className="hidden md:flex items-center gap-2">
+          <Link href="/ai-assistant">
+            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+              <Bot />
+              AI Assistant
+            </Button>
+          </Link>
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
             <div className="w-5 h-3 flex items-center justify-center">
               <i className="ri-flag-fill text-blue-400"></i>
@@ -55,6 +61,12 @@ export function Header() {
               </SheetTrigger>
               <SheetContent>
                 <div className="mt-8 flex flex-col gap-4">
+                  <Link href="/ai-assistant" className="text-foreground">
+                     <Button variant="ghost" className="w-full justify-start">
+                      <Bot />
+                      AI Assistant
+                     </Button>
+                  </Link>
                   <Link href={isClassicMode ? "/" : "/classic"} className="text-foreground">
                      <Button variant="ghost" className="w-full justify-start">
                       {isClassicMode ? <Wand2 /> : <Search />}
