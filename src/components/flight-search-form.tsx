@@ -15,13 +15,13 @@ export function FlightSearchForm({ defaultQuery = "", asButton = false }: Flight
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (query.trim()) {
-      router.push(`/flights?q=${encodeURIComponent(query)}`);
+      router.push(`/ai-assistant?q=${encodeURIComponent(query)}`);
     }
   };
 
   const handleButtonClick = () => {
     if (query.trim()) {
-      router.push(`/flights?q=${encodeURIComponent(query)}`);
+      router.push(`/ai-assistant?q=${encodeURIComponent(query)}`);
     }
   };
 

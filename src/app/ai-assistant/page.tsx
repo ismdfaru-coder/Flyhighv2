@@ -2,7 +2,14 @@ import { AIChat } from "@/components/ai-chat";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Bot } from "lucide-react";
 
-export default function AiAssistantPage() {
+export default function AiAssistantPage({
+  searchParams,
+}: {
+  searchParams?: { [key: string]: string | string[] | undefined };
+}) {
+  const query = searchParams?.q ?? '';
+  const initialQuery = Array.isArray(query) ? query[0] : query;
+
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
       <Card className="w-full h-[80vh] flex flex-col">
@@ -16,7 +23,7 @@ export default function AiAssistantPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex-grow flex flex-col">
-          <AIChat />
+          <AIChat initialQuery={initialQuery} />
         </CardContent>
       </Card>
     </div>

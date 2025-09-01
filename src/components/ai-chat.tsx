@@ -1,6 +1,6 @@
 "use client";
 
-import { useState }from "react";
+import { useEffect, useState } from "react";
 import { flightBookingAssistant, type FlightBookingInput } from "@/ai/flows/flight-booking-assistant";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -13,18 +13,26 @@ interface Message {
   content: string;
 }
 
-export function AIChat() {
+export function AIChat({ initialQuery }: { initialQuery?: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSendMessage = async () => {
-    if (!input.trim()) return;
+  useEffect(() => {
+    if (initialQuery) {
+      handleSendMessage(initialQuery);
+    }
+  }, [initialQuery]);
 
-    const userMessage: Message = { role: 'user', content: input };
+  const handleSendMessage = async (messageContent?: string) => {
+    const content = messageContent || input;
+    if (!content.trim()) return;
+
+    const userMessage: Message = { role: 'user', content };
     setMessages((prev) => [...prev, userMessage]);
-    const currentInput = input;
-    setInput('');
+    if (!messageContent) {
+      setInput('');
+    }
     setLoading(true);
 
     try {
@@ -88,7 +96,7 @@ export function AIChat() {
           placeholder="e.g., I want to fly from SFO to JFK next week"
           disabled={loading}
         />
-        <Button onClick={handleSendMessage} disabled={loading}>
+        <Button onClick={() => handleSendMessage()} disabled={loading}>
           Send
         </Button>
       </div>
