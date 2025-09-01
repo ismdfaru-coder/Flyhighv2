@@ -10,7 +10,6 @@ import { Avatar, AvatarFallback } from "./ui/avatar";
 import { Bot, Loader2, User } from "lucide-react";
 import FlightResultsView from "./flight-results-view";
 import { type Flight } from "@/types";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
 
 interface Message {
   role: 'user' | 'assistant';
@@ -31,7 +30,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
   const [loading, setLoading] = useState(false);
   const [flightQuery, setFlightQuery] = useState<string | null>(null);
   const processedInitialQuery = useRef(false);
-  const [showResultsPopup, setShowResultsPopup] = useState(false);
+  const [showFlightResults, setShowFlightResults] = useState(false);
 
   useEffect(() => {
     if (initialQuery && !processedInitialQuery.current) {
@@ -108,7 +107,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
                 </Avatar>
               )}
               <div className={`p-3 rounded-lg max-w-[75%] ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                <p className="text-sm">{message.content}</p>
+                <p className="text-sm whitespace-pre-wrap">{message.content}</p>
               </div>
                {message.role === 'user' && (
                 <Avatar className="h-8 w-8">
@@ -132,19 +131,17 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
       
       {flightQuery && (
           <div className="mb-4 text-center">
-              <Dialog open={showResultsPopup} onOpenChange={setShowResultsPopup}>
-                <DialogTrigger asChild>
-                    <Button>View All Flights</Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-7xl h-[90vh]">
-                    <DialogHeader>
-                        <DialogTitle>Available Flights</DialogTitle>
-                    </DialogHeader>
-                    <FlightResultsView query={flightQuery} isPopup={true} />
-                </DialogContent>
-              </Dialog>
+              <Button onClick={() => setShowFlightResults(true)}>View All Flights</Button>
           </div>
       )}
+
+      {showFlightResults && flightQuery && (
+        <div className="mt-6 border-t pt-6">
+            <h2 className="text-2xl font-bold text-center mb-4">Available Flights</h2>
+            <FlightResultsView query={flightQuery} isPopup={true} />
+        </div>
+      )}
+
 
       <div className="flex gap-2">
         <Input
