@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -15,7 +14,7 @@ export default function ClassicPage() {
   };
 
   return (
-    <div className="container mx-auto max-w-7xl px-4 py-8">
+    <div className="container mx-auto max-w-7xl px-4 py-8 pt-24">
       <Card className="w-full mb-8">
         <CardHeader>
           <div className="flex items-center gap-2">

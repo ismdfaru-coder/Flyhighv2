@@ -4,7 +4,7 @@ import { Sparkles } from "lucide-react";
 
 export default function ItineraryPlannerPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-8">
+    <div className="container mx-auto max-w-4xl px-4 py-8 pt-24">
       <Card className="w-full">
         <CardHeader>
           <div className="flex items-center gap-2">
