@@ -46,11 +46,19 @@ export function ClassicSearchForm() {
         queryParts.push(`on ${fromDate}`);
       }
     }
-    if (passengers) queryParts.push(`for ${passengers} people`);
+    if (passengers > 0) queryParts.push(`for ${passengers} people`);
     
     const query = `Flights ${queryParts.join(' ')}`;
     router.push(`/flights?q=${encodeURIComponent(query)}`);
   }
+
+  const handleDateSelect = (selectedDate: DateRange | Date | undefined) => {
+    if (tripType === 'one-way') {
+      setDate({ from: selectedDate as Date, to: undefined });
+    } else {
+      setDate(selectedDate as DateRange | undefined);
+    }
+  };
 
   return (
     <form onSubmit={handleSearch} className="space-y-6">
@@ -118,8 +126,8 @@ export function ClassicSearchForm() {
                 initialFocus
                 mode={tripType === 'round-trip' ? 'range' : 'single'}
                 defaultMonth={date?.from}
-                selected={date}
-                onSelect={(d) => setDate(d as DateRange | undefined)}
+                selected={tripType === 'one-way' ? date?.from : date}
+                onSelect={handleDateSelect}
                 numberOfMonths={2}
               />
             </PopoverContent>
