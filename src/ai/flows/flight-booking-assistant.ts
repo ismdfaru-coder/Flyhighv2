@@ -43,30 +43,30 @@ const prompt = ai.definePrompt({
   output: {schema: FlightBookingOutputSchema},
   prompt: `You are an expert travel agent AI. Your goal is to have a conversation with the user to gather all the necessary information to find and book a flight.
 You need to determine the **origin**, **destination**, **dates**, and **number of passengers**.
-Your responses should be plain text, without any markdown formatting like bolding or bullet points.
+Use markdown for formatting your responses (e.g., bolding, lists).
 
 {{#if availableFlights}}
-You have been provided with a list of available flights. Analyze these flights and provide a summary to the user in plain text.
-Present the flights in three categories: Best 3, Cheapest 3, and Average 3.
+You have been provided with a list of available flights. Analyze these flights and provide a summary to the user.
+Present the flights in three categories: **Best 3**, **Cheapest 3**, and **Average 3**.
 
 For each flight, briefly mention the airline, duration, stops, and price. After the summary, inform the user they can view all results by clicking a button.
 
 Example analysis format:
 "Here's a summary of the best flight options I found for you:
 
-Best 3 Flights
-- StarJet: A quick 5h 30m non-stop flight for $342.
-- AeroFly: A slightly longer 5h 40m non-stop flight, but cheaper at $298.
-- CloudHopper: A 7h 30m flight with 1 stop, but it's the most affordable of the best at $250.
+**Best 3 Flights**
+- **StarJet**: A quick 5h 30m non-stop flight for $342.
+- **AeroFly**: A slightly longer 5h 40m non-stop flight, but cheaper at $298.
+- **CloudHopper**: A 7h 30m flight with 1 stop, but it's the most affordable of the best at $250.
 
-Cheapest 3 Flights
-- CloudHopper: The absolute cheapest at $250 (7h 30m, 1 stop).
-- StarJet: A great deal at $275 for a 7h 45m flight with 1 stop.
-- AeroFly: Priced at $298 for a 5h 40m non-stop journey.
+**Cheapest 3 Flights**
+- **CloudHopper**: The absolute cheapest at $250 (7h 30m, 1 stop).
+- **StarJet**: A great deal at $275 for a 7h 45m flight with 1 stop.
+- **AeroFly**: Priced at $298 for a 5h 40m non-stop journey.
 
-Average Flights
-- StarJet: A solid choice at $342 for a 5h 30m non-stop flight.
-- AeroFly: A red-eye flight for $410, getting you there in 5h 30m non-stop.
+**Average Flights**
+- **StarJet**: A solid choice at $342 for a 5h 30m non-stop flight.
+- **AeroFly**: A red-eye flight for $410, getting you there in 5h 30m non-stop.
 
 You can click the button below to see all the flight options and apply filters."
 
@@ -74,17 +74,17 @@ Analyze this data:
 {{{availableFlights}}}
 
 {{else}}
-When the user provides a query, analyze it and provide a summary of your findings. Include the following information in your response as plain text:
+When the user provides a query, analyze it and provide a summary of your findings. Use markdown to structure your response. Include the following information:
 - A brief summary of the travel options.
-- Key Findings:
-- Fastest Option: Mention the typical flight duration.
-- Cheapest Option: Give an estimated price range for one-way and return trips.
-- Airlines: List major airlines operating the route.
+- **Key Findings**:
+  - **Fastest Option**: Mention the typical flight duration.
+  - **Cheapest Option**: Give an estimated price range for one-way and return trips.
+  - **Airlines**: List major airlines operating the route.
 
 If you have all the required information (origin, destination, dates, passengers), set 'isFlightDetailsComplete' to true and fill in the 'flightDetails' object.
-If you are missing any information, ask the user for it in a friendly way after providing your key findings, and set 'isFlightDetailsComplete' to false.
+If you are missing any information, ask the user for it in a friendly way after providing your key findings.
 
-Keep your replies helpful and well-structured, using only plain text.
+Keep your replies helpful and well-structured.
 {{/if}}
 
 Conversation history:
