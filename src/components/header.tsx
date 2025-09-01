@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -29,7 +30,7 @@ export function Header() {
           </Link>
           <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} passHref>
+              <Link key={link.href} href={link.href}>
                 <Button asChild variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
                   <span>
                     {link.icon}
@@ -42,7 +43,7 @@ export function Header() {
         </div>
 
         <div className="hidden md:flex items-center gap-2">
-            <Link href="/itinerary-planner" passHref>
+            <Link href="/itinerary-planner">
                 <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
                     <Bot className="h-4 w-4" />
                     Itinerary Planner
@@ -74,7 +75,7 @@ export function Header() {
                 <div className="mt-8 flex flex-col gap-4">
                   <nav className="flex flex-col gap-2">
                     {navLinks.map((link) => (
-                       <Link key={link.href} href={link.href} passHref>
+                       <Link key={link.href} href={link.href}>
                          <Button asChild variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
                           <span>
                             {link.icon}
@@ -84,7 +85,7 @@ export function Header() {
                        </Link>
                     ))}
                   </nav>
-                  <Link href="/itinerary-planner" passHref>
+                  <Link href="/itinerary-planner">
                      <Button variant="ghost" className="w-full justify-start">
                         <Bot className="h-4 w-4" />
                         Itinerary Planner
