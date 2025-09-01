@@ -4,8 +4,8 @@ import { Header } from '@/components/header';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'AeroGenie',
-  description: 'Your AI-powered copilot for seamless travel planning.',
+  title: 'FlyHigh',
+  description: 'Your AI-powered travel guide.',
 };
 
 export default function RootLayout({
@@ -19,13 +19,13 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playwrite+BE+VLG:wght@100..400&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className="font-body antialiased">
         <Header />
-        <main className="pt-16">
+        <main>
           {children}
         </main>
         <Toaster />

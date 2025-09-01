@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search } from "lucide-react";
+import { Mic, Send } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -31,28 +31,27 @@ export function FlightSearchForm({ defaultQuery = "", asButton = false }: Flight
 
   if (asButton) {
     return (
-      <Button variant="outline" size="sm" onClick={handleButtonClick}>
+      <Button variant="outline" size="sm" onClick={handleButtonClick} className="bg-white/10 text-white border-white/20 hover:bg-white/20">
         {query}
       </Button>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-2xl items-center space-x-2">
+    <form onSubmit={handleSubmit} className="flex w-full items-center">
       <div className="relative flex-grow">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+        <Mic className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
         <Input
           type="text"
-          placeholder="e.g., Flights to Paris next week for 2 people"
+          placeholder="Type your needs"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="pl-10 h-12 text-md"
+          className="pl-12 pr-12 h-14 text-md bg-white/90 text-black placeholder:text-neutral-500"
         />
+        <Button type="submit" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-transparent hover:bg-neutral-200">
+            <Send className="h-5 w-5 text-neutral-600" />
+        </Button>
       </div>
-      <Button type="submit" size="lg" className="h-12">
-        Search
-        <ArrowRight className="ml-2 h-4 w-4" />
-      </Button>
     </form>
   );
 }
