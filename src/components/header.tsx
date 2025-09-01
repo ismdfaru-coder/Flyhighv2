@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -19,7 +20,7 @@ export function Header() {
     <Link href={isClassicMode ? "/" : "/classic"}>
       <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
         {isClassicMode ? <Wand2 /> : <Search />}
-        {isClassicMode ? "AI Mode" : "Classic Mode"}
+        <span className="ml-2">{isClassicMode ? "AI Mode" : "Classic Mode"}</span>
       </Button>
     </Link>
   );
@@ -34,10 +35,10 @@ export function Header() {
         </div>
 
         <div className="hidden md:flex items-center gap-2">
-          <Link href="/ai-assistant">
+          <Link href="/itinerary-planner">
             <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
               <Bot />
-              AI Assistant
+              Itinerary Planner
             </Button>
           </Link>
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
@@ -61,10 +62,10 @@ export function Header() {
               </SheetTrigger>
               <SheetContent>
                 <div className="mt-8 flex flex-col gap-4">
-                  <Link href="/ai-assistant" className="text-foreground">
+                  <Link href="/itinerary-planner" className="text-foreground">
                      <Button variant="ghost" className="w-full justify-start">
                       <Bot />
-                      AI Assistant
+                      Itinerary Planner
                      </Button>
                   </Link>
                   <Link href={isClassicMode ? "/" : "/classic"} className="text-foreground">
