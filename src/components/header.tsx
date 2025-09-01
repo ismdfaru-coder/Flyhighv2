@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Building, Car, Sparkles, Search, Globe, User, Languages, Coins } from "lucide-react";
+import { Menu, Wand2, Building, Car, Sparkles, Search, User, Languages, Coins, LogOut } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -12,11 +12,14 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Avatar, AvatarFallback } from "./ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { RegionalSettingsDialog } from "./regional-settings-dialog";
+import { useAuth } from "@/context/auth-context";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
 
 export function Header() {
   const pathname = usePathname();
+  const { user, signOutUser } = useAuth();
   const [language, setLanguage] = useState("English (UK)");
   const [currency, setCurrency] = useState("GBP");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -80,11 +83,32 @@ export function Header() {
                 <Coins className="h-5 w-5 mr-2" />
                 {currency}
             </Button>
-            <Avatar>
-                <AvatarFallback className="bg-pink-600 text-white">
-                    <User className="h-5 w-5" />
-                </AvatarFallback>
-            </Avatar>
+             {user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                   <Avatar className="cursor-pointer">
+                      <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? 'User'} />
+                      <AvatarFallback className="bg-pink-600 text-white">
+                          <User className="h-5 w-5" />
+                      </AvatarFallback>
+                  </Avatar>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={signOutUser}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+                <Link href="/login">
+                    <Button variant="outline" className="bg-transparent text-white border-white/50 hover:bg-white/10">
+                        Login
+                    </Button>
+                </Link>
+            )}
         </div>
         <div className="md:hidden">
             <Sheet>
@@ -113,18 +137,34 @@ export function Header() {
                         onSave={handleSettingsSave}
                     >
                       <Button variant="ghost" className="w-full justify-start">
-                          <Globe className="h-5 w-5 mr-2" />
+                          <Languages className="h-5 w-5 mr-2" />
                           Language & Currency
                       </Button>
                     </RegionalSettingsDialog>
-                    <Button variant="ghost" className="w-full justify-start">
-                        <Avatar className="h-6 w-6 mr-2">
-                            <AvatarFallback className="bg-pink-600 text-white text-xs">
-                                <User className="h-4 w-4" />
-                            </AvatarFallback>
-                        </Avatar>
-                        Login
-                    </Button>
+                     {user ? (
+                        <>
+                           <Button variant="ghost" className="w-full justify-start">
+                                <Avatar className="h-6 w-6 mr-2">
+                                    <AvatarImage src={user.photoURL ?? ''} />
+                                    <AvatarFallback className="bg-pink-600 text-white text-xs">
+                                        <User className="h-4 w-4" />
+                                    </AvatarFallback>
+                                </Avatar>
+                                {user.displayName || user.email}
+                            </Button>
+                            <Button variant="ghost" className="w-full justify-start" onClick={signOutUser}>
+                               <LogOut className="h-5 w-5 mr-2" />
+                                Logout
+                            </Button>
+                        </>
+                    ) : (
+                         <Link href="/login" className="w-full">
+                            <Button variant="ghost" className="w-full justify-start">
+                                <User className="h-5 w-5 mr-2" />
+                                Login
+                            </Button>
+                        </Link>
+                    )}
                   </div>
                 </div>
               </SheetContent>
