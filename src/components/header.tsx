@@ -30,29 +30,29 @@ export function Header() {
           </Link>
           <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <Button variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
+              <Button key={link.href} variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full" asChild>
+                <Link href={link.href}>
                   {link.icon}
                   {link.label}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             ))}
           </nav>
         </div>
 
         <div className="hidden md:flex items-center gap-2">
-          <Link href="/itinerary-planner">
-            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+          <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white" asChild>
+            <Link href="/itinerary-planner">
               <Bot />
               Itinerary Planner
-            </Button>
-          </Link>
-           <Link href="/classic">
-            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+            </Link>
+          </Button>
+           <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white" asChild>
+             <Link href="/classic">
               <Search />
               Classic Search
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           <div className="flex gap-2 items-center cursor-pointer h-full px-2 rounded-lg hover:bg-gray-700/50 relative">
             <div className="w-5 h-3 flex items-center justify-center">
               <i className="ri-flag-fill text-blue-400"></i>
@@ -75,26 +75,26 @@ export function Header() {
                 <div className="mt-8 flex flex-col gap-4">
                   <nav className="flex flex-col gap-2">
                     {navLinks.map((link) => (
-                       <Link key={link.href} href={link.href}>
-                        <Button variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
+                       <Button key={link.href} variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start" asChild>
+                         <Link href={link.href}>
                           {link.icon}
                           {link.label}
-                        </Button>
-                      </Link>
+                         </Link>
+                      </Button>
                     ))}
                   </nav>
-                  <Link href="/itinerary-planner">
-                     <Button variant="ghost" className="w-full justify-start">
+                   <Button variant="ghost" className="w-full justify-start" asChild>
+                    <Link href="/itinerary-planner">
                       <Bot />
                       Itinerary Planner
-                     </Button>
-                  </Link>
-                  <Link href="/classic">
-                     <Button variant="ghost" className="w-full justify-start">
+                    </Link>
+                  </Button>
+                  <Button variant="ghost" className="w-full justify-start" asChild>
+                    <Link href="/classic">
                       <Search />
                       Classic Search
-                     </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                   <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray_700/50 relative">
                     <div className="w-5 h-3 flex items-center justify-center">
                       <i className="ri-flag-fill text-blue-400"></i>
