@@ -17,6 +17,7 @@ export function Header() {
   const pathname = usePathname();
 
   const baseNavLinks = [
+    { href: "/ai-assistant", label: "AI Assistant", icon: <Wand2 className="h-4 w-4" /> },
     { href: "/hotels", label: "Hotels", icon: <Building className="h-4 w-4" /> },
     { href: "/car-hire", label: "Car hire", icon: <Car className="h-4 w-4" /> },
     { href: "/itinerary-planner", label: "Itinerary Planner", icon: <Sparkles className="h-4 w-4" /> },
@@ -29,7 +30,7 @@ export function Header() {
   const flightsLink = { href: "/", label: "Flights", icon: <Wand2 className="h-4 w-4" /> };
   
   // Determine if the main flight link should be shown
-  const showFlightsLink = pathname !== '/classic';
+  const showFlightsLink = pathname !== '/classic' && pathname !== '/ai-assistant';
 
   const navLinks = showFlightsLink
   ? [flightsLink, ...baseNavLinks, dynamicNavLink]
