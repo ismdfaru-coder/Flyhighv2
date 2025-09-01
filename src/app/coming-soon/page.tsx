@@ -4,19 +4,21 @@ import { Ticket } from "lucide-react";
 
 export default function ComingSoonPage() {
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center p-4 pt-24">
-      <Card className="w-full max-w-2xl bg-card/80 backdrop-blur-sm">
-        <CardHeader className="items-center text-center">
-          <Ticket className="h-12 w-12 mb-4 text-primary" />
-          <CardTitle className="text-2xl">New Features Coming Soon!</CardTitle>
+    <div className="container mx-auto max-w-4xl px-4 py-8">
+      <Card className="w-full">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Ticket className="h-6 w-6 text-primary" />
+            <CardTitle>Coming Soon</CardTitle>
+          </div>
           <CardDescription>
-            We are working hard to bring you new and exciting features. Stay tuned!
+            We're working on exciting new features. Stay tuned!
           </CardDescription>
         </CardHeader>
         <CardContent>
-            <div className="text-center text-muted-foreground">
-                Something amazing is on the way.
-            </div>
+          <div className="text-center py-12 text-muted-foreground">
+            <p className="text-lg">Something amazing is on the way.</p>
+          </div>
         </CardContent>
       </Card>
     </div>
