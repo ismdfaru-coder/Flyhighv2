@@ -159,25 +159,25 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
         <div className="space-y-2">
             {multiCityLegs.map((leg, index) => (
                 <div key={leg.id} className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto_auto] lg:grid-cols-7 gap-2">
-                    <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 bg-muted p-1 rounded-md">
+                    <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 bg-input p-1 rounded-md">
                         <div className="relative">
-                            <Label htmlFor={`from-${leg.id}`} className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">From</Label>
-                            <Input id={`from-${leg.id}`} placeholder="Departure" className="bg-transparent border-0" value={leg.from} onChange={(e) => handleLegChange(leg.id, 'from', e.target.value)} />
+                            <Label htmlFor={`from-${leg.id}`} className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">From</Label>
+                            <Input id={`from-${leg.id}`} placeholder="Departure" className="border-0" value={leg.from} onChange={(e) => handleLegChange(leg.id, 'from', e.target.value)} />
                         </div>
                         <Button variant="ghost" size="icon" type="button" onClick={() => handleLegChange(leg.id, 'from', leg.to) && handleLegChange(leg.id, 'to', leg.from)} className="mx-auto">
                            <ArrowLeftRight className="h-4 w-4" />
                         </Button>
                         <div className="relative">
-                            <Label htmlFor={`to-${leg.id}`} className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">To</Label>
-                            <Input id={`to-${leg.id}`} placeholder="Destination" className="bg-transparent border-0" value={leg.to} onChange={(e) => handleLegChange(leg.id, 'to', e.target.value)} />
+                            <Label htmlFor={`to-${leg.id}`} className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">To</Label>
+                            <Input id={`to-${leg.id}`} placeholder="Destination" className="border-0" value={leg.to} onChange={(e) => handleLegChange(leg.id, 'to', e.target.value)} />
                         </div>
                     </div>
                     <div className="lg:col-span-3">
                         <Popover>
                             <PopoverTrigger asChild>
-                                <div className="grid grid-cols-1 items-center bg-muted p-1 rounded-md h-full cursor-pointer">
+                                <div className="grid grid-cols-1 items-center bg-input p-1 rounded-md h-full cursor-pointer">
                                     <div className="relative text-center p-2 rounded-sm">
-                                        <p className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">Depart</p>
+                                        <p className="absolute -top-2 left-2 bg-input px-1 text-xs text-muted-foreground">Depart</p>
                                         <p className="font-semibold">{leg.date ? format(leg.date, 'E, dd MMM yyyy') : 'Select date'}</p>
                                     </div>
                                 </div>
@@ -213,29 +213,29 @@ export function ClassicSearchForm({ onSearch }: ClassicSearchFormProps) {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 bg-muted p-1 rounded-md">
+            <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 p-1 rounded-md">
                 <div className="relative">
-                    <Label htmlFor="from" className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">From</Label>
-                    <Input id="from" placeholder="Departure" className="bg-transparent border-0" value={from} onChange={(e) => setFrom(e.target.value)} />
+                    <Label htmlFor="from" className="absolute -top-2 left-2 bg-white px-1 text-xs text-muted-foreground z-10">From</Label>
+                    <Input id="from" placeholder="Departure" value={from} onChange={(e) => setFrom(e.target.value)} />
                 </div>
                 <Button variant="ghost" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }} className="mx-auto">
                     <ArrowLeftRight className="h-4 w-4" />
                 </Button>
                 <div className="relative">
-                    <Label htmlFor="to" className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">To</Label>
-                    <Input id="to" placeholder="Destination" className="bg-transparent border-0" value={to} onChange={(e) => setTo(e.target.value)} />
+                    <Label htmlFor="to" className="absolute -top-2 left-2 bg-white px-1 text-xs text-muted-foreground z-10">To</Label>
+                    <Input id="to" placeholder="Destination" value={to} onChange={(e) => setTo(e.target.value)} />
                 </div>
             </div>
             <div className="lg:col-span-2">
                 <Popover>
                     <PopoverTrigger asChild>
-                        <div className="grid grid-cols-2 items-center bg-muted p-1 rounded-md h-full">
-                            <div className="relative text-center cursor-pointer p-2 rounded-sm">
-                                <p className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">Depart</p>
+                        <div className="grid grid-cols-2 items-center bg-white border border-input rounded-md h-full text-black">
+                            <div className="relative text-center cursor-pointer p-2 rounded-sm h-full flex flex-col justify-center">
+                                <p className="absolute -top-2 left-2 bg-white px-1 text-xs text-muted-foreground">Depart</p>
                                 <p className="font-semibold">{date?.from ? format(date.from, 'E, dd MMM yyyy') : 'Select date'}</p>
                             </div>
-                            <div className={cn("relative text-center cursor-pointer p-2 rounded-sm", tripType === 'one-way' && 'text-muted-foreground')}>
-                                <p className="absolute -top-2 left-2 bg-muted px-1 text-xs text-muted-foreground">Return</p>
+                            <div className={cn("relative text-center cursor-pointer p-2 rounded-sm h-full flex flex-col justify-center border-l", tripType === 'one-way' && 'text-muted-foreground')}>
+                                <p className="absolute -top-2 left-2 bg-white px-1 text-xs text-muted-foreground">Return</p>
                                 <p className="font-semibold">{tripType === 'round-trip' && date?.to ? format(date.to, 'E, dd MMM yyyy') : (tripType === 'one-way' ? '' : 'Select date')}</p>
                             </div>
                         </div>
