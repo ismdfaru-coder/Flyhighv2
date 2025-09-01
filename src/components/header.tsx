@@ -16,13 +16,25 @@ import { Avatar, AvatarFallback } from "./ui/avatar";
 export function Header() {
   const pathname = usePathname();
 
-  const navLinks = [
-    { href: "/", label: "Flights", icon: <Wand2 className="h-4 w-4" /> },
+  const baseNavLinks = [
     { href: "/hotels", label: "Hotels", icon: <Building className="h-4 w-4" /> },
     { href: "/car-hire", label: "Car hire", icon: <Car className="h-4 w-4" /> },
     { href: "/itinerary-planner", label: "Itinerary Planner", icon: <Sparkles className="h-4 w-4" /> },
-    { href: "/classic", label: "Classic Search", icon: <Search className="h-4 w-4" /> },
   ];
+
+  const dynamicNavLink = pathname === '/classic' 
+    ? { href: "/", label: "AI Mode", icon: <Wand2 className="h-4 w-4" /> }
+    : { href: "/classic", label: "Classic Search", icon: <Search className="h-4 w-4" /> };
+
+  const flightsLink = { href: "/", label: "Flights", icon: <Wand2 className="h-4 w-4" /> };
+  
+  // Determine if the main flight link should be shown
+  const showFlightsLink = pathname !== '/classic';
+
+  const navLinks = showFlightsLink
+  ? [flightsLink, ...baseNavLinks, dynamicNavLink]
+  : [dynamicNavLink, ...baseNavLinks];
+
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
@@ -34,7 +46,10 @@ export function Header() {
           <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
-                <Button variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
+                <Button 
+                    variant={pathname === link.href ? "secondary" : "ghost"} 
+                    className="text-white hover:bg-white/10 hover:text-white rounded-full"
+                >
                     {link.icon}
                     {link.label}
                 </Button>
