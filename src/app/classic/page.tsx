@@ -1,3 +1,4 @@
+
 import { ClassicSearchForm } from "@/components/classic-search-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search } from "lucide-react";
