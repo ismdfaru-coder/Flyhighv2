@@ -6,22 +6,23 @@ import { useRouter } from "next/navigation";
 interface FlightSearchFormProps {
   defaultQuery?: string;
   asButton?: boolean;
+  onSearch?: (query: string) => void;
 }
 
-export function FlightSearchForm({ defaultQuery = "", asButton = false }: FlightSearchFormProps) {
+export function FlightSearchForm({ defaultQuery = "", asButton = false, onSearch }: FlightSearchFormProps) {
   const [query, setQuery] = useState(defaultQuery);
   const router = useRouter();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (query.trim()) {
-      router.push(`/ai-assistant?q=${encodeURIComponent(query)}`);
+    if (query.trim() && onSearch) {
+      onSearch(query);
     }
   };
 
   const handleButtonClick = () => {
-    if (query.trim()) {
-      router.push(`/ai-assistant?q=${encodeURIComponent(query)}`);
+    if (query.trim() && onSearch) {
+      onSearch(query);
     }
   };
 
