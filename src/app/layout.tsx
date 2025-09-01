@@ -4,8 +4,8 @@ import { Header } from '@/components/header';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'FlyHigh',
-  description: 'Your AI-powered travel guide.',
+  title: 'Free AI Travel Agent – Create the Perfect Trip Itinerary with Ease',
+  description: 'Plan your Travel effortlessly with our Free AI Agent for Travel! Get personalized trip itinerary and explore with ease.',
 };
 
 export default function RootLayout({
@@ -19,9 +19,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playwrite+BE+VLG:wght@100..400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css" />
       </head>
       <body className="font-body antialiased">
         <Header />
