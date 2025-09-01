@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { flightBookingAssistant, type FlightBookingInput } from "@/ai/flows/flight-booking-assistant";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -20,10 +20,12 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [flightQuery, setFlightQuery] = useState<string | null>(null);
+  const processedInitialQuery = useRef(false);
 
   useEffect(() => {
-    if (initialQuery) {
+    if (initialQuery && !processedInitialQuery.current) {
       handleSendMessage(initialQuery);
+      processedInitialQuery.current = true;
     }
   }, [initialQuery]);
 
