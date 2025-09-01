@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Building, Car, Search, Sparkles } from "lucide-react";
+import { Menu, Wand2, Building, Car, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +17,6 @@ export function Header() {
 
   const navLinks = [
     { href: "/", label: "Flights", icon: <Wand2 className="h-4 w-4" /> },
-    { href: "/classic", label: "Classic", icon: <Search className="h-4 w-4" /> },
     { href: "/hotels", label: "Hotels", icon: <Building className="h-4 w-4" /> },
     { href: "/car-hire", label: "Car hire", icon: <Car className="h-4 w-4" /> },
     { href: "/itinerary-planner", label: "Itinerary Planner", icon: <Sparkles className="h-4 w-4" /> },
@@ -32,10 +31,12 @@ export function Header() {
           </Link>
           <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <Button variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
-                  {link.icon}
-                  {link.label}
+              <Link key={link.href} href={link.href} legacyBehavior passHref>
+                <Button asChild variant={pathname === link.href ? "secondary" : "ghost"} className="text-white hover:bg-white/10 hover:text-white rounded-full">
+                  <a>
+                    {link.icon}
+                    {link.label}
+                  </a>
                 </Button>
               </Link>
             ))}
@@ -65,10 +66,12 @@ export function Header() {
                 <div className="mt-8 flex flex-col gap-4">
                   <nav className="flex flex-col gap-2">
                     {navLinks.map((link) => (
-                       <Link key={link.href} href={link.href}>
-                         <Button variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
-                           {link.icon}
-                           {link.label}
+                       <Link key={link.href} href={link.href} legacyBehavior passHref>
+                         <Button asChild variant={pathname === link.href ? "secondary" : "ghost"} className="w-full justify-start">
+                           <a>
+                            {link.icon}
+                            {link.label}
+                           </a>
                          </Button>
                        </Link>
                     ))}
