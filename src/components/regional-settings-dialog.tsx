@@ -30,6 +30,53 @@ interface RegionalSettingsDialogProps {
   onSave: (settings: { language: string; country: string; currency: string }) => void;
 }
 
+const languages = [
+    { value: "English (United Kingdom)", label: "English (United Kingdom)" },
+    { value: "English (United States)", label: "English (United States)" },
+    { value: "Spanish", label: "Español (Spanish)" },
+    { value: "French", label: "Français (French)" },
+    { value: "German", label: "Deutsch (German)" },
+    { value: "Italian", label: "Italiano (Italian)" },
+    { value: "Portuguese", label: "Português (Portuguese)" },
+    { value: "Dutch", label: "Nederlands (Dutch)" },
+    { value: "Russian", label: "Русский (Russian)" },
+    { value: "Japanese", label: "日本語 (Japanese)" },
+    { value: "Chinese", label: "中文 (Chinese)" },
+    { value: "Arabic", label: "العربية (Arabic)" },
+];
+
+const countries = [
+    { value: "United Kingdom", label: "United Kingdom" },
+    { value: "United States", label: "United States" },
+    { value: "Spain", label: "Spain" },
+    { value: "France", label: "France" },
+    { value: "Germany", label: "Germany" },
+    { value: "Italy", label: "Italy" },
+    { value: "Portugal", label: "Portugal" },
+    { value: "Netherlands", label: "Netherlands" },
+    { value: "Russia", label: "Russia" },
+    { value: "Japan", label: "Japan" },
+    { value: "China", label: "China" },
+    { value: "United Arab Emirates", label: "United Arab Emirates" },
+    { value: "Australia", label: "Australia" },
+    { value: "Canada", label: "Canada" },
+    { value: "India", label: "India" },
+];
+
+const currencies = [
+    { value: "GBP - £", label: "GBP - British Pound (£)" },
+    { value: "USD - $", label: "USD - US Dollar ($)" },
+    { value: "EUR - €", label: "EUR - Euro (€)" },
+    { value: "JPY - ¥", label: "JPY - Japanese Yen (¥)" },
+    { value: "CAD - $", label: "CAD - Canadian Dollar ($)" },
+    { value: "AUD - $", label: "AUD - Australian Dollar ($)" },
+    { value: "INR - ₹", label: "INR - Indian Rupee (₹)" },
+    { value: "CNY - ¥", label: "CNY - Chinese Yuan (¥)" },
+    { value: "RUB - ₽", label: "RUB - Russian Ruble (₽)" },
+    { value: "AED - د.إ", label: "AED - UAE Dirham (د.إ)" },
+];
+
+
 export function RegionalSettingsDialog({ children, open, onOpenChange, onSave }: RegionalSettingsDialogProps) {
   const [language, setLanguage] = useState("English (United Kingdom)");
   const [country, setCountry] = useState("United Kingdom");
@@ -57,11 +104,9 @@ export function RegionalSettingsDialog({ children, open, onOpenChange, onSave }:
                 <SelectValue placeholder="Select language" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="English (United Kingdom)">English (United Kingdom)</SelectItem>
-                <SelectItem value="English (United States)">English (United States)</SelectItem>
-                <SelectItem value="Spanish">Spanish</SelectItem>
-                <SelectItem value="French">French</SelectItem>
-                <SelectItem value="German">German</SelectItem>
+                {languages.map((lang) => (
+                    <SelectItem key={lang.value} value={lang.value}>{lang.label}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -78,11 +123,9 @@ export function RegionalSettingsDialog({ children, open, onOpenChange, onSave }:
                 <SelectValue placeholder="Select country" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="United Kingdom">United Kingdom</SelectItem>
-                <SelectItem value="United States">United States</SelectItem>
-                <SelectItem value="Spain">Spain</SelectItem>
-                <SelectItem value="France">France</SelectItem>
-                <SelectItem value="Germany">Germany</SelectItem>
+                {countries.map((c) => (
+                    <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -96,9 +139,9 @@ export function RegionalSettingsDialog({ children, open, onOpenChange, onSave }:
                 <SelectValue placeholder="Select currency" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="GBP - £">GBP - £</SelectItem>
-                <SelectItem value="USD - $">USD - $</SelectItem>
-                <SelectItem value="EUR - €">EUR - €</SelectItem>
+                {currencies.map((curr) => (
+                    <SelectItem key={curr.value} value={curr.value}>{curr.label}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
