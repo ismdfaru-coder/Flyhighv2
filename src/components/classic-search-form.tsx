@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, MapPin, Users, ArrowRight } from "lucide-react";
+import { Calendar as CalendarIcon, MapPin, Users, ArrowRight, ArrowLeftRight, Minus, Plus } from "lucide-react";
 import { DateRange } from "react-day-picker";
 import { useRouter } from "next/navigation";
 
@@ -16,12 +16,17 @@ import {
 } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { Checkbox } from "./ui/checkbox";
 
 export function ClassicSearchForm() {
   const router = useRouter();
+  const [tripType, setTripType] = useState("round-trip");
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
-  const [passengers, setPassengers] = useState('2');
+  const [passengers, setPassengers] = useState(1);
+  const [flightClass, setFlightClass] = useState("economy");
   const [date, setDate] = useState<DateRange | undefined>({
     from: new Date(),
     to: new Date(new Date().setDate(new Date().getDate() + 7)),
@@ -34,7 +39,7 @@ export function ClassicSearchForm() {
     if (from) queryParts.push(`from ${from}`);
     if (date?.from) {
       const fromDate = format(date.from, "MMM d");
-      if (date.to) {
+      if (date.to && tripType === 'round-trip') {
         const toDate = format(date.to, "MMM d");
         queryParts.push(`from ${fromDate} to ${toDate}`);
       } else {
@@ -49,15 +54,29 @@ export function ClassicSearchForm() {
 
   return (
     <form onSubmit={handleSearch} className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="space-y-2">
+      <RadioGroup value={tripType} onValueChange={setTripType} className="flex items-center space-x-2">
+        <RadioGroupItem value="one-way" id="one-way" className="sr-only" />
+        <Label htmlFor="one-way" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'one-way' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>One-way</Label>
+        <RadioGroupItem value="round-trip" id="round-trip" className="sr-only" />
+        <Label htmlFor="round-trip" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'round-trip' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>Round-trip</Label>
+        <RadioGroupItem value="multi-city" id="multi-city" className="sr-only" />
+        <Label htmlFor="multi-city" className={cn("px-4 py-2 rounded-full cursor-pointer", tripType === 'multi-city' ? 'bg-muted text-muted-foreground' : 'bg-muted')}>Multi-city</Label>
+      </RadioGroup>
+
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-2">
+        <div className="md:col-span-2">
           <Label htmlFor="from">From</Label>
           <div className="relative">
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input id="from" placeholder="Departure airport" className="pl-10" value={from} onChange={(e) => setFrom(e.target.value)} />
           </div>
         </div>
-        <div className="space-y-2">
+        <div className="flex items-end justify-center">
+            <Button variant="outline" size="icon" type="button" onClick={() => { setFrom(to); setTo(from); }}>
+                <ArrowLeftRight className="h-4 w-4" />
+            </Button>
+        </div>
+        <div className="md:col-span-2">
           <Label htmlFor="to">To</Label>
           <div className="relative">
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -67,7 +86,7 @@ export function ClassicSearchForm() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="space-y-2">
+        <div>
           <Label htmlFor="dates">Dates</Label>
           <Popover>
             <PopoverTrigger asChild>
@@ -81,7 +100,7 @@ export function ClassicSearchForm() {
               >
                 <CalendarIcon className="mr-2 h-4 w-4" />
                 {date?.from ? (
-                  date.to ? (
+                  tripType === 'round-trip' && date.to ? (
                     <>
                       {format(date.from, "LLL dd, y")} -{" "}
                       {format(date.to, "LLL dd, y")}
@@ -97,7 +116,7 @@ export function ClassicSearchForm() {
             <PopoverContent className="w-auto p-0" align="start">
               <Calendar
                 initialFocus
-                mode="range"
+                mode={tripType === 'round-trip' ? 'range' : 'single'}
                 defaultMonth={date?.from}
                 selected={date}
                 onSelect={setDate}
@@ -106,19 +125,57 @@ export function ClassicSearchForm() {
             </PopoverContent>
           </Popover>
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="passengers">Passengers</Label>
-           <div className="relative">
-            <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input id="passengers" type="number" placeholder="2" className="pl-10" value={passengers} onChange={(e) => setPassengers(e.target.value)} />
-          </div>
+        <div className="grid grid-cols-2 gap-2">
+            <div>
+                <Label>Passengers</Label>
+                 <Popover>
+                    <PopoverTrigger asChild>
+                        <Button variant="outline" className="w-full justify-start font-normal">
+                            <Users className="mr-2 h-4 w-4" />
+                            {passengers} Adult{passengers > 1 ? 's' : ''}
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-56">
+                        <div className="space-y-4">
+                            <div className="flex items-center justify-between">
+                                <Label>Adults</Label>
+                                <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => setPassengers(p => Math.max(1, p - 1))} type="button"><Minus className="h-4 w-4" /></Button>
+                                    <span>{passengers}</span>
+                                    <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => setPassengers(p => p + 1)} type="button"><Plus className="h-4 w-4" /></Button>
+                                </div>
+                            </div>
+                        </div>
+                    </PopoverContent>
+                 </Popover>
+            </div>
+            <div>
+                <Label>Class</Label>
+                 <Select value={flightClass} onValueChange={setFlightClass}>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Class" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="economy">Economy</SelectItem>
+                        <SelectItem value="premium-economy">Premium Economy</SelectItem>
+                        <SelectItem value="business">Business</SelectItem>
+                        <SelectItem value="first">First</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
         </div>
       </div>
       
-      <Button type="submit" className="w-full" size="lg">
-        Search Flights
-        <ArrowRight className="ml-2 h-4 w-4" />
-      </Button>
+      <div className="flex justify-between items-center">
+        <div className="flex items-center space-x-2">
+            <Checkbox id="direct-flights" />
+            <Label htmlFor="direct-flights">Direct flights only</Label>
+        </div>
+        <Button type="submit" className="bg-green-600 hover:bg-green-700 text-white" size="lg">
+            Search Flights
+            <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
+      </div>
     </form>
   );
 }
