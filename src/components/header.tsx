@@ -17,8 +17,8 @@ export function Header() {
   const isClassicMode = pathname === "/classic";
 
   const ModeToggle = () => (
-    <Link href={isClassicMode ? "/" : "/classic"}>
-      <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+    <Link href={isClassicMode ? "/" : "/classic"} legacyBehavior passHref>
+       <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
         {isClassicMode ? <Wand2 /> : <Search />}
         <span className="ml-2">{isClassicMode ? "AI Mode" : "Classic Mode"}</span>
       </Button>
