@@ -17,7 +17,7 @@ export function Header() {
   const isClassicMode = pathname === "/classic";
 
   const ModeToggle = () => (
-    <Link href={isClassicMode ? "/" : "/classic"} legacyBehavior passHref>
+    <Link href={isClassicMode ? "/" : "/classic"}>
        <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
         {isClassicMode ? <Wand2 /> : <Search />}
         <span className="ml-2">{isClassicMode ? "AI Mode" : "Classic Mode"}</span>
@@ -62,19 +62,19 @@ export function Header() {
               </SheetTrigger>
               <SheetContent>
                 <div className="mt-8 flex flex-col gap-4">
-                  <Link href="/itinerary-planner" className="text-foreground">
+                  <Link href="/itinerary-planner">
                      <Button variant="ghost" className="w-full justify-start">
                       <Bot />
                       Itinerary Planner
                      </Button>
                   </Link>
-                  <Link href={isClassicMode ? "/" : "/classic"} className="text-foreground">
+                  <Link href={isClassicMode ? "/" : "/classic"}>
                      <Button variant="ghost" className="w-full justify-start">
                       {isClassicMode ? <Wand2 /> : <Search />}
                       {isClassicMode ? "AI Mode" : "Classic Mode"}
                      </Button>
                   </Link>
-                  <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray-700/50 relative">
+                  <div className="flex gap-2 items-center cursor-pointer px-2 py-2 rounded-lg hover:bg-gray_700/50 relative">
                     <div className="w-5 h-3 flex items-center justify-center">
                       <i className="ri-flag-fill text-blue-400"></i>
                     </div>
