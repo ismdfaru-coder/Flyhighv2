@@ -34,17 +34,19 @@ export default function FlightResultsView({ query }: { query: string }) {
         const fetchResults = async () => {
             setLoading(true);
             setError(null);
+            setParsedQuery(null);
+            setFlights([]);
             try {
                 const parsed = await parseFlightQuery({ query });
                 setParsedQuery(parsed);
-                // Simulate API call for flights
+                // Simulate API call for flights based on parsed query
                 setTimeout(() => {
                     setFlights(mockFlights);
+                    setLoading(false);
                 }, 1000);
             } catch (err) {
                 setError('Failed to parse query or fetch flights. Please try again.');
                 console.error(err);
-            } finally {
                 setLoading(false);
             }
         };
@@ -70,11 +72,12 @@ export default function FlightResultsView({ query }: { query: string }) {
     }, [flights, sort]);
 
 
-    if (loading) {
+    if (loading && !parsedQuery) {
         return (
              <div className="container mx-auto max-w-4xl px-4 py-8">
-                <Skeleton className="h-8 w-1/2 mb-2" />
-                <Skeleton className="h-4 w-1/3 mb-8" />
+                <Skeleton className="h-8 w-3/4 mb-4" />
+                <Skeleton className="h-4 w-1/2 mb-8" />
+                <Skeleton className="h-20 w-full rounded-lg mb-8" />
                 <div className="space-y-4">
                     {[...Array(3)].map((_, i) => (
                         <Skeleton key={i} className="h-40 w-full rounded-lg" />
@@ -95,42 +98,65 @@ export default function FlightResultsView({ query }: { query: string }) {
     return (
         <div className="container mx-auto max-w-4xl px-4 py-8">
             <div className="mb-8">
-                <h1 className="text-3xl font-bold tracking-tight">Flights for: "{query}"</h1>
-                {parsedQuery && (
-                    <p className="text-muted-foreground mt-2">
-                        Destination: <span className="text-foreground font-medium">{parsedQuery.destination || 'N/A'}</span> | 
-                        Dates: <span className="text-foreground font-medium">{parsedQuery.dates || 'N/A'}</span> | 
-                        Other: <span className="text-foreground font-medium">{parsedQuery.otherDetails || 'N/A'}</span>
-                    </p>
-                )}
+                <h1 className="text-3xl font-bold tracking-tight">Your Request: "{query}"</h1>
             </div>
 
-            <div className="flex justify-between items-center mb-4">
-                 <div className="text-sm text-muted-foreground">
-                    {flights.length} results found.
+            {parsedQuery && (
+                <Alert className="mb-8 bg-card/50 backdrop-blur-sm">
+                    <Terminal className="h-4 w-4" />
+                    <AlertTitle>AI Analysis</AlertTitle>
+                    <AlertDescription>
+                        <p>Here's what I understood from your request:</p>
+                        <ul className="list-disc pl-5 mt-2">
+                            <li><strong>Destination:</strong> {parsedQuery.destination || 'Not specified'}</li>
+                            <li><strong>Dates:</strong> {parsedQuery.dates || 'Not specified'}</li>
+                            <li><strong>Other Details:</strong> {parsedQuery.otherDetails || 'None'}</li>
+                        </ul>
+                    </AlertDescription>
+                </Alert>
+            )}
+            
+            {loading && parsedQuery && (
+                <div className="space-y-4">
+                     <div className="flex justify-between items-center mb-4">
+                        <Skeleton className="h-5 w-24" />
+                        <Skeleton className="h-9 w-32" />
+                    </div>
+                    {[...Array(3)].map((_, i) => (
+                        <Skeleton key={i} className="h-40 w-full rounded-lg" />
+                    ))}
                 </div>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant="outline">Sort by</Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
-                            <DropdownMenuRadioItem value="price_asc">Price: Low to High</DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="price_desc">Price: High to Low</DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="duration_asc">Duration: Shortest</DropdownMenuRadioItem>
-                        </DropdownMenuRadioGroup>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </div>
+            )}
 
+            {!loading && (
+                <>
+                    <div className="flex justify-between items-center mb-4">
+                        <div className="text-sm text-muted-foreground">
+                            {sortedFlights.length} results found.
+                        </div>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="outline">Sort by</Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent>
+                                <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
+                                    <DropdownMenuRadioItem value="price_asc">Price: Low to High</DropdownMenuRadioItem>
+                                    <DropdownMenuRadioItem value="price_desc">Price: High to Low</DropdownMenuRadioItem>
+                                    <DropdownMenuRadioItem value="duration_asc">Duration: Shortest</DropdownMenuRadioItem>
+                                </DropdownMenuRadioGroup>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
 
-            <div className="space-y-4">
-                {sortedFlights.length > 0 ? (
-                    sortedFlights.map(flight => <FlightCard key={flight.id} flight={flight} />)
-                ) : (
-                    <p>No flights found for your query.</p>
-                )}
-            </div>
+                    <div className="space-y-4">
+                        {sortedFlights.length > 0 ? (
+                            sortedFlights.map(flight => <FlightCard key={flight.id} flight={flight} />)
+                        ) : (
+                            <p>No flights found for your query.</p>
+                        )}
+                    </div>
+                </>
+            )}
         </div>
     );
 }
