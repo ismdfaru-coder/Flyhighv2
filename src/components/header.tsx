@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Search, Bot, Building, Car } from "lucide-react";
+import { Menu, Wand2, Building, Car, Search, Bot } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +17,7 @@ export function Header() {
 
   const navLinks = [
     { href: "/", label: "Flights", icon: <Wand2 className="h-4 w-4" /> },
+    { href: "/classic", label: "Classic", icon: <Search className="h-4 w-4" /> },
     { href: "/hotels", label: "Hotels", icon: <Building className="h-4 w-4" /> },
     { href: "/car-hire", label: "Car hire", icon: <Car className="h-4 w-4" /> },
   ];
