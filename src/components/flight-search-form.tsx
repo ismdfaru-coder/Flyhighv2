@@ -42,7 +42,7 @@ export function FlightSearchForm({ defaultQuery = "", asButton = false, onSearch
             <textarea
               name="input-bar"
               placeholder="Type your needs"
-              className="w-full p-0 min-h-[24px] rounded-none placeholder:text-gray-400 placeholder:text-sm text-sm resize-none border-none outline-none bg-transparent text-black"
+              className="w-full p-0 min-h-[24px] rounded-none placeholder:text-gray-400 placeholder:text-sm text-sm resize-none border-none outline-none bg-white text-black"
               rows={1}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
