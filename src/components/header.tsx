@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Wand2, Building, Car, Sparkles, Search, Globe, User, HelpCircle } from "lucide-react";
+import { Menu, Wand2, Building, Car, Sparkles, Search, Globe, User } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -44,10 +44,6 @@ export function Header() {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
-                <HelpCircle className="h-5 w-5 mr-2"/>
-                Help
-            </Button>
             <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white">
                 <Globe className="h-5 w-5" />
             </Button>
@@ -78,10 +74,6 @@ export function Header() {
                   </nav>
                   
                   <div className="border-t border-border pt-4 flex flex-col gap-2">
-                     <Button variant="ghost" className="w-full justify-start">
-                        <HelpCircle className="h-5 w-5 mr-2"/>
-                        Help
-                    </Button>
                     <Button variant="ghost" className="w-full justify-start">
                         <Globe className="h-5 w-5 mr-2" />
                         Language & Currency
