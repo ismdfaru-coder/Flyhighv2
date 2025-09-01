@@ -45,7 +45,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
     if (!content.trim()) return;
 
     let currentMessages = messages;
-    if (messageContent !== initialQuery || !processedInitialQuery.current) {
+    if (!messageContent || !processedInitialQuery.current) {
       const userMessage: Message = { role: 'user', content };
       setMessages((prev) => [...prev, userMessage]);
       currentMessages = [...messages, userMessage];
