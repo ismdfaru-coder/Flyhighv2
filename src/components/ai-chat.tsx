@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -5,8 +6,9 @@ import { flightBookingAssistant, type FlightBookingInput } from "@/ai/flows/flig
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { ScrollArea } from "./ui/scroll-area";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Avatar, AvatarFallback } from "./ui/avatar";
 import { Bot, Loader2, User } from "lucide-react";
+import FlightResultsView from "./flight-results-view";
 
 interface Message {
   role: 'user' | 'assistant';
@@ -17,6 +19,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [flightQuery, setFlightQuery] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialQuery) {
@@ -34,6 +37,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
       setInput('');
     }
     setLoading(true);
+    setFlightQuery(null);
 
     try {
       const conversationHistory = [...messages, userMessage].map(msg => `${msg.role}: ${msg.content}`).join('\n');
@@ -45,6 +49,17 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
       
       const assistantMessage: Message = { role: 'assistant', content: response.reply };
       setMessages((prev) => [...prev, assistantMessage]);
+
+      if (response.isFlightDetailsComplete && response.flightDetails) {
+        const { destination, origin, dates, passengers } = response.flightDetails;
+        const queryParts = [];
+        if (destination) queryParts.push(`to ${destination}`);
+        if (origin) queryParts.push(`from ${origin}`);
+        if (dates) queryParts.push(`on ${dates}`);
+        if (passengers) queryParts.push(`for ${passengers} people`);
+        
+        setFlightQuery(`Flights ${queryParts.join(' ')}`);
+      }
 
     } catch (error) {
       const errorMessage: Message = { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' };
@@ -67,7 +82,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
                 </Avatar>
               )}
               <div className={`p-3 rounded-lg max-w-[75%] ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                <p className="text-sm">{message.content}</p>
+                <p className="text-sm whitespace-pre-wrap">{message.content}</p>
               </div>
                {message.role === 'user' && (
                 <Avatar className="h-8 w-8">
@@ -88,6 +103,13 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
           )}
         </div>
       </ScrollArea>
+      
+      {flightQuery && (
+          <div className="mb-4">
+              <FlightResultsView query={flightQuery} />
+          </div>
+      )}
+
       <div className="flex gap-2">
         <Input
           value={input}
