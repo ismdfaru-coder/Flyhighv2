@@ -65,7 +65,7 @@ export default function FlightCard({ flight, layout = 'list' }: FlightCardProps)
                 )}
             </CardContent>
         </Card>
-    )
+    );
   }
   
   return (
