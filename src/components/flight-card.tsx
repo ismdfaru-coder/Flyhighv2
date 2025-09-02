@@ -17,8 +17,8 @@ export default function FlightCard({ flight, layout = 'list' }: FlightCardProps)
   if (layout === 'detailed') {
     return (
         <Card className="hover:shadow-lg transition-shadow duration-300">
-            <CardContent className="p-4 grid grid-cols-12 items-center gap-4">
-                <div className="col-span-2 flex items-center gap-4">
+            <CardContent className="p-4 grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+                <div className="col-span-12 md:col-span-2 flex items-center gap-4">
                     <Image
                         src={flight.airlineLogoUrl}
                         alt={`${flight.airline} logo`}
@@ -33,38 +33,36 @@ export default function FlightCard({ flight, layout = 'list' }: FlightCardProps)
                     </div>
                 </div>
 
-                <div className="col-span-3 text-sm text-center">
+                <div className="col-span-6 md:col-span-2 text-sm text-center">
                     <p className="font-semibold">{flight.duration}</p>
                     <p className="text-muted-foreground">{flight.from.code}-{flight.to.code}</p>
                 </div>
                 
-                <div className="col-span-2 text-sm text-center">
+                <div className="col-span-6 md:col-span-2 text-sm text-center">
                     <p className="font-semibold">{flight.stops > 0 ? `${flight.stops} stop` : 'Non-stop'}</p>
                     <p className="text-muted-foreground">{flight.stopDetails}</p>
                 </div>
 
                 {flight.emissions && (
-                    <div className="col-span-3 text-sm text-center">
+                    <div className="col-span-12 md:col-span-3 text-sm text-center">
                         <p className="font-semibold">{flight.emissions.co2} kg CO₂e</p>
                         <p className="text-muted-foreground">{flight.emissions.comparison}</p>
                     </div>
                 )}
                 
+                <div className="col-span-12 md:col-span-3 flex items-center justify-end gap-2 text-right">
+                    <div className="text-lg font-bold">£{flight.price}</div>
+                    <Button>Select</Button>
+                </div>
+
                 {flight.ecoFriendly && (
-                    <div className="col-span-full mt-2">
+                    <div className="col-span-12 mt-2">
                         <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-200 dark:bg-green-900/50 dark:text-green-300 dark:border-green-800">
                             <Leaf className="mr-2 h-4 w-4" />
                             Avoids as much CO2 as 5,966 trees absorb in a day
                         </Badge>
                     </div>
                 )}
-                
-                <div className="col-span-2 flex items-center justify-end gap-2 text-right">
-                    <div className="text-lg font-bold">£{flight.price}</div>
-                    <Button variant="ghost" size="icon">
-                        <ChevronDown className="h-5 w-5"/>
-                    </Button>
-                </div>
             </CardContent>
         </Card>
     )
