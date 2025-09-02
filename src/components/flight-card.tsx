@@ -1,18 +1,75 @@
 
 import Image from 'next/image';
-import { ArrowRight, PlaneTakeoff, PlaneLanding } from 'lucide-react';
+import { ArrowRight, PlaneTakeoff, PlaneLanding, ChevronDown, Leaf } from 'lucide-react';
 import { type Flight } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
+import { Badge } from './ui/badge';
 
 interface FlightCardProps {
     flight: Flight;
-    layout?: 'list' | 'grid';
+    layout?: 'list' | 'grid' | 'detailed';
 }
 
 export default function FlightCard({ flight, layout = 'list' }: FlightCardProps) {
+  if (layout === 'detailed') {
+    return (
+        <Card className="hover:shadow-lg transition-shadow duration-300">
+            <CardContent className="p-4 grid grid-cols-12 items-center gap-4">
+                <div className="col-span-2 flex items-center gap-4">
+                    <Image
+                        src={flight.airlineLogoUrl}
+                        alt={`${flight.airline} logo`}
+                        data-ai-hint="airline logo"
+                        width={32}
+                        height={32}
+                        className="rounded-full"
+                    />
+                    <div className="text-sm">
+                        <p className="font-semibold text-foreground">{flight.from.time} - {flight.to.time}</p>
+                        <p className="text-muted-foreground">{flight.airline}</p>
+                    </div>
+                </div>
+
+                <div className="col-span-3 text-sm text-center">
+                    <p className="font-semibold">{flight.duration}</p>
+                    <p className="text-muted-foreground">{flight.from.code}-{flight.to.code}</p>
+                </div>
+                
+                <div className="col-span-2 text-sm text-center">
+                    <p className="font-semibold">{flight.stops > 0 ? `${flight.stops} stop` : 'Non-stop'}</p>
+                    <p className="text-muted-foreground">{flight.stopDetails}</p>
+                </div>
+
+                {flight.emissions && (
+                    <div className="col-span-3 text-sm text-center">
+                        <p className="font-semibold">{flight.emissions.co2} kg CO₂e</p>
+                        <p className="text-muted-foreground">{flight.emissions.comparison}</p>
+                    </div>
+                )}
+                
+                {flight.ecoFriendly && (
+                    <div className="col-span-full mt-2">
+                        <Badge variant="secondary" className="bg-green-100 text-green-800 border-green-200 dark:bg-green-900/50 dark:text-green-300 dark:border-green-800">
+                            <Leaf className="mr-2 h-4 w-4" />
+                            Avoids as much CO2 as 5,966 trees absorb in a day
+                        </Badge>
+                    </div>
+                )}
+                
+                <div className="col-span-2 flex items-center justify-end gap-2 text-right">
+                    <div className="text-lg font-bold">£{flight.price}</div>
+                    <Button variant="ghost" size="icon">
+                        <ChevronDown className="h-5 w-5"/>
+                    </Button>
+                </div>
+            </CardContent>
+        </Card>
+    )
+  }
+  
   return (
     <Card className={cn("hover:shadow-lg transition-shadow duration-300", layout === 'grid' && 'flex flex-col')}>
       <CardContent className={cn(

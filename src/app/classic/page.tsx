@@ -70,7 +70,7 @@ export default function ClassicPage() {
       </Card>
 
       {searchQuery ? (
-        <FlightResultsView query={searchQuery} layout="grid" />
+        <FlightResultsView query={searchQuery} layout="detailed" />
       ) : (
         <div className="space-y-12">
             <Card className="w-full overflow-hidden">
@@ -104,7 +104,7 @@ export default function ClassicPage() {
                         ))}
                         {faqs.slice(4).map((faq, i) => (
                              <AccordionItem key={i+4} value={`item-${i+4}`}>
-                                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                                <AccordionTrigger>{faq.question}</Trigger>
                                 <AccordionContent>{faq.answer}</AccordionContent>
                             </AccordionItem>
                         ))}
