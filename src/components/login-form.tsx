@@ -60,7 +60,6 @@ export function LoginForm() {
     setError(null);
     try {
         await signInWithGoogle();
-        router.push('/');
     } catch (e) {
         setError("Failed to sign in with Google.");
         console.error(e);
