@@ -1,3 +1,4 @@
+
 import { SignupForm } from "@/components/signup-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { UserPlus } from "lucide-react";
@@ -12,7 +13,7 @@ export default function SignupPage() {
             </div>
           <CardTitle className="text-3xl">Create an Account</CardTitle>
           <CardDescription>
-            Get started with AeroGenie today!
+            Get started with FlyHigh today!
           </CardDescription>
         </CardHeader>
         <CardContent>
