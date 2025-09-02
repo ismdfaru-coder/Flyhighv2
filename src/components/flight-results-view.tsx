@@ -10,6 +10,7 @@ import { Terminal } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from './ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { cn } from '@/lib/utils';
 
 const mockFlights: Flight[] = [
     { id: '1', airline: 'StarJet', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', from: { code: 'SFO', airport: 'San Francisco', time: '08:00' }, to: { code: 'JFK', airport: 'New York JFK', time: '16:30' }, duration: '5h 30m', price: 342, stops: 0 },
@@ -19,7 +20,13 @@ const mockFlights: Flight[] = [
     { id: '5', airline: 'AeroFly', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', from: { code: 'SFO', airport: 'San Francisco', time: '22:00' }, to: { code: 'JFK', airport: 'New York JFK', time: '06:30' }, duration: '5h 30m', price: 410, stops: 0 },
 ];
 
-export default function FlightResultsView({ query, isPopup = false }: { query: string, isPopup?: boolean }) {
+interface FlightResultsViewProps {
+    query: string;
+    isPopup?: boolean;
+    layout?: 'list' | 'grid';
+}
+
+export default function FlightResultsView({ query, isPopup = false, layout = 'list' }: FlightResultsViewProps) {
     const [parsedQuery, setParsedQuery] = useState<ParseFlightQueryOutput | null>(null);
     const [flights, setFlights] = useState<Flight[]>([]);
     const [loading, setLoading] = useState(true);
@@ -99,7 +106,7 @@ export default function FlightResultsView({ query, isPopup = false }: { query: s
     }
 
     return (
-        <div className={!isPopup ? containerClasses.replace('max-w-4xl', 'max-w-7xl') : ""}>
+        <div className={!isPopup ? containerClasses : ""}>
             <div className="h-full flex flex-col">
                 <div className="flex justify-between items-center mb-4 shrink-0">
                     <div className="text-sm text-muted-foreground">
@@ -119,9 +126,12 @@ export default function FlightResultsView({ query, isPopup = false }: { query: s
                     </DropdownMenu>
                 </div>
 
-                <div className="space-y-4 overflow-y-auto">
+                <div className={cn(
+                    "overflow-y-auto",
+                    layout === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4' : 'space-y-4'
+                )}>
                     {sortedFlights.length > 0 ? (
-                        sortedFlights.map(flight => <FlightCard key={flight.id} flight={flight} />)
+                        sortedFlights.map(flight => <FlightCard key={flight.id} flight={flight} layout={layout} />)
                     ) : (
                         <p>No flights found for your query.</p>
                     )}

@@ -1,15 +1,28 @@
+
 import Image from 'next/image';
 import { ArrowRight, PlaneTakeoff, PlaneLanding } from 'lucide-react';
 import { type Flight } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
-export default function FlightCard({ flight }: { flight: Flight }) {
+interface FlightCardProps {
+    flight: Flight;
+    layout?: 'list' | 'grid';
+}
+
+export default function FlightCard({ flight, layout = 'list' }: FlightCardProps) {
   return (
-    <Card className="hover:shadow-lg transition-shadow duration-300">
-      <CardContent className="p-4 grid grid-cols-1 md:grid-cols-5 items-center gap-4">
-        <div className="flex items-center gap-4 col-span-1">
+    <Card className={cn("hover:shadow-lg transition-shadow duration-300", layout === 'grid' && 'flex flex-col')}>
+      <CardContent className={cn(
+        "p-4 items-center gap-4", 
+        layout === 'list' ? 'grid grid-cols-1 md:grid-cols-5' : 'flex flex-col flex-grow'
+      )}>
+        <div className={cn(
+            "flex items-center gap-4",
+            layout === 'list' ? 'col-span-1' : 'w-full'
+        )}>
           <Image
             src={flight.airlineLogoUrl}
             alt={`${flight.airline} logo`}
@@ -24,7 +37,10 @@ export default function FlightCard({ flight }: { flight: Flight }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between col-span-1 md:col-span-3">
+        <div className={cn(
+            "flex items-center justify-between",
+            layout === 'list' ? 'col-span-1 md:col-span-3' : 'w-full flex-col gap-2'
+        )}>
           <div className="text-center">
             <p className="text-xl font-bold text-foreground">{flight.from.time}</p>
             <p className="text-sm text-muted-foreground">{flight.from.code}</p>
@@ -47,9 +63,14 @@ export default function FlightCard({ flight }: { flight: Flight }) {
           </div>
         </div>
         
-        <Separator orientation="vertical" className="hidden md:block h-16 mx-auto"/>
+        <Separator orientation={layout === 'list' ? 'vertical' : 'horizontal'} className={cn(
+            layout === 'list' ? 'hidden md:block h-16 mx-auto' : 'w-full my-2'
+        )}/>
 
-        <div className="flex flex-col items-center justify-center text-center col-span-1">
+        <div className={cn(
+            "flex flex-col items-center justify-center text-center",
+            layout === 'list' ? 'col-span-1' : 'w-full mt-auto'
+        )}>
           <p className="text-2xl font-bold text-foreground">${flight.price}</p>
           <p className="text-xs text-muted-foreground">per person</p>
           <Button size="sm" className="mt-2 w-full">
