@@ -12,7 +12,7 @@ export default function SignupPage() {
             </div>
           <CardTitle className="text-3xl">Create an Account</CardTitle>
           <CardDescription>
-            Get started with FlyHigh today!
+            Get started with AeroGenie today!
           </CardDescription>
         </CardHeader>
         <CardContent>
