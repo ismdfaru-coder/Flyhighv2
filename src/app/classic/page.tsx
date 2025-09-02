@@ -3,19 +3,39 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { ClassicSearchForm } from "@/components/classic-search-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ExploreTabs } from "@/components/explore-tabs";
+import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
+import { FlightFiltersSidebar } from "@/components/flight-filters-sidebar";
+import FlightResultsView from "@/components/flight-results-view";
+import { Suspense } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
+
+
+function FlightResultsSkeleton() {
+    return (
+        <div className="container mx-auto max-w-7xl px-4 py-8">
+            <Skeleton className="h-8 w-1/2 mb-4" />
+            <Skeleton className="h-4 w-1/3 mb-8" />
+            <div className="space-y-4">
+                {[...Array(5)].map((_, i) => (
+                    <Skeleton key={i} className="h-32 w-full rounded-lg" />
+                ))}
+            </div>
+        </div>
+    );
+}
+
 
 export default function ClassicPage() {
-  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState<string | null>(null);
 
   const handleSearch = (query: string) => {
-    router.push(`/flights?q=${encodeURIComponent(query)}`);
+    setSearchQuery(query);
   };
 
   const faqs = [
@@ -68,7 +88,19 @@ export default function ClassicPage() {
           <ClassicSearchForm onSearch={handleSearch} />
         </CardContent>
       </Card>
-
+        
+      {searchQuery ? (
+        <SidebarProvider>
+            <Sidebar>
+                <FlightFiltersSidebar />
+            </Sidebar>
+            <SidebarInset>
+                 <Suspense fallback={<FlightResultsSkeleton />}>
+                    <FlightResultsView query={searchQuery} layout="grid" />
+                </Suspense>
+            </SidebarInset>
+        </SidebarProvider>
+      ) : (
         <div className="space-y-12">
             <Card className="w-full overflow-hidden">
                 <div className="grid grid-cols-1 md:grid-cols-2">
@@ -114,6 +146,7 @@ export default function ClassicPage() {
                  <ExploreTabs />
             </div>
         </div>
+      )}
     </div>
   );
 }

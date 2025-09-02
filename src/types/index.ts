@@ -38,6 +38,7 @@ export const FlightSchema = z.object({
   }).optional(),
   stopDetails: z.string().optional(),
   ecoFriendly: z.boolean().optional(),
+  sponsored: z.boolean().optional(),
 });
 
 export type Flight = z.infer<typeof FlightSchema>;

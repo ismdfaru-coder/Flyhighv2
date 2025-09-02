@@ -1,6 +1,6 @@
 
 import Image from 'next/image';
-import { ArrowRight, PlaneTakeoff, PlaneLanding, Heart, Info } from 'lucide-react';
+import { ArrowRight, Plane, Info, Heart } from 'lucide-react';
 import { type Flight, type FlightLeg } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -14,8 +14,8 @@ interface FlightCardProps {
 }
 
 const FlightLegRow = ({ leg }: { leg: FlightLeg }) => (
-    <div className="flex items-center gap-4 text-sm">
-        <Image
+    <div className="flex items-center gap-4">
+         <Image
             src={leg.airlineLogoUrl}
             alt={`${leg.airline} logo`}
             width={24}
@@ -23,12 +23,25 @@ const FlightLegRow = ({ leg }: { leg: FlightLeg }) => (
             className="rounded-full"
             data-ai-hint="airline logo"
         />
-        <div className="flex-1 grid grid-cols-3 items-center">
-            <div className="font-semibold">{leg.departureTime}</div>
-            <div className="text-center text-muted-foreground">{leg.duration}</div>
-            <div className="font-semibold text-right">{leg.arrivalTime}</div>
+        <div className="flex items-center gap-4 text-sm w-full">
+            <div>
+                <p className="font-semibold text-lg">{leg.departureTime}</p>
+                <p>{leg.stops.split(' ')[2] || 'GLA'}</p>
+            </div>
+            <div className="flex-grow flex items-center text-muted-foreground">
+                <div className="border-b border-dashed w-full relative">
+                    <div className="absolute -top-[5px] left-0 h-2 w-2 rounded-full border bg-background" />
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-xs">{leg.duration}</div>
+                    <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-primary text-xs font-semibold">{leg.stops}</div>
+                    <Plane className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-4 w-4" />
+                     <div className="absolute -top-[5px] right-0 h-2 w-2 rounded-full border bg-background" />
+                </div>
+            </div>
+            <div>
+                <p className="font-semibold text-lg">{leg.arrivalTime}</p>
+                <p>{leg.stops.split(' ')[2] || 'MAA'}</p>
+            </div>
         </div>
-        <div className="w-24 text-right text-muted-foreground">{leg.stops} stop</div>
     </div>
 );
 
@@ -36,27 +49,47 @@ const FlightLegRow = ({ leg }: { leg: FlightLeg }) => (
 export default function FlightCard({ flight, layout = 'list' }: FlightCardProps) {
   if (layout === 'grid') {
     return (
-        <Card className="hover:shadow-lg transition-shadow duration-300">
-            <CardContent className="p-4 flex flex-col md:flex-row items-center gap-4">
-                <div className="flex-1 w-full space-y-2">
+        <Card className="hover:shadow-lg transition-shadow duration-300 relative group">
+            {flight.sponsored && (
+                 <div className="absolute top-0 left-0 w-full p-2 bg-red-600 text-white rounded-t-lg">
+                    <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                             <Image src={flight.legs[0].airlineLogoUrl} alt={`${flight.legs[0].airline} logo`} width={24} height={24} className="bg-white p-1 rounded" data-ai-hint="airline logo" />
+                             <div>
+                                <p className="font-bold text-sm">Fly to Chennai with {flight.legs[0].airline}</p>
+                                <p className="text-xs">Better comfort and better dining with Emirates</p>
+                             </div>
+                        </div>
+                        <div className="text-xs">Sponsored <Info className="inline h-3 w-3" /></div>
+                    </div>
+                </div>
+            )}
+            <CardContent className={cn("p-4 flex flex-col md:flex-row items-center gap-4", flight.sponsored && 'pt-16')}>
+                <div className="flex-1 w-full space-y-4">
                     {flight.legs.map((leg, index) => (
                          <FlightLegRow key={index} leg={leg} />
                     ))}
                 </div>
-                <Separator orientation="vertical" className="h-16 hidden md:block" />
-                <div className="w-full md:w-48 flex flex-row md:flex-col items-center justify-between md:justify-center md:text-right gap-2 pt-4 md:pt-0 border-t md:border-t-0">
+                <Separator orientation="vertical" className="h-24 hidden md:block" />
+                <div className="w-full md:w-48 flex flex-row md:flex-col items-center justify-between md:text-right gap-2 pt-4 md:pt-0 border-t md:border-t-0 md:border-l pl-4">
                     <div className="text-left md:text-right">
-                        <p className="text-xl font-bold">£{flight.price}</p>
-                        <p className="text-xs text-muted-foreground">{flight.provider}</p>
+                        <p className="text-xs text-muted-foreground">Book with {flight.provider} from</p>
+                        <p className="text-2xl font-bold">£{flight.price}</p>
+                        <p className="text-xs text-muted-foreground">£{flight.price * 2} total</p>
                     </div>
                     <Button>
                         Select <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                 </div>
-                <Button variant="ghost" size="icon" className="absolute top-2 right-2">
+                <Button variant="ghost" size="icon" className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <Heart className="h-5 w-5 text-muted-foreground" />
                 </Button>
             </CardContent>
+            {flight.emissions && (
+                <div className="border-t p-2 text-center text-xs text-muted-foreground bg-green-50">
+                    This flight emits {flight.emissions.co2}% less CO2e than a typical flight on this route <Info className="inline h-3 w-3" />
+                </div>
+            )}
         </Card>
     );
   }
@@ -95,14 +128,14 @@ export default function FlightCard({ flight, layout = 'list' }: FlightCardProps)
           </div>
           
           <div className="flex-grow flex items-center justify-center text-center mx-4">
-             <PlaneTakeoff className="w-5 h-5 text-muted-foreground"/>
+             <Plane className="w-5 h-5 text-muted-foreground"/>
              <div className="flex-grow border-t border-dashed mx-2"></div>
              <div className="text-center">
                 <p className="text-sm font-medium text-foreground">{flight.duration}</p>
                 <p className="text-xs text-muted-foreground">{flight.stops > 0 ? `${flight.stops} stop` : 'Non-stop'}</p>
              </div>
              <div className="flex-grow border-t border-dashed mx-2"></div>
-             <PlaneLanding className="w-5 h-5 text-muted-foreground"/>
+             <Plane className="w-5 h-5 text-muted-foreground -scale-x-100"/>
           </div>
 
           <div className="text-center">
@@ -128,4 +161,3 @@ export default function FlightCard({ flight, layout = 'list' }: FlightCardProps)
     </Card>
   );
 }
-

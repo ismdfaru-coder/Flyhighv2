@@ -14,9 +14,11 @@ import { cn } from '@/lib/utils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 const mockFlights: Flight[] = [
-    { id: '1', provider: 'Emirates', legs: [{ airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '14:35', arrivalTime: '08:05', duration: '13h 30m', stops: '1 stop' }, { airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '04:00', arrivalTime: '12:45', duration: '12h 15m', stops: '1 stop' }], price: 843, from: { code: 'GLA', time: '14:35', airport: 'Glasgow' }, to: { code: 'MAA', time: '08:05', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop' },
-    { id: '2', provider: 'Wizz Air', legs: [{ airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '06:55', arrivalTime: '03:30', duration: '16h 05m', stops: '1 stop' }, { airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '05:35', arrivalTime: '15:35', duration: '14h 30m', stops: '1 stop' }], price: 553, from: { code: 'GLA', time: '06:55', airport: 'Glasgow' }, to: { code: 'MAA', time: '03:30', airport: 'Chennai' }, duration: '16h 05m', stops: 1, stopDetails: '1 stop' },
-    { id: '3', provider: 'Lufthansa', legs: [{ airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '06:10', arrivalTime: '00:10', duration: '13h 30m', stops: '1 stop' }, { airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '01:55', arrivalTime: '12:25', duration: '15h 00m', stops: '1 stop' }], price: 674, from: { code: 'GLA', time: '06:10', airport: 'Glasgow' }, to: { code: 'MAA', time: '00:10', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop' },
+    { id: '1', provider: 'Emirates', legs: [{ airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '14:35', arrivalTime: '08:05', duration: '13h 30m', stops: '1 stop DXB' }, { airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '04:00', arrivalTime: '12:45', duration: '12h 15m', stops: '1 stop DXB' }], price: 843, from: { code: 'GLA', time: '14:35', airport: 'Glasgow' }, to: { code: 'MAA', time: '08:05', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop', sponsored: true, emissions: { co2: 13, comparison: 'less' } },
+    { id: '2', provider: 'Wizz Air', legs: [{ airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '06:55', arrivalTime: '03:30', duration: '16h 05m', stops: '1 stop LHR' }, { airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '05:35', arrivalTime: '15:35', duration: '14h 30m', stops: '1 stop LHR' }], price: 653, from: { code: 'GLA', time: '06:55', airport: 'Glasgow' }, to: { code: 'MAA', time: '03:30', airport: 'Chennai' }, duration: '16h 05m', stops: 1, stopDetails: '1 stop' },
+    { id: '3', provider: 'Lufthansa', legs: [{ airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '06:10', arrivalTime: '00:10', duration: '13h 30m', stops: '1 stop FRA' }, { airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '01:55', arrivalTime: '12:25', duration: '15h 00m', stops: '1 stop FRA' }], price: 674, from: { code: 'GLA', time: '06:10', airport: 'Glasgow' }, to: { code: 'MAA', time: '00:10', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop' },
+    { id: '4', provider: 'British Airways', legs: [{ airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', departureTime: '09:15', arrivalTime: '04:45', duration: '15h 00m', stops: '1 stop LHR' }, { airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', departureTime: '06:30', arrivalTime: '17:00', duration: '15h 00m', stops: '1 stop LHR' }], price: 783, from: { code: 'GLA', time: '09:15', airport: 'Glasgow' }, to: { code: 'MAA', time: '04:45', airport: 'Chennai' }, duration: '13h 08m', stops: 1, stopDetails: '1 stop' },
+    { id: '5', provider: 'KLM', legs: [{ airline: 'KLM', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', departureTime: '11:20', arrivalTime: '07:50', duration: '15h 50m', stops: '1 stop AMS' }, { airline: 'KLM', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', departureTime: '09:45', arrivalTime: '20:00', duration: '14h 45m', stops: '1 stop AMS' }], price: 628, from: { code: 'GLA', time: '11:20', airport: 'Glasgow' }, to: { code: 'MAA', time: '07:50', airport: 'Chennai' }, duration: '20h 08m', stops: 1, stopDetails: '1 stop' },
 ];
 
 interface FlightResultsViewProps {
@@ -49,11 +51,11 @@ export default function FlightResultsView({ query, layout = 'list' }: FlightResu
                 setParsedQuery(parsed);
                 setTimeout(() => {
                     setFlights(mockFlights);
+                    setLoading(false);
                 }, 1000);
             } catch (err) {
                 setError('Failed to parse query or fetch flights. Please try again.');
                 console.error(err);
-            } finally {
                 setLoading(false);
             }
         };
@@ -61,29 +63,35 @@ export default function FlightResultsView({ query, layout = 'list' }: FlightResu
         fetchQueryAndFlights();
     }, [query]);
     
-    const sortedFlights = useMemo(() => {
-        return [...flights].sort((a, b) => {
-            switch (sort) {
-                case 'price_asc':
+     const sortedFlights = useMemo(() => {
+        const sorted = [...flights].sort((a, b) => {
+            const durationA = (a.duration?.match(/(\d+)h\s*(\d*)m/)||[]).slice(1).map(s=>parseInt(s)||0).reduce((acc, val, i) => acc + val * (i === 0 ? 60 : 1), 0);
+            const durationB = (b.duration?.match(/(\d+)h\s*(\d*)m/)||[]).slice(1).map(s=>parseInt(s)||0).reduce((acc, val, i) => acc + val * (i === 0 ? 60 : 1), 0);
+            
+            switch (activeTab) {
+                case 'cheapest':
                     return a.price - b.price;
-                case 'price_desc':
-                    return b.price - a.price;
-                case 'duration_asc':
-                    const durationA = parseInt(a.duration.split('h')[0]) * 60 + parseInt(a.duration.split(' ')[1].replace('m', ''));
-                    const durationB = parseInt(b.duration.split('h')[0]) * 60 + parseInt(b.duration.split(' ')[1].replace('m', ''));
-                    return durationA - durationB;
+                case 'fastest':
+                     return durationA - durationB;
                 case 'best':
                 default:
-                    return (a.price / 100 + parseInt(a.duration.split('h')[0])) - (b.price / 100 + parseInt(b.duration.split('h')[0]));
+                    // A simple 'best' algorithm: combines price and duration
+                    return (a.price / 2) + durationA - ((b.price / 2) + durationB);
             }
         });
-    }, [flights, sort]);
+        return sorted;
+    }, [flights, activeTab]);
+
+    const bestFlight = useMemo(() => {
+        return [...flights].sort((a,b) => (a.price / 2) + (a.duration?.match(/(\d+)h\s*(\d*)m/)||[]).slice(1).map(s=>parseInt(s)||0).reduce((acc, val, i) => acc + val * (i === 0 ? 60 : 1), 0) - ((b.price / 2) + (b.duration?.match(/(\d+)h\s*(\d*)m/)||[]).slice(1).map(s=>parseInt(s)||0).reduce((acc, val, i) => acc + val * (i === 0 ? 60 : 1), 0)))[0]
+    }, [flights]);
 
     const cheapestFlight = useMemo(() => [...flights].sort((a,b) => a.price - b.price)[0], [flights]);
+    
     const fastestFlight = useMemo(() => {
         return [...flights].sort((a,b) => {
-            const durationA = parseInt(a.duration.split('h')[0]) * 60 + parseInt(a.duration.split(' ')[1].replace('m', ''));
-            const durationB = parseInt(b.duration.split('h')[0]) * 60 + parseInt(b.duration.split(' ')[1].replace('m', ''));
+            const durationA = (a.duration?.match(/(\d+)h\s*(\d*)m/)||[]).slice(1).map(s=>parseInt(s)||0).reduce((acc, val, i) => acc + val * (i === 0 ? 60 : 1), 0);
+            const durationB = (b.duration?.match(/(\d+)h\s*(\d*)m/)||[]).slice(1).map(s=>parseInt(s)||0).reduce((acc, val, i) => acc + val * (i === 0 ? 60 : 1), 0);
             return durationA - durationB;
         })[0];
     }, [flights]);
@@ -93,11 +101,13 @@ export default function FlightResultsView({ query, layout = 'list' }: FlightResu
         return (
              <div className="space-y-4 p-4">
                  <div className="flex justify-between items-center mb-4">
-                    <Skeleton className="h-5 w-24" />
+                    <Skeleton className="h-9 w-40" />
+                    <Skeleton className="h-5 w-48" />
                     <Skeleton className="h-9 w-32" />
                 </div>
+                 <Skeleton className="h-12 w-full mb-4" />
                 {[...Array(5)].map((_, i) => (
-                    <Skeleton key={i} className="h-28 w-full rounded-lg" />
+                    <Skeleton key={i} className="h-40 w-full rounded-lg" />
                 ))}
             </div>
         );
@@ -118,16 +128,16 @@ export default function FlightResultsView({ query, layout = 'list' }: FlightResu
             {layout === 'grid' && (
                 <div className="flex items-center justify-between mb-4">
                     <Button variant="outline"><Bell className="mr-2 h-4 w-4" /> Get Price Alerts</Button>
-                    <p className="text-sm text-muted-foreground">{flights.length} of {flights.length * 20} results</p>
+                    <p className="text-sm text-muted-foreground">47 of 536 results (<a href="#" className="underline">show all</a>)</p>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button variant="ghost">Sort by: Best <span className="text-muted-foreground ml-1">£{cheapestFlight?.price}</span></Button>
+                            <Button variant="outline">Sort by: {sort.charAt(0).toUpperCase() + sort.slice(1)}</Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent>
                             <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
                                 <DropdownMenuRadioItem value="best">Best</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="price_asc">Cheapest</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="duration_asc">Fastest</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="cheapest">Cheapest</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="fastest">Fastest</DropdownMenuRadioItem>
                             </DropdownMenuRadioGroup>
                         </DropdownMenuContent>
                     </DropdownMenu>
@@ -135,11 +145,20 @@ export default function FlightResultsView({ query, layout = 'list' }: FlightResu
             )}
              {layout === 'grid' ? (
                  <div className="space-y-4">
-                    <Tabs defaultValue="best" className="w-full">
+                    <Tabs defaultValue="best" className="w-full" onValueChange={setActiveTab}>
                         <TabsList className="grid w-full grid-cols-3">
-                            <TabsTrigger value="best">Best <span className="font-normal text-muted-foreground ml-1">£{cheapestFlight?.price}</span></TabsTrigger>
-                            <TabsTrigger value="cheapest">Cheapest <span className="font-normal text-muted-foreground ml-1">£{cheapestFlight?.price}</span></TabsTrigger>
-                            <TabsTrigger value="fastest">Fastest <span className="font-normal text-muted-foreground ml-1">£{fastestFlight?.price}</span></TabsTrigger>
+                            <TabsTrigger value="best">
+                                Best <span className="font-normal text-muted-foreground ml-2">£{bestFlight?.price}</span>
+                                <span className="text-xs text-muted-foreground ml-2">{bestFlight?.duration} average</span>
+                            </TabsTrigger>
+                             <TabsTrigger value="cheapest">
+                                Cheapest <span className="font-normal text-muted-foreground ml-2">£{cheapestFlight?.price}</span>
+                                <span className="text-xs text-muted-foreground ml-2">{cheapestFlight?.duration} average</span>
+                            </TabsTrigger>
+                             <TabsTrigger value="fastest">
+                                Fastest <span className="font-normal text-muted-foreground ml-2">£{fastestFlight?.price}</span>
+                                 <span className="text-xs text-muted-foreground ml-2">{fastestFlight?.duration} average</span>
+                            </TabsTrigger>
                         </TabsList>
                     </Tabs>
                     {sortedFlights.map(flight => <FlightCard key={flight.id} flight={flight} layout="grid" />)}
@@ -159,4 +178,3 @@ export default function FlightResultsView({ query, layout = 'list' }: FlightResu
         </div>
     );
 }
-
