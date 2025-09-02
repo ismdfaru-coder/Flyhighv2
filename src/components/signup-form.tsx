@@ -33,7 +33,6 @@ export function SignupForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { signInWithGoogle } = useAuth();
-  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -52,7 +51,7 @@ export function SignupForm() {
       if (userCredential.user) {
         await updateProfile(userCredential.user, { displayName: values.name });
       }
-      router.push("/");
+      window.location.href = "/";
     } catch (e: any) {
       if (e.code === 'auth/email-already-in-use') {
         setError("This email is already in use. Please log in.");
