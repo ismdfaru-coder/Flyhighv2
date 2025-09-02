@@ -1,6 +1,9 @@
+
 import { Suspense } from 'react';
 import FlightResultsView from '@/components/flight-results-view';
 import { Skeleton } from '@/components/ui/skeleton';
+import { FlightFiltersSidebar } from '@/components/flight-filters-sidebar';
+import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 
 function FlightResultsSkeleton() {
     return (
@@ -8,7 +11,7 @@ function FlightResultsSkeleton() {
             <Skeleton className="h-8 w-1/2 mb-4" />
             <Skeleton className="h-4 w-1/3 mb-8" />
             <div className="space-y-4">
-                {[...Array(3)].map((_, i) => (
+                {[...Array(5)].map((_, i) => (
                     <Skeleton key={i} className="h-32 w-full rounded-lg" />
                 ))}
             </div>
@@ -16,17 +19,26 @@ function FlightResultsSkeleton() {
     );
 }
 
-
 export default function FlightsPage({
   searchParams,
 }: {
   searchParams?: { [key: string]: string | string[] | undefined };
 }) {
   const query = searchParams?.q ?? '';
+  const finalQuery = Array.isArray(query) ? query[0] : query;
 
   return (
-    <Suspense fallback={<FlightResultsSkeleton />}>
-      <FlightResultsView query={Array.isArray(query) ? query[0] : query} />
-    </Suspense>
+    <div className="pt-20 bg-background">
+      <SidebarProvider>
+        <Sidebar>
+          <FlightFiltersSidebar />
+        </Sidebar>
+        <SidebarInset>
+          <Suspense fallback={<FlightResultsSkeleton />}>
+            <FlightResultsView query={finalQuery} layout="grid" />
+          </Suspense>
+        </SidebarInset>
+      </SidebarProvider>
+    </div>
   );
 }

@@ -6,31 +6,25 @@ import { parseFlightQuery, type ParseFlightQueryOutput } from '@/ai/flows/parse-
 import { type Flight } from '@/types';
 import FlightCard from '@/components/flight-card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Terminal, ArrowDownUp, Bell, Info, Leaf, BarChart, CalendarDays, Grid, List } from 'lucide-react';
+import { Terminal, Bell } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from './ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 import { cn } from '@/lib/utils';
-import { FlightFilters } from './flight-filters';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-import { Card } from './ui/card';
-import { Badge } from './ui/badge';
 
 const mockFlights: Flight[] = [
-    { id: '1', airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', from: { code: 'EDI', airport: 'Edinburgh', time: '09:15' }, to: { code: 'MAA', airport: 'Chennai', time: '03:30' }, duration: '13h 45m', price: 607, stops: 1, stopDetails: '1h 50m LHR', emissions: { co2: 564, comparison: '-15% emissions' }, ecoFriendly: true },
-    { id: '2', airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', from: { code: 'EDI', airport: 'Edinburgh', time: '06:15' }, to: { code: 'MAA', airport: 'Chennai', time: '12:10' }, duration: '13h 25m', price: 678, stops: 1, stopDetails: '1h 55m FRA', emissions: { co2: 677, comparison: 'Avg emissions' } },
-    { id: '3', airline: 'Qatar Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', from: { code: 'EDI', airport: 'Edinburgh', time: '07:55' }, to: { code: 'MAA', airport: 'Chennai', time: '02:50' }, duration: '14h 25m', price: 663, stops: 1, stopDetails: '3h DOH', emissions: { co2: 596, comparison: '-9% emissions' } },
-    { id: '4', airline: 'Qatar Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', from: { code: 'EDI', airport: 'Edinburgh', time: '15:10' }, to: { code: 'MAA', airport: 'Chennai', time: '02:50' }, duration: '31h 10m', price: 622, stops: 1, stopDetails: '19h 45m DOH', emissions: { co2: 507, comparison: '-22% emissions' } },
-    { id: '5', airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', from: { code: 'EDI', airport: 'Edinburgh', time: '19:15' }, to: { code: 'MAA', airport: 'Chennai', time: '03:30' }, duration: '27h 45m', price: 660, stops: 1, stopDetails: 'Change of airport', emissions: { co2: 587, comparison: '-10% emissions' } },
+    { id: '1', provider: 'Emirates', legs: [{ airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '14:35', arrivalTime: '08:05', duration: '13h 30m', stops: '1 stop' }, { airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '04:00', arrivalTime: '12:45', duration: '12h 15m', stops: '1 stop' }], price: 843, from: { code: 'GLA', time: '14:35', airport: 'Glasgow' }, to: { code: 'MAA', time: '08:05', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop' },
+    { id: '2', provider: 'Wizz Air', legs: [{ airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '06:55', arrivalTime: '03:30', duration: '16h 05m', stops: '1 stop' }, { airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '05:35', arrivalTime: '15:35', duration: '14h 30m', stops: '1 stop' }], price: 553, from: { code: 'GLA', time: '06:55', airport: 'Glasgow' }, to: { code: 'MAA', time: '03:30', airport: 'Chennai' }, duration: '16h 05m', stops: 1, stopDetails: '1 stop' },
+    { id: '3', provider: 'Lufthansa', legs: [{ airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '06:10', arrivalTime: '00:10', duration: '13h 30m', stops: '1 stop' }, { airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '01:55', arrivalTime: '12:25', duration: '15h 00m', stops: '1 stop' }], price: 674, from: { code: 'GLA', time: '06:10', airport: 'Glasgow' }, to: { code: 'MAA', time: '00:10', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop' },
 ];
 
 interface FlightResultsViewProps {
     query: string;
-    isPopup?: boolean;
-    layout?: 'list' | 'grid' | 'detailed';
+    layout?: 'list' | 'grid';
 }
 
-export default function FlightResultsView({ query, isPopup = false, layout = 'list' }: FlightResultsViewProps) {
+export default function FlightResultsView({ query, layout = 'list' }: FlightResultsViewProps) {
     const [parsedQuery, setParsedQuery] = useState<ParseFlightQueryOutput | null>(null);
     const [flights, setFlights] = useState<Flight[]>([]);
     const [loading, setLoading] = useState(true);
@@ -50,13 +44,14 @@ export default function FlightResultsView({ query, isPopup = false, layout = 'li
             setParsedQuery(null);
             setFlights([]);
             try {
+                // In a real app, you'd fetch flights based on the parsed query
                 const parsed = await parseFlightQuery({ query });
                 setParsedQuery(parsed);
                 setTimeout(() => {
                     setFlights(mockFlights);
                 }, 1000);
             } catch (err) {
-                setError('Failed to parse query. Please try again.');
+                setError('Failed to parse query or fetch flights. Please try again.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -78,25 +73,31 @@ export default function FlightResultsView({ query, isPopup = false, layout = 'li
                     const durationB = parseInt(b.duration.split('h')[0]) * 60 + parseInt(b.duration.split(' ')[1].replace('m', ''));
                     return durationA - durationB;
                 case 'best':
-                    return (a.price / 100 + parseInt(a.duration.split('h')[0])) - (b.price / 100 + parseInt(b.duration.split('h')[0]));
                 default:
-                    return a.price - b.price;
+                    return (a.price / 100 + parseInt(a.duration.split('h')[0])) - (b.price / 100 + parseInt(b.duration.split('h')[0]));
             }
         });
     }, [flights, sort]);
 
     const cheapestFlight = useMemo(() => [...flights].sort((a,b) => a.price - b.price)[0], [flights]);
+    const fastestFlight = useMemo(() => {
+        return [...flights].sort((a,b) => {
+            const durationA = parseInt(a.duration.split('h')[0]) * 60 + parseInt(a.duration.split(' ')[1].replace('m', ''));
+            const durationB = parseInt(b.duration.split('h')[0]) * 60 + parseInt(b.duration.split(' ')[1].replace('m', ''));
+            return durationA - durationB;
+        })[0];
+    }, [flights]);
 
 
     if (loading) {
         return (
-             <div className="space-y-4 mt-8">
+             <div className="space-y-4 p-4">
                  <div className="flex justify-between items-center mb-4">
                     <Skeleton className="h-5 w-24" />
                     <Skeleton className="h-9 w-32" />
                 </div>
                 {[...Array(5)].map((_, i) => (
-                    <Skeleton key={i} className="h-20 w-full rounded-lg" />
+                    <Skeleton key={i} className="h-28 w-full rounded-lg" />
                 ))}
             </div>
         );
@@ -106,83 +107,45 @@ export default function FlightResultsView({ query, isPopup = false, layout = 'li
         return <Alert variant="destructive" className="m-8 max-w-2xl mx-auto"><Terminal className="h-4 w-4" /><AlertTitle>Error</AlertTitle><AlertDescription>{error}</AlertDescription></Alert>;
     }
 
-    if (!query && !isPopup) {
+    if (!query) {
          return <div className="text-center py-20">Please go back and enter a search query.</div>
     }
-
-    if(layout === 'detailed') {
-        return (
-            <div className="bg-background rounded-lg">
-                <FlightFilters />
-                <div className="p-4">
-                    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                        <TabsList className="grid w-full grid-cols-2 mb-4">
-                            <TabsTrigger value="best">Best</TabsTrigger>
-                            <TabsTrigger value="cheapest">Cheapest from £{cheapestFlight?.price}</TabsTrigger>
-                        </TabsList>
-                    </Tabs>
-
-                    <div>
-                        <h3 className="font-bold mb-2">Top departing flights</h3>
-                        <p className="text-xs text-muted-foreground mb-4 flex items-center">
-                            Ranked based on price and convenience <Info className="h-3 w-3 ml-1" />
-                        </p>
-                    </div>
-
-                    <div className="space-y-2 mb-4">
-                        {sortedFlights.slice(0, 3).map(flight => <FlightCard key={flight.id} flight={flight} layout="detailed" />)}
-                    </div>
-                    
-                    <Card className="p-4 flex items-center justify-between mb-4">
-                         <div className="flex items-center gap-2 text-sm">
-                             <Bell className="h-5 w-5 text-primary" />
-                             <span>Track prices</span>
-                             <Badge variant="outline" className="text-xs">Sep 16 - Oct 8</Badge>
-                             <Badge variant="outline" className="text-xs">Any dates</Badge>
-                         </div>
-                         <div className="flex items-center gap-4 text-sm">
-                             <Button variant="ghost"><Grid className="h-4 w-4 mr-2" /> Date grid</Button>
-                             <Button variant="ghost"><BarChart className="h-4 w-4 mr-2" /> Price graph</Button>
-                         </div>
-                    </Card>
-
-                     <div>
-                        <h3 className="font-bold mb-2">Other departing flights</h3>
-                    </div>
-                     <div className="space-y-2 mb-4">
-                        {sortedFlights.slice(3).map(flight => <FlightCard key={flight.id} flight={flight} layout="detailed" />)}
-                    </div>
-
-                    <Button variant="outline" className="w-full">View more flights</Button>
-                </div>
-            </div>
-        )
-    }
-
-    const containerClasses = isPopup ? "" : "container mx-auto max-w-7xl px-4 py-8";
+    
+    const containerClasses = layout === 'grid' ? "p-4" : "container mx-auto max-w-7xl px-4 py-8";
 
     return (
-        <div className={!isPopup ? containerClasses : ""}>
-            <div className="h-full flex flex-col">
-                <div className="flex justify-between items-center mb-4 shrink-0">
-                    <div className="text-sm text-muted-foreground">
-                        {sortedFlights.length} results found.
-                    </div>
+        <div className={containerClasses}>
+            {layout === 'grid' && (
+                <div className="flex items-center justify-between mb-4">
+                    <Button variant="outline"><Bell className="mr-2 h-4 w-4" /> Get Price Alerts</Button>
+                    <p className="text-sm text-muted-foreground">{flights.length} of {flights.length * 20} results</p>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button variant="outline">Sort by</Button>
+                            <Button variant="ghost">Sort by: Best <span className="text-muted-foreground ml-1">£{cheapestFlight?.price}</span></Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent>
                             <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
-                                <DropdownMenuRadioItem value="price_asc">Price: Low to High</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="price_desc">Price: High to Low</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="duration_asc">Duration: Shortest</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="best">Best</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="price_asc">Cheapest</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="duration_asc">Fastest</DropdownMenuRadioItem>
                             </DropdownMenuRadioGroup>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
-
-                <div className={cn(
+            )}
+             {layout === 'grid' ? (
+                 <div className="space-y-4">
+                    <Tabs defaultValue="best" className="w-full">
+                        <TabsList className="grid w-full grid-cols-3">
+                            <TabsTrigger value="best">Best <span className="font-normal text-muted-foreground ml-1">£{cheapestFlight?.price}</span></TabsTrigger>
+                            <TabsTrigger value="cheapest">Cheapest <span className="font-normal text-muted-foreground ml-1">£{cheapestFlight?.price}</span></TabsTrigger>
+                            <TabsTrigger value="fastest">Fastest <span className="font-normal text-muted-foreground ml-1">£{fastestFlight?.price}</span></TabsTrigger>
+                        </TabsList>
+                    </Tabs>
+                    {sortedFlights.map(flight => <FlightCard key={flight.id} flight={flight} layout="grid" />)}
+                 </div>
+            ) : (
+                 <div className={cn(
                     "overflow-y-auto",
                     layout === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4' : 'space-y-4'
                 )}>
@@ -192,7 +155,8 @@ export default function FlightResultsView({ query, isPopup = false, layout = 'li
                         <p>No flights found for your query.</p>
                     )}
                 </div>
-            </div>
+            )}
         </div>
     );
 }
+

@@ -17,11 +17,9 @@ interface Message {
 }
 
 const mockFlights: Flight[] = [
-    { id: '1', airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', from: { code: 'EDI', airport: 'Edinburgh', time: '09:15' }, to: { code: 'MAA', airport: 'Chennai', time: '03:30' }, duration: '13h 45m', price: 607, stops: 1, stopDetails: '1h 50m LHR', emissions: { co2: 564, comparison: '-15% emissions' }, ecoFriendly: true },
-    { id: '2', airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', from: { code: 'EDI', airport: 'Edinburgh', time: '06:15' }, to: { code: 'MAA', airport: 'Chennai', time: '12:10' }, duration: '13h 25m', price: 678, stops: 1, stopDetails: '1h 55m FRA', emissions: { co2: 677, comparison: 'Avg emissions' } },
-    { id: '3', airline: 'Qatar Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', from: { code: 'EDI', airport: 'Edinburgh', time: '07:55' }, to: { code: 'MAA', airport: 'Chennai', time: '02:50' }, duration: '14h 25m', price: 663, stops: 1, stopDetails: '3h DOH', emissions: { co2: 596, comparison: '-9% emissions' } },
-    { id: '4', airline: 'Qatar Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', from: { code: 'EDI', airport: 'Edinburgh', time: '15:10' }, to: { code: 'MAA', airport: 'Chennai', time: '02:50' }, duration: '31h 10m', price: 622, stops: 1, stopDetails: '19h 45m DOH', emissions: { co2: 507, comparison: '-22% emissions' } },
-    { id: '5', airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', from: { code: 'EDI', airport: 'Edinburgh', time: '19:15' }, to: { code: 'MAA', airport: 'Chennai', time: '03:30' }, duration: '27h 45m', price: 660, stops: 1, stopDetails: 'Change of airport', emissions: { co2: 587, comparison: '-10% emissions' } },
+    { id: '1', provider: 'Emirates', legs: [{ airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '14:35', arrivalTime: '08:05', duration: '13h 30m', stops: '1 stop' }, { airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '04:00', arrivalTime: '12:45', duration: '12h 15m', stops: '1 stop' }], price: 843, from: { code: 'GLA', time: '14:35', airport: 'Glasgow' }, to: { code: 'MAA', time: '08:05', airport: 'Chennai' }, duration: '13h 30m', stops: 1, airline: 'Emirates' },
+    { id: '2', provider: 'Wizz Air', legs: [{ airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '06:55', arrivalTime: '03:30', duration: '16h 05m', stops: '1 stop' }, { airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '05:35', arrivalTime: '15:35', duration: '14h 30m', stops: '1 stop' }], price: 553, from: { code: 'GLA', time: '06:55', airport: 'Glasgow' }, to: { code: 'MAA', time: '03:30', airport: 'Chennai' }, duration: '16h 05m', stops: 1, airline: 'Wizz Air' },
+    { id: '3', provider: 'Lufthansa', legs: [{ airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '06:10', arrivalTime: '00:10', duration: '13h 30m', stops: '1 stop' }, { airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '01:55', arrivalTime: '12:25', duration: '15h 00m', stops: '1 stop' }], price: 674, from: { code: 'GLA', time: '06:10', airport: 'Glasgow' }, to: { code: 'MAA', time: '00:10', airport: 'Chennai' }, duration: '13h 30m', stops: 1, airline: 'Lufthansa' },
 ];
 
 export function AIChat({ initialQuery }: { initialQuery?: string }) {
@@ -143,7 +141,7 @@ export function AIChat({ initialQuery }: { initialQuery?: string }) {
       {showFlightResults && flightQuery && (
         <div className="mt-6 border-t pt-6">
             <h2 className="text-2xl font-bold text-center mb-4">Available Flights</h2>
-            <FlightResultsView query={flightQuery} isPopup={true} />
+            <FlightResultsView query={flightQuery} />
         </div>
       )}
 

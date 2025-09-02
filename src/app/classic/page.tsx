@@ -3,19 +3,19 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { ClassicSearchForm } from "@/components/classic-search-form";
-import FlightResultsView from "@/components/flight-results-view";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Search, ChevronDown } from "lucide-react";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ExploreTabs } from "@/components/explore-tabs";
 
 export default function ClassicPage() {
-  const [searchQuery, setSearchQuery] = useState<string | null>(null);
+  const router = useRouter();
 
   const handleSearch = (query: string) => {
-    setSearchQuery(query);
+    router.push(`/flights?q=${encodeURIComponent(query)}`);
   };
 
   const faqs = [
@@ -69,9 +69,6 @@ export default function ClassicPage() {
         </CardContent>
       </Card>
 
-      {searchQuery ? (
-        <FlightResultsView query={searchQuery} layout="detailed" />
-      ) : (
         <div className="space-y-12">
             <Card className="w-full overflow-hidden">
                 <div className="grid grid-cols-1 md:grid-cols-2">
@@ -117,7 +114,6 @@ export default function ClassicPage() {
                  <ExploreTabs />
             </div>
         </div>
-      )}
     </div>
   );
 }
