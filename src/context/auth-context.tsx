@@ -31,13 +31,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
-      window.location.href = '/';
     } catch (error: any) {
       if (error.code === 'auth/popup-closed-by-user') {
         console.log("User closed the popup before completing sign-in.");
         return; 
       }
       console.error("Error signing in with Google: ", error);
+      throw error;
     }
   };
 

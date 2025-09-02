@@ -33,6 +33,7 @@ export function SignupForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { signInWithGoogle } = useAuth();
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -51,7 +52,7 @@ export function SignupForm() {
       if (userCredential.user) {
         await updateProfile(userCredential.user, { displayName: values.name });
       }
-      window.location.href = "/";
+      router.push("/");
     } catch (e: any) {
       if (e.code === 'auth/email-already-in-use') {
         setError("This email is already in use. Please log in.");
@@ -59,6 +60,19 @@ export function SignupForm() {
         setError("Failed to create an account. Please try again.");
       }
       console.error(e);
+    }
+    setLoading(false);
+  }
+
+  const handleGoogleSignIn = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+        await signInWithGoogle();
+        router.push('/');
+    } catch (e) {
+        setError("Failed to sign in with Google.");
+        console.error(e);
     }
     setLoading(false);
   }
@@ -123,7 +137,8 @@ export function SignupForm() {
           </span>
         </div>
       </div>
-      <Button variant="outline" className="w-full" onClick={signInWithGoogle} disabled={loading}>
+      <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={loading}>
+        {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         <svg className="mr-2 h-4 w-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512"><path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 126 21.2 177.2 56.4l-63.1 61.9C338.4 97.2 297.6 80 248 80c-82.8 0-150.5 67.7-150.5 151.3s67.7 151.3 150.5 151.3c92.2 0 131-62.7 135-95.2H248v-65.7h235.3c.7 12.3 1.2 24.3 1.2 37.2z"></path></svg>
         Google
       </Button>
