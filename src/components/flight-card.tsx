@@ -26,20 +26,20 @@ const FlightLegRow = ({ leg }: { leg: FlightLeg }) => (
         <div className="flex items-center gap-4 text-sm w-full">
             <div>
                 <p className="font-semibold text-lg">{leg.departureTime}</p>
-                <p>{leg.stops.split(' ')[2] || 'GLA'}</p>
+                <p>{leg.fromCode || 'GLA'}</p>
             </div>
-            <div className="flex-grow flex items-center text-muted-foreground">
+            <div className="flex-grow flex flex-col items-center text-muted-foreground relative mx-2">
+                <span className="text-xs mb-1">{leg.duration}</span>
                 <div className="border-b border-dashed w-full relative">
                     <div className="absolute -top-[5px] left-0 h-2 w-2 rounded-full border bg-background" />
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-xs">{leg.duration}</div>
-                    <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-primary text-xs font-semibold">{leg.stops}</div>
                     <Plane className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-4 w-4" />
                      <div className="absolute -top-[5px] right-0 h-2 w-2 rounded-full border bg-background" />
                 </div>
+                 <span className="text-primary text-xs font-semibold mt-1">{leg.stops}</span>
             </div>
             <div>
                 <p className="font-semibold text-lg">{leg.arrivalTime}</p>
-                <p>{leg.stops.split(' ')[2] || 'MAA'}</p>
+                <p>{leg.toCode || 'MAA'}</p>
             </div>
         </div>
     </div>
@@ -50,21 +50,7 @@ export default function FlightCard({ flight, layout = 'list' }: FlightCardProps)
   if (layout === 'grid') {
     return (
         <Card className="hover:shadow-lg transition-shadow duration-300 relative group">
-            {flight.sponsored && (
-                 <div className="absolute top-0 left-0 w-full p-2 bg-red-600 text-white rounded-t-lg">
-                    <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                             <Image src={flight.legs[0].airlineLogoUrl} alt={`${flight.legs[0].airline} logo`} width={24} height={24} className="bg-white p-1 rounded" data-ai-hint="airline logo" />
-                             <div>
-                                <p className="font-bold text-sm">Fly to Chennai with {flight.legs[0].airline}</p>
-                                <p className="text-xs">Better comfort and better dining with Emirates</p>
-                             </div>
-                        </div>
-                        <div className="text-xs">Sponsored <Info className="inline h-3 w-3" /></div>
-                    </div>
-                </div>
-            )}
-            <CardContent className={cn("p-4 flex flex-col md:flex-row items-center gap-4", flight.sponsored && 'pt-16')}>
+            <CardContent className="p-4 flex flex-col md:flex-row items-center gap-4">
                 <div className="flex-1 w-full space-y-4">
                     {flight.legs.map((leg, index) => (
                          <FlightLegRow key={index} leg={leg} />

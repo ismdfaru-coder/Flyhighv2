@@ -9,7 +9,6 @@ import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ExploreTabs } from "@/components/explore-tabs";
-import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
 import { FlightFiltersSidebar } from "@/components/flight-filters-sidebar";
 import FlightResultsView from "@/components/flight-results-view";
 import { Suspense } from "react";
@@ -90,16 +89,18 @@ export default function ClassicPage() {
       </Card>
         
       {searchQuery ? (
-        <SidebarProvider>
-            <Sidebar>
-                <FlightFiltersSidebar />
-            </Sidebar>
-            <SidebarInset>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <aside className="md:col-span-1">
+                <Card>
+                    <FlightFiltersSidebar />
+                </Card>
+            </aside>
+            <main className="md:col-span-3">
                  <Suspense fallback={<FlightResultsSkeleton />}>
                     <FlightResultsView query={searchQuery} layout="grid" />
                 </Suspense>
-            </SidebarInset>
-        </SidebarProvider>
+            </main>
+        </div>
       ) : (
         <div className="space-y-12">
             <Card className="w-full overflow-hidden">
@@ -114,9 +115,9 @@ export default function ClassicPage() {
                          />
                     </div>
                     <div className="p-8 flex flex-col justify-center">
-                        <h3 className="text-3xl font-bold mb-2">Go further, get closer</h3>
-                        <p className="text-muted-foreground mb-4">Sneak off for a romantic hotel stay with prices you'll love.</p>
-                        <Button className="self-start">Find your room</Button>
+                        <h3 className="text-3xl font-bold mb-2">Sneak off on a romantic hotel stay</h3>
+                        <p className="text-muted-foreground mb-4">Go further, get closer with prices you'll love.</p>
+                        <Button className="self-start">Find your stay</Button>
                     </div>
                 </div>
             </Card>

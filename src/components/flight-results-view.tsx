@@ -14,11 +14,11 @@ import { cn } from '@/lib/utils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 const mockFlights: Flight[] = [
-    { id: '1', provider: 'Emirates', legs: [{ airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '14:35', arrivalTime: '08:05', duration: '13h 30m', stops: '1 stop DXB' }, { airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '04:00', arrivalTime: '12:45', duration: '12h 15m', stops: '1 stop DXB' }], price: 843, from: { code: 'GLA', time: '14:35', airport: 'Glasgow' }, to: { code: 'MAA', time: '08:05', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop', sponsored: true, emissions: { co2: 13, comparison: 'less' } },
-    { id: '2', provider: 'Wizz Air', legs: [{ airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '06:55', arrivalTime: '03:30', duration: '16h 05m', stops: '1 stop LHR' }, { airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '05:35', arrivalTime: '15:35', duration: '14h 30m', stops: '1 stop LHR' }], price: 653, from: { code: 'GLA', time: '06:55', airport: 'Glasgow' }, to: { code: 'MAA', time: '03:30', airport: 'Chennai' }, duration: '16h 05m', stops: 1, stopDetails: '1 stop' },
-    { id: '3', provider: 'Lufthansa', legs: [{ airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '06:10', arrivalTime: '00:10', duration: '13h 30m', stops: '1 stop FRA' }, { airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '01:55', arrivalTime: '12:25', duration: '15h 00m', stops: '1 stop FRA' }], price: 674, from: { code: 'GLA', time: '06:10', airport: 'Glasgow' }, to: { code: 'MAA', time: '00:10', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop' },
-    { id: '4', provider: 'British Airways', legs: [{ airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', departureTime: '09:15', arrivalTime: '04:45', duration: '15h 00m', stops: '1 stop LHR' }, { airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', departureTime: '06:30', arrivalTime: '17:00', duration: '15h 00m', stops: '1 stop LHR' }], price: 783, from: { code: 'GLA', time: '09:15', airport: 'Glasgow' }, to: { code: 'MAA', time: '04:45', airport: 'Chennai' }, duration: '13h 08m', stops: 1, stopDetails: '1 stop' },
-    { id: '5', provider: 'KLM', legs: [{ airline: 'KLM', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', departureTime: '11:20', arrivalTime: '07:50', duration: '15h 50m', stops: '1 stop AMS' }, { airline: 'KLM', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', departureTime: '09:45', arrivalTime: '20:00', duration: '14h 45m', stops: '1 stop AMS' }], price: 628, from: { code: 'GLA', time: '11:20', airport: 'Glasgow' }, to: { code: 'MAA', time: '07:50', airport: 'Chennai' }, duration: '20h 08m', stops: 1, stopDetails: '1 stop' },
+    { id: '1', provider: 'Emirates', legs: [{ airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '14:35', arrivalTime: '08:05', duration: '13h 30m', stops: '1 stop DXB', fromCode: 'GLA', toCode: 'MAA' }, { airline: 'Emirates', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', departureTime: '04:00', arrivalTime: '12:45', duration: '12h 15m', stops: '1 stop DXB', fromCode: 'MAA', toCode: 'GLA' }], price: 843, from: { code: 'GLA', time: '14:35', airport: 'Glasgow' }, to: { code: 'MAA', time: '08:05', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop', emissions: { co2: 13, comparison: 'less' } },
+    { id: '2', provider: 'Wizz Air', legs: [{ airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '06:55', arrivalTime: '03:30', duration: '16h 05m', stops: '1 stop LHR', fromCode: 'GLA', toCode: 'MAA' }, { airline: 'Wizz Air', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', departureTime: '05:35', arrivalTime: '15:35', duration: '14h 30m', stops: '1 stop LHR', fromCode: 'MAA', toCode: 'GLA' }], price: 653, from: { code: 'GLA', time: '06:55', airport: 'Glasgow' }, to: { code: 'MAA', time: '03:30', airport: 'Chennai' }, duration: '16h 05m', stops: 1, stopDetails: '1 stop' },
+    { id: '3', provider: 'Lufthansa', legs: [{ airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '06:10', arrivalTime: '00:10', duration: '13h 30m', stops: '1 stop FRA', fromCode: 'GLA', toCode: 'MAA' }, { airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', departureTime: '01:55', arrivalTime: '12:25', duration: '15h 00m', stops: '1 stop FRA', fromCode: 'MAA', toCode: 'GLA' }], price: 674, from: { code: 'GLA', time: '06:10', airport: 'Glasgow' }, to: { code: 'MAA', time: '00:10', airport: 'Chennai' }, duration: '13h 30m', stops: 1, stopDetails: '1 stop' },
+    { id: '4', provider: 'British Airways', legs: [{ airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', departureTime: '09:15', arrivalTime: '04:45', duration: '15h 00m', stops: '1 stop LHR', fromCode: 'GLA', toCode: 'MAA' }, { airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', departureTime: '06:30', arrivalTime: '17:00', duration: '15h 00m', stops: '1 stop LHR', fromCode: 'MAA', toCode: 'GLA' }], price: 783, from: { code: 'GLA', time: '09:15', airport: 'Glasgow' }, to: { code: 'MAA', time: '04:45', airport: 'Chennai' }, duration: '13h 08m', stops: 1, stopDetails: '1 stop' },
+    { id: '5', provider: 'KLM', legs: [{ airline: 'KLM', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', departureTime: '11:20', arrivalTime: '07:50', duration: '15h 50m', stops: '1 stop AMS', fromCode: 'GLA', toCode: 'MAA' }, { airline: 'KLM', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', departureTime: '09:45', arrivalTime: '20:00', duration: '14h 45m', stops: '1 stop AMS', fromCode: 'MAA', toCode: 'GLA' }], price: 628, from: { code: 'GLA', time: '11:20', airport: 'Glasgow' }, to: { code: 'MAA', time: '07:50', airport: 'Chennai' }, duration: '20h 08m', stops: 1, stopDetails: '1 stop' },
 ];
 
 interface FlightResultsViewProps {
@@ -121,7 +121,7 @@ export default function FlightResultsView({ query, layout = 'list' }: FlightResu
          return <div className="text-center py-20">Please go back and enter a search query.</div>
     }
     
-    const containerClasses = layout === 'grid' ? "p-4" : "container mx-auto max-w-7xl px-4 py-8";
+    const containerClasses = layout === 'grid' ? "p-0" : "container mx-auto max-w-7xl px-4 py-8";
 
     return (
         <div className={containerClasses}>
@@ -149,15 +149,15 @@ export default function FlightResultsView({ query, layout = 'list' }: FlightResu
                         <TabsList className="grid w-full grid-cols-3">
                             <TabsTrigger value="best">
                                 Best <span className="font-normal text-muted-foreground ml-2">£{bestFlight?.price}</span>
-                                <span className="text-xs text-muted-foreground ml-2">{bestFlight?.duration} average</span>
+                                <span className="text-xs text-muted-foreground ml-2">{bestFlight?.duration}</span>
                             </TabsTrigger>
                              <TabsTrigger value="cheapest">
                                 Cheapest <span className="font-normal text-muted-foreground ml-2">£{cheapestFlight?.price}</span>
-                                <span className="text-xs text-muted-foreground ml-2">{cheapestFlight?.duration} average</span>
+                                <span className="text-xs text-muted-foreground ml-2">{cheapestFlight?.duration}</span>
                             </TabsTrigger>
                              <TabsTrigger value="fastest">
                                 Fastest <span className="font-normal text-muted-foreground ml-2">£{fastestFlight?.price}</span>
-                                 <span className="text-xs text-muted-foreground ml-2">{fastestFlight?.duration} average</span>
+                                 <span className="text-xs text-muted-foreground ml-2">{fastestFlight?.duration}</span>
                             </TabsTrigger>
                         </TabsList>
                     </Tabs>

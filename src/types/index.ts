@@ -8,6 +8,8 @@ export const FlightLegSchema = z.object({
   arrivalTime: z.string(),
   duration: z.string(),
   stops: z.string(),
+  fromCode: z.string().optional(),
+  toCode: z.string().optional(),
 });
 
 export type FlightLeg = z.infer<typeof FlightLegSchema>;
