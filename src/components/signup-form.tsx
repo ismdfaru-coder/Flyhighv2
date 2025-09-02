@@ -49,10 +49,9 @@ export function SignupForm() {
     setError(null);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
-      // Temporarily removed updateProfile to isolate the issue
-      // if (userCredential.user) {
-      //   await updateProfile(userCredential.user, { displayName: values.name });
-      // }
+      if (userCredential.user) {
+        await updateProfile(userCredential.user, { displayName: values.name });
+      }
       router.push("/");
     } catch (e: any) {
       if (e.code === 'auth/email-already-in-use') {
