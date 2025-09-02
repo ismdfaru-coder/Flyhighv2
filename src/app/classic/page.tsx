@@ -104,7 +104,7 @@ export default function ClassicPage() {
                         ))}
                         {faqs.slice(4).map((faq, i) => (
                              <AccordionItem key={i+4} value={`item-${i+4}`}>
-                                <AccordionTrigger>{faq.question}</Trigger>
+                                <AccordionTrigger>{faq.question}</AccordionTrigger>
                                 <AccordionContent>{faq.answer}</AccordionContent>
                             </AccordionItem>
                         ))}

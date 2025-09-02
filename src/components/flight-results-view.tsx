@@ -13,6 +13,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenu
 import { cn } from '@/lib/utils';
 import { FlightFilters } from './flight-filters';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { Card } from './ui/card';
+import { Badge } from './ui/badge';
 
 const mockFlights: Flight[] = [
     { id: '1', airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', from: { code: 'EDI', airport: 'Edinburgh', time: '09:15' }, to: { code: 'MAA', airport: 'Chennai', time: '03:30' }, duration: '13h 45m', price: 607, stops: 1, stopDetails: '1h 50m LHR', emissions: { co2: 564, comparison: '-15% emissions' }, ecoFriendly: true },

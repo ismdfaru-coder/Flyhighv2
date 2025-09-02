@@ -17,11 +17,11 @@ interface Message {
 }
 
 const mockFlights: Flight[] = [
-    { id: '1', airline: 'StarJet', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', from: { code: 'SFO', airport: 'San Francisco', time: '08:00' }, to: { code: 'JFK', airport: 'New York JFK', time: '16:30' }, duration: '5h 30m', price: 342, stops: 0 },
-    { id: '2', airline: 'AeroFly', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', from: { code: 'SFO', airport: 'San Francisco', time: '10:15' }, to: { code: 'JFK', airport: 'New York JFK', time: '18:55' }, duration: '5h 40m', price: 298, stops: 0 },
-    { id: '3', airline: 'CloudHopper', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', from: { code: 'SFO', airport: 'San Francisco', time: '12:00' }, to: { code: 'JFK', airport: 'New York JFK', time: '22:30' }, duration: '7h 30m', price: 250, stops: 1 },
-    { id: '4', airline: 'StarJet', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', from: { code: 'SFO', airport: 'San Francisco', time: '14:30' }, to: { code: 'JFK', airport: 'New York JFK', time: '01:15', }, duration: '7h 45m', price: 275, stops: 1 },
-    { id: '5', airline: 'AeroFly', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', from: { code: 'SFO', airport: 'San Francisco', time: '22:00' }, to: { code: 'JFK', airport: 'New York JFK', time: '06:30' }, duration: '5h 30m', price: 410, stops: 0 },
+    { id: '1', airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=1', from: { code: 'EDI', airport: 'Edinburgh', time: '09:15' }, to: { code: 'MAA', airport: 'Chennai', time: '03:30' }, duration: '13h 45m', price: 607, stops: 1, stopDetails: '1h 50m LHR', emissions: { co2: 564, comparison: '-15% emissions' }, ecoFriendly: true },
+    { id: '2', airline: 'Lufthansa', airlineLogoUrl: 'https://picsum.photos/40/40?random=2', from: { code: 'EDI', airport: 'Edinburgh', time: '06:15' }, to: { code: 'MAA', airport: 'Chennai', time: '12:10' }, duration: '13h 25m', price: 678, stops: 1, stopDetails: '1h 55m FRA', emissions: { co2: 677, comparison: 'Avg emissions' } },
+    { id: '3', airline: 'Qatar Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=3', from: { code: 'EDI', airport: 'Edinburgh', time: '07:55' }, to: { code: 'MAA', airport: 'Chennai', time: '02:50' }, duration: '14h 25m', price: 663, stops: 1, stopDetails: '3h DOH', emissions: { co2: 596, comparison: '-9% emissions' } },
+    { id: '4', airline: 'Qatar Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=4', from: { code: 'EDI', airport: 'Edinburgh', time: '15:10' }, to: { code: 'MAA', airport: 'Chennai', time: '02:50' }, duration: '31h 10m', price: 622, stops: 1, stopDetails: '19h 45m DOH', emissions: { co2: 507, comparison: '-22% emissions' } },
+    { id: '5', airline: 'British Airways', airlineLogoUrl: 'https://picsum.photos/40/40?random=5', from: { code: 'EDI', airport: 'Edinburgh', time: '19:15' }, to: { code: 'MAA', airport: 'Chennai', time: '03:30' }, duration: '27h 45m', price: 660, stops: 1, stopDetails: 'Change of airport', emissions: { co2: 587, comparison: '-10% emissions' } },
 ];
 
 export function AIChat({ initialQuery }: { initialQuery?: string }) {
