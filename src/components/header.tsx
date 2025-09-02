@@ -51,7 +51,7 @@ export function Header() {
       <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-white" style={{ fontFamily: "'Pacifico', serif" }}>FlyHigh</span>
+            <span className="text-2xl font-bold text-white" style={{ fontFamily: "'Pacifico', serif" }}>AeroGenie</span>
           </Link>
           <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1 rounded-full">
             {allNavLinks.map((link) => (
@@ -88,7 +88,7 @@ export function Header() {
                 <DropdownMenuTrigger asChild>
                    <Avatar className="cursor-pointer">
                       <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? 'User'} />
-                      <AvatarFallback className="bg-pink-600 text-white">
+                      <AvatarFallback className="bg-primary text-white">
                           <User className="h-5 w-5" />
                       </AvatarFallback>
                   </Avatar>
@@ -96,6 +96,9 @@ export function Header() {
                 <DropdownMenuContent align="end">
                   <DropdownMenuLabel>My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem>
+                    {user.displayName || user.email}
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={signOutUser}>
                     <LogOut className="mr-2 h-4 w-4" />
                     <span>Log out</span>
@@ -146,7 +149,7 @@ export function Header() {
                            <Button variant="ghost" className="w-full justify-start">
                                 <Avatar className="h-6 w-6 mr-2">
                                     <AvatarImage src={user.photoURL ?? ''} />
-                                    <AvatarFallback className="bg-pink-600 text-white text-xs">
+                                    <AvatarFallback className="bg-primary text-white text-xs">
                                         <User className="h-4 w-4" />
                                     </AvatarFallback>
                                 </Avatar>

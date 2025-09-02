@@ -10,8 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/context/auth-context";
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import { auth } from "@/lib/firebase";
 
 export function SignupForm() {
   const [name, setName] = useState('');
@@ -19,7 +17,7 @@ export function SignupForm() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { signInWithGoogle } = useAuth();
+  const { signUp, signInWithGoogle } = useAuth();
   const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -35,10 +33,7 @@ export function SignupForm() {
     setLoading(true);
     setError(null);
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      if (userCredential.user) {
-        await updateProfile(userCredential.user, { displayName: name });
-      }
+      await signUp(name, email, password);
       router.push("/");
     } catch (e: any) {
       if (e.code === 'auth/email-already-in-use') {
@@ -74,6 +69,7 @@ export function SignupForm() {
                 placeholder="John Doe" 
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                required
             />
         </div>
         <div className="space-y-2">
@@ -84,6 +80,7 @@ export function SignupForm() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                required
             />
         </div>
         <div className="space-y-2">
@@ -94,6 +91,7 @@ export function SignupForm() {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                required
             />
         </div>
         
